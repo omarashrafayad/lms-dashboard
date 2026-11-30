@@ -1,6 +1,7 @@
 "use client"
 
 import * as React from "react"
+import { useRouter } from "next/navigation"
 import {
   FileCheck2,
   Clock,
@@ -15,22 +16,14 @@ import {
   Eye,
 } from "lucide-react"
 import { useStudentExams } from "../hooks/useStudentPortal"
-import { StudentExamItem, StudentExamResultResponse } from "../types/studentApi.types"
-import { StudentExamTakerModal } from "./StudentExamTakerModal"
-import { StudentExamResultModal } from "./StudentExamResultModal"
+import { StudentExamItem } from "../types/studentApi.types"
 
 export function StudentExamsView() {
+  const router = useRouter()
   const [searchTerm, setSearchTerm] = React.useState("")
   const [activeTab, setActiveTab] = React.useState<string>("all")
   const [page, setPage] = React.useState(1)
   const pageSize = 6
-
-  const [selectedExamId, setSelectedExamId] = React.useState<string | null>(null)
-  const [isTakerOpen, setIsTakerOpen] = React.useState(false)
-  const [isResultOpen, setIsResultOpen] = React.useState(false)
-  const [latestResult, setLatestResult] = React.useState<StudentExamResultResponse | null>(
-    null
-  )
 
   const { data, isLoading, isError, refetch, isFetching } = useStudentExams({
     page,
@@ -58,25 +51,11 @@ export function StudentExamsView() {
   }, [rawExams, searchTerm, activeTab])
 
   const handleStartExam = (examId: string) => {
-    setSelectedExamId(examId)
-    setLatestResult(null)
-    setIsTakerOpen(true)
+    router.push(`/student/exams/${examId}`)
   }
 
   const handleViewResult = (examId: string) => {
-    setSelectedExamId(examId)
-    setLatestResult(null)
-    setIsResultOpen(true)
-  }
-
-  const handleSubmitExamSuccess = (
-    examId: string,
-    result?: StudentExamResultResponse
-  ) => {
-    setIsTakerOpen(false)
-    setSelectedExamId(examId)
-    if (result) setLatestResult(result)
-    setIsResultOpen(true)
+    router.push(`/student/exams/${examId}/result`)
   }
 
   const formatExamDate = (isoStr: string) => {
@@ -242,7 +221,7 @@ export function StudentExamsView() {
                           : isAvailable
                           ? "bg-brand-orange text-white"
                           : "bg-zinc-200 text-zinc-700"
-                        }`}
+                      }`}
                     >
                       {exam.status || "Scheduled"}
                     </span>
@@ -400,26 +379,6 @@ export function StudentExamsView() {
           </div>
         </div>
       )}
-
-      {/* Exam Taker Modal */}
-      <StudentExamTakerModal
-        examId={selectedExamId}
-        isOpen={isTakerOpen}
-        onClose={() => setIsTakerOpen(false)}
-        onSubmitExam={handleSubmitExamSuccess}
-        onViewResult={(id) => {
-          setIsTakerOpen(false)
-          handleViewResult(id)
-        }}
-      />
-
-      {/* Real Exam Result Modal */}
-      <StudentExamResultModal
-        examId={selectedExamId}
-        isOpen={isResultOpen}
-        onClose={() => setIsResultOpen(false)}
-        initialResult={latestResult}
-      />
     </div>
   )
 }

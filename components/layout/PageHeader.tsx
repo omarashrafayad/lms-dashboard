@@ -99,7 +99,7 @@ export function PageHeader({
 
         {/* Notification Bell */}
         <Link
-          href={isStudentRole(currentRole) ? "/student/notifications" : "/notifications"}
+          href="/"
           aria-label="Notifications"
           className="relative size-10 rounded-xl border border-zinc-200/80 bg-white flex items-center justify-center text-zinc-600 hover:bg-zinc-50 hover:text-zinc-900 transition-colors shadow-2xs cursor-pointer"
         >

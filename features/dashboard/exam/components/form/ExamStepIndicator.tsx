@@ -10,35 +10,37 @@ export interface StepItem {
 
 export const EXAM_STEPS: StepItem[] = [
   { number: 1, label: "Select Exam Type" },
-  { number: 2, label: "Exam Information" },
-  { number: 3, label: "Academic Mapping" },
-  { number: 4, label: "Questions" },
-  { number: 5, label: "Settings & Review" },
+  { number: 2, label: "Exam Information & Mapping" },
+  { number: 3, label: "Questions" },
+  { number: 4, label: "Settings & Review" },
 ]
 
 export interface ExamStepIndicatorProps {
   steps?: StepItem[]
   currentStep: number
   onStepClick?: (stepNumber: number) => void
+  allowAllSteps?: boolean
 }
 
 export function ExamStepIndicator({
   steps = EXAM_STEPS,
   currentStep,
   onStepClick,
+  allowAllSteps = false,
 }: ExamStepIndicatorProps) {
   return (
     <div className="flex items-center gap-2 overflow-x-auto pb-1">
       {steps.map((st) => {
         const isCurrent = st.number === currentStep
         const isCompleted = st.number < currentStep
+        const isClickable = Boolean(onStepClick) && (allowAllSteps || isCompleted)
 
         return (
           <button
             key={st.number}
             type="button"
             onClick={() => {
-              if (isCompleted && onStepClick) {
+              if (isClickable && onStepClick) {
                 onStepClick(st.number)
               }
             }}
@@ -50,7 +52,9 @@ export function ExamStepIndicator({
                 "bg-amber-50 text-amber-900 border border-amber-200/80 font-medium cursor-pointer hover:bg-amber-100/70",
               !isCurrent &&
                 !isCompleted &&
-                "border border-zinc-200 bg-white text-zinc-400 font-normal cursor-not-allowed"
+                (allowAllSteps
+                  ? "border border-zinc-200 bg-white text-zinc-600 font-medium cursor-pointer hover:bg-zinc-50"
+                  : "border border-zinc-200 bg-white text-zinc-400 font-normal cursor-not-allowed")
             )}
           >
             {isCompleted ? (

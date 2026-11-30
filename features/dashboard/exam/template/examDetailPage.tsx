@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import {  useSearchParams } from "next/navigation"
+import { useRouter, useSearchParams } from "next/navigation"
 import { toast } from "sonner"
 import {
   ExamDetailHeader,
@@ -11,10 +11,7 @@ import { ExamOverviewTab } from "../components/detail/ExamOverviewTab"
 import { ExamStudentsTab } from "../components/detail/ExamStudentsTab"
 import { ExamAnalyticsTab } from "../components/detail/ExamAnalyticsTab"
 import { ExamActivityHistoryTab } from "../components/detail/ExamActivityHistoryTab"
-import { ExamFormModal } from "../components/modal/ExamFormModal"
-// import { ExamPreviewModal } from "../components/modal/ExamPreviewModal"
 import { useExam, useUpdateExam, useDuplicateExam } from "../hooks/useExams"
-import { ApiExam } from "../types/exam.types"
 import LoadingSpinner from "@/components/shared/LoadingSpinner"
 import GlobalError from "@/components/shared/globalerror"
 import { getErrorMessage } from "@/components/shared/globalErrorMessage"
@@ -24,6 +21,7 @@ interface ExamDetailPageProps {
 }
 
 export default function ExamDetailPage({ id }: ExamDetailPageProps) {
+  const router = useRouter()
   const searchParams = useSearchParams()
   const initialTab = (searchParams.get("tab") as DetailTabType) || "overview"
 
@@ -32,41 +30,6 @@ export default function ExamDetailPage({ id }: ExamDetailPageProps) {
   const duplicateExamMutation = useDuplicateExam()
 
   const [activeTab, setActiveTab] = React.useState<DetailTabType>(initialTab)
-  const [isEditModalOpen, setIsEditModalOpen] = React.useState(false)
-  const [isPreviewModalOpen, setIsPreviewModalOpen] = React.useState(false)
-
-  const handleUpdateExam = async (updatedFields: Partial<ApiExam>) => {
-    if (!exam) return
-    try {
-      await updateExamMutation.mutateAsync({
-        examId: exam.id,
-        data: {
-          title: updatedFields.title,
-          description: updatedFields.description,
-          examType: (updatedFields.examType || updatedFields.type) as any,
-          level: updatedFields.level as any,
-          educationStage: updatedFields.educationStage,
-          academicYear: updatedFields.academicYear,
-          term: updatedFields.term,
-          month: updatedFields.month,
-          subjects: updatedFields.subjects,
-          courseId: updatedFields.courseId,
-          courseName: updatedFields.courseName,
-          durationMinutes: updatedFields.durationMinutes,
-          attemptsAllowed: updatedFields.attemptsAllowed,
-          passingScore:
-            typeof updatedFields.passingScore === "number"
-              ? updatedFields.passingScore
-              : updatedFields.passingScorePercent,
-          status: updatedFields.status,
-        },
-      })
-      toast.success("Exam updated successfully")
-      setIsEditModalOpen(false)
-    } catch (err: unknown) {
-      toast.error(getErrorMessage(err))
-    }
-  }
 
   const handleDuplicate = async () => {
     if (!exam) return
@@ -115,10 +78,10 @@ export default function ExamDetailPage({ id }: ExamDetailPageProps) {
           exam={exam}
           activeTab={activeTab}
           onTabChange={setActiveTab}
-          onPreview={() => setIsPreviewModalOpen(true)}
+          onPreview={() => router.push(`/academic/exams/${exam.id}/preview`)}
           onDuplicate={handleDuplicate}
           onArchive={handleArchive}
-          onEdit={() => setIsEditModalOpen(true)}
+          onEdit={() => router.push(`/academic/exams/${exam.id}/edit`)}
         />
 
         {activeTab === "overview" && <ExamOverviewTab exam={exam} />}
@@ -129,17 +92,6 @@ export default function ExamDetailPage({ id }: ExamDetailPageProps) {
 
         {activeTab === "history" && <ExamActivityHistoryTab exam={exam} />}
       </main>
-
-      {/* Edit Exam Modal */}
-      {isEditModalOpen && (
-        <ExamFormModal
-          isOpen={isEditModalOpen}
-          initialData={exam}
-          onClose={() => setIsEditModalOpen(false)}
-          onSave={handleUpdateExam}
-        />
-      )}
     </div>
   )
 }
-

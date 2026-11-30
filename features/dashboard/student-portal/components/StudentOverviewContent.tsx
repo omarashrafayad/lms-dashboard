@@ -36,8 +36,6 @@ import {
   StudentHomeTeacher,
 } from "../types/studentApi.types"
 import { StudentCourseDetailModal } from "./StudentCourseDetailModal"
-import { StudentExamTakerModal } from "./StudentExamTakerModal"
-import { StudentExamResultModal } from "./StudentExamResultModal"
 
 const DAY_NAMES = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"]
 
@@ -48,10 +46,6 @@ export function StudentOverviewContent() {
   // Modals state
   const [selectedCourseId, setSelectedCourseId] = React.useState<string | null>(null)
   const [isCourseModalOpen, setIsCourseModalOpen] = React.useState(false)
-
-  const [selectedExamId, setSelectedExamId] = React.useState<string | null>(null)
-  const [isExamTakerOpen, setIsExamTakerOpen] = React.useState(false)
-  const [isExamResultOpen, setIsExamResultOpen] = React.useState(false)
 
   const [selectedTeacher, setSelectedTeacher] =
     React.useState<StudentHomeTeacher | null>(null)
@@ -505,11 +499,13 @@ export function StudentOverviewContent() {
 
                     <button
                       type="button"
-                      onClick={() => {
-                        setSelectedExamId(exam.id)
-                        if (isDone) setIsExamResultOpen(true)
-                        else setIsExamTakerOpen(true)
-                      }}
+                      onClick={() =>
+                        router.push(
+                          isDone
+                            ? `/student/exams/${exam.id}/result`
+                            : `/student/exams/${exam.id}`
+                        )
+                      }
                       className={`px-4 py-2 rounded-xl text-white text-xs font-bold shrink-0 cursor-pointer ${
                         isDone
                           ? "bg-zinc-900 hover:bg-zinc-800"
@@ -674,29 +670,6 @@ export function StudentOverviewContent() {
           setIsCourseModalOpen(false)
           router.push(`/student/courses/${courseId}/lessons/${lessonId}`)
         }}
-      />
-
-      {/* Exam Modals */}
-      <StudentExamTakerModal
-        examId={selectedExamId}
-        isOpen={isExamTakerOpen}
-        onClose={() => setIsExamTakerOpen(false)}
-        onSubmitExam={(id) => {
-          setIsExamTakerOpen(false)
-          setSelectedExamId(id)
-          setIsExamResultOpen(true)
-        }}
-        onViewResult={(id) => {
-          setIsExamTakerOpen(false)
-          setSelectedExamId(id)
-          setIsExamResultOpen(true)
-        }}
-      />
-
-      <StudentExamResultModal
-        examId={selectedExamId}
-        isOpen={isExamResultOpen}
-        onClose={() => setIsExamResultOpen(false)}
       />
 
       {/* Teacher Profile Modal */}

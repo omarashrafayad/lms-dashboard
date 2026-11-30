@@ -23,6 +23,12 @@ import {
   submitStudentQuizAttempt,
   getStudentQuizResult,
   getStudentHome,
+  getStudentNews,
+  getStudentNewsDetail,
+  getStudentTeachers,
+  getStudentSessionOffer,
+  getStudentTeacherSlots,
+  requestStudentSessionQuote,
 } from "../api/studentPortalApi"
 import {
   StudentCoursesQueryParams,
@@ -30,6 +36,10 @@ import {
   StudentExamAttemptPayload,
   StudentSubjectsQueryParams,
   StudentQuizAttemptPayload,
+  StudentNewsQueryParams,
+  StudentTeachersQueryParams,
+  StudentSessionSlotsQueryParams,
+  StudentSessionQuotePayload,
 } from "../types/studentApi.types"
 
 export const useStudentCourses = (params: StudentCoursesQueryParams = {}) => {
@@ -90,6 +100,9 @@ export const useStudentExamResult = (examId: string, enabled = true) => {
     queryKey: ["student-exam-result", examId],
     queryFn: () => getStudentExamResult(examId),
     enabled: !!examId && enabled,
+    staleTime: 0,
+    gcTime: 0,
+    refetchOnMount: "always",
   })
 }
 
@@ -99,9 +112,9 @@ export const useSubmitStudentExamAttempt = (examId: string) => {
     mutationFn: (payload: StudentExamAttemptPayload) =>
       submitStudentExamAttempt(examId, payload),
     onSuccess: () => {
+      queryClient.removeQueries({ queryKey: ["student-exam-result", examId] })
       queryClient.invalidateQueries({ queryKey: ["student-exams"] })
       queryClient.invalidateQueries({ queryKey: ["student-exam", examId] })
-      queryClient.invalidateQueries({ queryKey: ["student-exam-result", examId] })
     },
   })
 }
@@ -178,6 +191,9 @@ export const useStudentQuizResult = (quizId: string, enabled = true) => {
     queryKey: ["student-quiz-result", quizId],
     queryFn: () => getStudentQuizResult(quizId),
     enabled: !!quizId && enabled,
+    staleTime: 0,
+    gcTime: 0,
+    refetchOnMount: "always",
   })
 }
 
@@ -187,9 +203,9 @@ export const useSubmitStudentQuizAttempt = (quizId: string) => {
     mutationFn: (payload: StudentQuizAttemptPayload) =>
       submitStudentQuizAttempt(quizId, payload),
     onSuccess: () => {
+      queryClient.removeQueries({ queryKey: ["student-quiz-result", quizId] })
       queryClient.invalidateQueries({ queryKey: ["student-quiz", quizId] })
       queryClient.invalidateQueries({ queryKey: ["student-quiz-detail", quizId] })
-      queryClient.invalidateQueries({ queryKey: ["student-quiz-result", quizId] })
       queryClient.invalidateQueries({ queryKey: ["student-lesson-quiz"] })
       queryClient.invalidateQueries({ queryKey: ["student-subject-lesson-detail"] })
       queryClient.invalidateQueries({ queryKey: ["student-course-lesson-detail"] })
@@ -202,6 +218,7 @@ export const useNextStudentQuizGroup = (quizId: string) => {
   return useMutation({
     mutationFn: (groupId: string) => getNextStudentQuizGroup(quizId, groupId),
     onSuccess: (data) => {
+      queryClient.removeQueries({ queryKey: ["student-quiz-result", quizId] })
       queryClient.setQueryData(["student-quiz", quizId], data)
       queryClient.invalidateQueries({ queryKey: ["student-quiz-detail", quizId] })
     },
@@ -212,5 +229,53 @@ export const useStudentHome = () => {
   return useQuery({
     queryKey: ["student-home"],
     queryFn: () => getStudentHome(),
+  })
+}
+
+export const useStudentNews = (params: StudentNewsQueryParams = {}) => {
+  return useQuery({
+    queryKey: ["student-news", params],
+    queryFn: () => getStudentNews(params),
+  })
+}
+
+export const useStudentNewsDetail = (newsId: string) => {
+  return useQuery({
+    queryKey: ["student-news-detail", newsId],
+    queryFn: () => getStudentNewsDetail(newsId),
+    enabled: !!newsId,
+  })
+}
+
+export const useStudentTeachers = (params: StudentTeachersQueryParams = {}) => {
+  return useQuery({
+    queryKey: ["student-teachers", params],
+    queryFn: () => getStudentTeachers(params),
+  })
+}
+
+export const useStudentSessionOffer = (teacherId: string) => {
+  return useQuery({
+    queryKey: ["student-session-offer", teacherId],
+    queryFn: () => getStudentSessionOffer(teacherId),
+    enabled: !!teacherId,
+  })
+}
+
+export const useStudentTeacherSlots = (
+  teacherId: string,
+  params: StudentSessionSlotsQueryParams = {}
+) => {
+  return useQuery({
+    queryKey: ["student-teacher-slots", teacherId, params],
+    queryFn: () => getStudentTeacherSlots(teacherId, params),
+    enabled: !!teacherId,
+  })
+}
+
+export const useStudentSessionQuote = () => {
+  return useMutation({
+    mutationFn: (payload: StudentSessionQuotePayload) =>
+      requestStudentSessionQuote(payload),
   })
 }

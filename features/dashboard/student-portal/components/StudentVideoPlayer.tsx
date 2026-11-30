@@ -168,50 +168,6 @@ export function StudentVideoPlayer({ videos, lessonTitle }: StudentVideoPlayerPr
         )}
       </div>
 
-      {/* Active Video Meta Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-3.5 rounded-2xl bg-white border border-zinc-200/80 shadow-2xs">
-        <div className="flex items-center gap-3 min-w-0">
-          <span className="size-9 rounded-xl bg-amber-50 text-brand-orange border border-amber-200/60 flex items-center justify-center shrink-0">
-            <Play className="size-4 fill-current" />
-          </span>
-          <div className="flex flex-col min-w-0">
-            <span className="text-sm font-bold text-zinc-900 truncate">
-              {activeVideo.title || lessonTitle || "Lesson Video"}
-            </span>
-            <div className="flex items-center gap-3 text-[11px] text-zinc-500">
-              <span className="flex items-center gap-1">
-                <Clock className="size-3" />
-                {formatDuration(activeVideo.durationSeconds)}
-              </span>
-              {activeVideo.fileSizeBytes > 0 && (
-                <span className="flex items-center gap-1">
-                  <HardDrive className="size-3" />
-                  {formatFileSize(activeVideo.fileSizeBytes)}
-                </span>
-              )}
-              {activeVideo.isOfflineAvailable && (
-                <span className="flex items-center gap-1 text-emerald-700 font-semibold">
-                  <CheckCircle2 className="size-3" />
-                  Offline Ready
-                </span>
-              )}
-            </div>
-          </div>
-        </div>
-
-        <a
-          href={playbackUrl}
-          download={activeVideo.title || "lesson-video.mp4"}
-          target="_blank"
-          rel="noreferrer"
-          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-brand-orange hover:brightness-105 text-white text-xs font-bold shadow-2xs transition-all cursor-pointer"
-        >
-          <Download className="size-3.5" />
-          <span>Open / Download</span>
-        </a>
-      </div>
-
-      {/* Multi-Video Playlist */}
       {sortedVideos.length > 1 && (
         <div className="p-4 rounded-2xl bg-white border border-zinc-200/80 shadow-2xs flex flex-col gap-2.5">
           <span className="text-xs font-bold text-zinc-800 uppercase tracking-wider">

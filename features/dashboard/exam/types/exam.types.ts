@@ -149,6 +149,14 @@ export interface UpdateExamPayload {
   availableFrom?: string | null
   availableTo?: string | null
   status?: string
+  questions?: {
+    questionText: string
+    questionType: string
+    points: number
+    options: string
+    correctAnswer: string
+    isRequired: boolean
+  }[]
 }
 
 export interface ExamFilterState {

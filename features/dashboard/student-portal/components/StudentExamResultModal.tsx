@@ -32,14 +32,15 @@ export function StudentExamResultModal({
     Record<string, boolean>
   >({})
 
-  const { data, isLoading, isError, refetch } = useStudentExamResult(
+  const { data, isLoading, isFetching, isError, refetch } = useStudentExamResult(
     examId || "",
     isOpen
   )
 
   if (!isOpen || !examId) return null
 
-  const payload = data || initialResult
+  const isWaitingForResult = isLoading || isFetching
+  const payload = isWaitingForResult ? null : data || initialResult
   const resultObj = payload?.result || payload
   const examObj = payload?.exam
 
@@ -99,7 +100,7 @@ export function StudentExamResultModal({
 
         {/* Body */}
         <div className="p-6 overflow-y-auto flex flex-col gap-6 bg-zinc-50/30">
-          {isLoading && !payload ? (
+          {isWaitingForResult ? (
             <div className="p-14 flex flex-col items-center justify-center gap-3">
               <Loader2 className="size-8 animate-spin text-brand-orange" />
               <p className="text-xs font-semibold text-zinc-500">

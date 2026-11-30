@@ -639,3 +639,130 @@ export interface StudentHomeResponse {
   banners: StudentHomeBannerItem[]
 }
 
+// 15. /api/v1/content/news & /api/v1/content/news/{newsId}
+export interface StudentNewsItem {
+  id: string
+  title: string
+  summary: string
+  content: string
+  imageUrl: string | null
+  isPublished: boolean
+  publishedAt: string
+  createdAt: string
+  updatedAt: string
+}
+
+export interface StudentNewsQueryParams {
+  page?: number
+  pageSize?: number
+}
+
+export interface StudentNewsResponse {
+  items: StudentNewsItem[]
+  totalCount: number
+  page: number
+  pageSize: number
+  totalPages: number
+}
+
+// 16. /api/v1/mobile/student/teachers
+export interface StudentTeachersQueryParams {
+  page?: number
+  pageSize?: number
+  search?: string
+}
+
+export interface StudentTeachersResponse {
+  items: StudentHomeTeacher[]
+  totalCount: number
+  page: number
+  pageSize: number
+  totalPages: number
+}
+
+// 17. /api/v1/mobile/student/sessions/offer/{teacherId}
+export interface StudentSessionOfferCallType {
+  callType: string
+  pointsPerMinute: number | null
+  rateSource: string
+  priceForDefaultDuration: number | null
+}
+
+export interface StudentSessionOfferResponse {
+  teacherId: string
+  teacherName: string
+  profilePhotoUrl: string | null
+  subjects: string[]
+  isTeacherAvailable: boolean | null
+  callTypes: StudentSessionOfferCallType[]
+  defaultDurationMinutes: number
+  maxDurationMinutes: number
+  pointsBalance: number
+}
+
+// 18. /api/v1/mobile/student/sessions/{teacherId}/slots
+export interface StudentSessionSlotItem {
+  startTime: string
+  endTime: string
+  time: string
+  endTimeLabel: string
+  isAvailable: boolean
+  unavailableReason: string | null
+}
+
+export interface StudentSessionDayItem {
+  date: string
+  dayOfMonth: number
+  dayName: string
+  hasAvailableSlot: boolean
+}
+
+export interface StudentSessionSlotsQueryParams {
+  date?: string
+  durationMinutes?: number
+}
+
+export interface StudentSessionSlotsResponse {
+  teacherId: string
+  date: string
+  dayName: string
+  durationMinutes: number
+  slots: StudentSessionSlotItem[]
+  days: StudentSessionDayItem[]
+}
+
+// 19. /api/v1/mobile/student/sessions/quote (POST)
+export interface StudentSessionQuotePayload {
+  teacherId: string
+  callType: string
+  date: string
+  startTime: string
+  durationMinutes: number
+  subjectId: string
+  notes: string
+}
+
+export interface StudentSessionQuoteResponse {
+  teacherId?: string
+  teacherName?: string
+  callType?: string
+  date?: string
+  startTime?: string
+  endTime?: string
+  durationMinutes?: number
+  subjectId?: string
+  subjectName?: string
+  pointsPerMinute?: number
+  totalPoints?: number
+  requiredPoints?: number
+  estimatedPoints?: number
+  pointsCost?: number
+  price?: number
+  pointsBalance?: number
+  remainingBalance?: number
+  hasSufficientBalance?: boolean
+  canBook?: boolean
+  message?: string
+  [key: string]: any
+}
+

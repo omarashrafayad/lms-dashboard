@@ -1,390 +1,519 @@
 "use client"
 
-import React, { useState } from "react"
+import * as React from "react"
 import {
   User,
   GraduationCap,
   Calendar,
-  Lock,
+  Clock,
   Mail,
   Phone,
-  MapPin,
+  ShieldCheck,
   Award,
+  RefreshCw,
+  Loader2,
+  AlertCircle,
+  ExternalLink,
+  Mic,
+  Video,
+  DollarSign,
+  Briefcase,
   BookOpen,
-  CheckCircle2,
-  Clock,
-  Shield,
-  Save,
-  Bell,
 } from "lucide-react"
-import { MOCK_TEACHER_PROFILE } from "../data/mockTeacherData"
+import { useTeacherMe } from "../hooks/useTeacherPortal"
+
+const DAY_NAMES = [
+  "Sunday",
+  "Monday",
+  "Tuesday",
+  "Wednesday",
+  "Thursday",
+  "Friday",
+  "Saturday",
+]
 
 export function TeacherProfilePage() {
-  const [profile, setProfile] = useState(MOCK_TEACHER_PROFILE)
-  const [activeTab, setActiveTab] = useState<"personal" | "qualifications" | "schedule" | "security">("personal")
-  const [saveSuccess, setSaveSuccess] = useState(false)
+  const [activeTab, setActiveTab] = React.useState<
+    "personal" | "specializations" | "sessions"
+  >("personal")
 
-  // Interactive Availability Scheduler State
-  const days = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday"]
-  const [schedule, setSchedule] = useState<Record<string, Record<string, boolean>>>({
-    Sunday: { "09:00 - 12:00 (Morning)": true, "14:00 - 17:00 (Afternoon)": true, "18:00 - 21:00 (Evening Live)": true },
-    Monday: { "09:00 - 12:00 (Morning)": false, "14:00 - 17:00 (Afternoon)": true, "18:00 - 21:00 (Evening Live)": true },
-    Tuesday: { "09:00 - 12:00 (Morning)": true, "14:00 - 17:00 (Afternoon)": true, "18:00 - 21:00 (Evening Live)": true },
-    Wednesday: { "09:00 - 12:00 (Morning)": false, "14:00 - 17:00 (Afternoon)": true, "18:00 - 21:00 (Evening Live)": true },
-    Thursday: { "09:00 - 12:00 (Morning)": true, "14:00 - 17:00 (Afternoon)": false, "18:00 - 21:00 (Evening Live)": false },
-  })
+  const { data: teacher, isLoading, isError, refetch, isFetching } = useTeacherMe()
 
-  // Notification Preferences
-  const [notifs, setNotifs] = useState({
-    newSubmissions: true,
-    urgentQuestions: true,
-    liveReminders: true,
-    weeklyDigest: false,
-  })
-
-  const toggleSlot = (day: string, slot: string) => {
-    setSchedule((prev) => ({
-      ...prev,
-      [day]: {
-        ...prev[day],
-        [slot]: !prev[day][slot],
-      },
-    }))
+  const formatDate = (iso?: string) => {
+    if (!iso) return "—"
+    try {
+      return new Date(iso).toLocaleDateString("en-US", {
+        year: "numeric",
+        month: "short",
+        day: "numeric",
+      })
+    } catch {
+      return iso
+    }
   }
 
-  const handleSave = (e: React.FormEvent) => {
-    e.preventDefault()
-    setSaveSuccess(true)
-    setTimeout(() => setSaveSuccess(false), 3000)
+  const formatDateTime = (iso?: string) => {
+    if (!iso) return "—"
+    try {
+      return new Date(iso).toLocaleString("en-US", {
+        month: "short",
+        day: "numeric",
+        hour: "2-digit",
+        minute: "2-digit",
+      })
+    } catch {
+      return iso
+    }
   }
+
+  if (isLoading) {
+    return (
+      <div className="flex flex-col gap-6">
+        <div className="h-40 rounded-3xl bg-zinc-200/70 animate-pulse" />
+        <div className="p-14 rounded-3xl bg-white border border-zinc-200/80 flex flex-col items-center justify-center gap-3">
+          <Loader2 className="size-8 animate-spin text-brand-orange" />
+          <p className="text-xs font-semibold text-zinc-500">
+            Loading instructor profile...
+          </p>
+        </div>
+      </div>
+    )
+  }
+
+  if (isError || !teacher) {
+    return (
+      <div className="p-12 rounded-3xl bg-white border border-rose-200 text-center flex flex-col items-center gap-3 shadow-2xs">
+        <AlertCircle className="size-10 text-rose-500" />
+        <h3 className="text-base font-bold text-zinc-900">
+          Failed to load instructor profile
+        </h3>
+        <button
+          type="button"
+          onClick={() => refetch()}
+          className="px-5 py-2.5 rounded-xl bg-brand-orange text-white font-bold text-xs cursor-pointer"
+        >
+          Retry
+        </button>
+      </div>
+    )
+  }
+
+  const specializations = teacher.specializations || []
+  const availabilitySlots = teacher.availabilitySlots || []
+  const upcomingSessions = teacher.sessions?.upcoming || []
+  const previousSessions = teacher.sessions?.previous || []
 
   return (
-    <div className="space-y-6">
-      {/* Action Toolbar */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 rounded-2xl bg-white border border-zinc-200/80 shadow-2xs">
-        <div className="flex items-center gap-2">
-          <span className="text-xs font-semibold text-zinc-700">Instructor Account & Credentials</span>
-          <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-50 text-amber-800 border border-amber-200/60">
-            Faculty Profile
-          </span>
+    <div className="flex flex-col gap-6 pb-12">
+      {/* Top Profile Hero Card */}
+      <div className="relative overflow-hidden p-6 md:p-8 rounded-3xl bg-gradient-to-br from-zinc-900 via-zinc-900 to-amber-950 text-white shadow-lg flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div className="absolute -right-12 -top-12 size-56 rounded-full bg-brand-orange/15 blur-3xl pointer-events-none" />
+
+        <div className="relative z-10 flex items-center gap-5">
+          <div className="size-20 rounded-2xl overflow-hidden bg-zinc-800 border-2 border-brand-orange shadow-md flex items-center justify-center shrink-0">
+            {teacher.profilePhotoUrl ? (
+              <img
+                src={teacher.profilePhotoUrl}
+                alt={teacher.fullName}
+                className="w-full h-full object-cover"
+              />
+            ) : (
+              <User className="size-9 text-brand-orange" />
+            )}
+          </div>
+
+          <div className="flex flex-col gap-1.5">
+            <div className="flex flex-wrap items-center gap-2.5">
+              <h1 className="text-xl md:text-2xl font-extrabold tracking-tight">
+                {teacher.fullName}
+              </h1>
+              <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-brand-orange text-white">
+                {teacher.role || "Instructor"}
+              </span>
+              <span
+                className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase ${
+                  teacher.isAvailable
+                    ? "bg-emerald-500/20 text-emerald-200 border border-emerald-400/30"
+                    : "bg-zinc-700 text-zinc-300"
+                }`}
+              >
+                {teacher.isAvailable ? "Available" : "Unavailable"}
+              </span>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2 text-xs text-zinc-300 font-medium">
+              {teacher.educationStage && <span>{teacher.educationStage}</span>}
+              {teacher.educationSystem && (
+                <>
+                  <span>•</span>
+                  <span>{teacher.educationSystem}</span>
+                </>
+              )}
+              <span>•</span>
+              <span className="text-amber-300 font-bold">
+                {teacher.yearsOfExperience} Years Experience
+              </span>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-4 text-[11px] text-zinc-400 pt-0.5">
+              {teacher.email && (
+                <span className="flex items-center gap-1.5">
+                  <Mail className="size-3.5 text-brand-orange" />
+                  {teacher.email}
+                </span>
+              )}
+              {teacher.phoneNumber && (
+                <span className="flex items-center gap-1.5">
+                  <Phone className="size-3.5 text-brand-orange" />
+                  {teacher.phoneNumber}
+                </span>
+              )}
+            </div>
+          </div>
         </div>
 
         <button
-          onClick={handleSave}
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-brand-orange hover:bg-brand-orange/90 text-white text-xs font-bold shadow-sm shadow-brand-orange/20 transition-all cursor-pointer self-start sm:self-auto"
+          type="button"
+          onClick={() => refetch()}
+          disabled={isFetching}
+          className="relative z-10 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-brand-orange hover:brightness-105 text-white font-bold text-xs shadow-2xs transition-all cursor-pointer w-fit"
         >
-          <Save className="w-4 h-4" />
-          {saveSuccess ? "Changes Saved!" : "Save Profile Settings"}
+          <RefreshCw className={`size-4 ${isFetching ? "animate-spin" : ""}`} />
+          <span>Refresh</span>
         </button>
       </div>
 
-      {saveSuccess && (
-        <div className="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 text-xs font-semibold flex items-center gap-2 animate-in fade-in">
-          <CheckCircle2 className="w-4 h-4" />
-          <span>Profile and availability changes updated successfully.</span>
-        </div>
-      )}
-
-      {/* Profile Overview Card */}
-      <div className="p-6 rounded-2xl border border-border bg-card shadow-sm flex flex-col sm:flex-row items-center sm:items-start gap-6">
-        <div className="w-24 h-24 rounded-2xl bg-amber-50 border-2 border-brand-orange/40 text-brand-orange font-bold text-3xl flex items-center justify-center shrink-0">
-          TE
-        </div>
-
-        <div className="flex-1 text-center sm:text-left space-y-2">
-          <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2">
-            <h2 className="text-xl font-bold text-foreground">{profile.fullName}</h2>
-            <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-brand-orange/20 text-amber-800 border border-brand-orange/30">
-              Senior Professor
-            </span>
+      {/* Pricing & Session Metrics Strip */}
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="p-5 rounded-3xl bg-white border border-zinc-200/80 shadow-2xs flex items-center gap-3.5">
+          <div className="size-11 rounded-2xl bg-amber-50 text-brand-orange flex items-center justify-center shrink-0">
+            <DollarSign className="size-5" />
           </div>
-
-          <p className="text-sm text-muted-foreground font-medium">{profile.title}</p>
-
-          <div className="flex flex-wrap items-center justify-center sm:justify-start gap-4 text-xs text-muted-foreground pt-1">
-            <span className="flex items-center gap-1">
-              <Mail className="w-3.5 h-3.5 text-brand-orange" /> {profile.email}
+          <div>
+            <span className="text-[11px] text-zinc-400 font-medium block">
+              Cost Per Hour
             </span>
-            <span className="flex items-center gap-1">
-              <Phone className="w-3.5 h-3.5 text-brand-orange" /> {profile.phone}
-            </span>
-            <span className="flex items-center gap-1">
-              <MapPin className="w-3.5 h-3.5 text-brand-orange" /> {profile.address}
+            <span className="text-lg font-extrabold text-zinc-900">
+              {teacher.costPerHour} EGP
             </span>
           </div>
         </div>
 
-        <div className="p-4 rounded-xl border border-border bg-accent/20 text-center min-w-[140px]">
-          <span className="text-xs text-muted-foreground font-semibold">Experience</span>
-          <p className="text-xl font-bold text-foreground mt-0.5">{profile.experienceYears} Years</p>
-          <span className="text-[11px] text-primary font-medium">STEM Certified</span>
+        <div className="p-5 rounded-3xl bg-white border border-zinc-200/80 shadow-2xs flex items-center gap-3.5">
+          <div className="size-11 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
+            <Mic className="size-5" />
+          </div>
+          <div>
+            <span className="text-[11px] text-zinc-400 font-medium block">
+              Audio Rate
+            </span>
+            <span className="text-lg font-extrabold text-zinc-900">
+              {teacher.audioPointsPerMinute} pts/min
+            </span>
+          </div>
+        </div>
+
+        <div className="p-5 rounded-3xl bg-white border border-zinc-200/80 shadow-2xs flex items-center gap-3.5">
+          <div className="size-11 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
+            <Video className="size-5" />
+          </div>
+          <div>
+            <span className="text-[11px] text-zinc-400 font-medium block">
+              Video Rate
+            </span>
+            <span className="text-lg font-extrabold text-zinc-900">
+              {teacher.videoPointsPerMinute} pts/min
+            </span>
+          </div>
+        </div>
+
+        <div className="p-5 rounded-3xl bg-white border border-zinc-200/80 shadow-2xs flex items-center gap-3.5">
+          <div className="size-11 rounded-2xl bg-purple-50 text-purple-600 flex items-center justify-center shrink-0">
+            <Briefcase className="size-5" />
+          </div>
+          <div>
+            <span className="text-[11px] text-zinc-400 font-medium block">
+              Platform Fee Share
+            </span>
+            <span className="text-lg font-extrabold text-zinc-900">
+              {teacher.applicationPercentage}%
+            </span>
+          </div>
         </div>
       </div>
 
       {/* Tabs */}
-      <div className="flex items-center gap-2 border-b border-border">
+      <div className="flex flex-wrap items-center gap-2 p-1.5 rounded-2xl bg-zinc-100 border border-zinc-200/70 max-w-fit">
         {[
-          { id: "personal", label: "Personal & Academic Info", icon: User },
-          { id: "qualifications", label: "Qualifications & Degrees", icon: GraduationCap },
-          { id: "schedule", label: "Weekly Live Availability", icon: Calendar },
-          { id: "security", label: "Security & Preferences", icon: Shield },
+          { key: "personal", label: "Personal & Credentials", icon: User },
+          {
+            key: "specializations",
+            label: `Specializations & Schedule (${specializations.length})`,
+            icon: GraduationCap,
+          },
+          {
+            key: "sessions",
+            label: `Sessions (${
+              (teacher.sessions?.upcomingCount ?? upcomingSessions.length) +
+              (teacher.sessions?.previousCount ?? previousSessions.length)
+            })`,
+            icon: Calendar,
+          },
         ].map((tab) => {
           const Icon = tab.icon
+          const isActive = activeTab === tab.key
           return (
             <button
-              key={tab.id}
-              onClick={() => setActiveTab(tab.id as any)}
-              className={`pb-3 px-3 text-xs sm:text-sm font-semibold border-b-2 flex items-center gap-2 transition-all ${
-                activeTab === tab.id
-                  ? "border-primary text-primary"
-                  : "border-transparent text-muted-foreground hover:text-foreground"
+              key={tab.key}
+              type="button"
+              onClick={() => setActiveTab(tab.key as any)}
+              className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                isActive
+                  ? "bg-brand-orange text-white shadow-2xs"
+                  : "bg-zinc-800/80 text-white hover:bg-zinc-900"
               }`}
             >
-              <Icon className="w-4 h-4" />
+              <Icon className="size-3.5" />
               <span>{tab.label}</span>
             </button>
           )
         })}
       </div>
 
-      {/* TAB 1: Personal Info */}
-      {activeTab === "personal" && (
-        <div className="p-6 rounded-2xl border border-border bg-card shadow-sm space-y-6">
-          <h3 className="text-base font-bold text-foreground">Teacher Profile Information</h3>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+      {/* Tab Content */}
+      <div className="p-6 md:p-8 rounded-3xl bg-white border border-zinc-200/80 shadow-2xs">
+        {/* TAB 1: PERSONAL & CREDENTIALS */}
+        {activeTab === "personal" && (
+          <div className="flex flex-col gap-6">
             <div>
-              <label className="text-xs font-bold text-foreground block mb-1">Full Name</label>
-              <input
-                type="text"
-                value={profile.fullName}
-                onChange={(e) => setProfile({ ...profile, fullName: e.target.value })}
-                className="w-full px-3 py-2 text-xs rounded-xl border border-border bg-background focus:outline-none focus:ring-1 focus:ring-primary"
-              />
+              <h2 className="text-base font-extrabold text-zinc-900">
+                Personal Details & Academic Credentials
+              </h2>
+              <p className="text-xs text-zinc-500">
+                Verified profile attributes from your instructor record
+              </p>
             </div>
 
-            <div>
-              <label className="text-xs font-bold text-foreground block mb-1">Academic Title</label>
-              <input
-                type="text"
-                value={profile.title}
-                onChange={(e) => setProfile({ ...profile, title: e.target.value })}
-                className="w-full px-3 py-2 text-xs rounded-xl border border-border bg-background focus:outline-none focus:ring-1 focus:ring-primary"
-              />
-            </div>
-
-            <div>
-              <label className="text-xs font-bold text-foreground block mb-1">Email Address</label>
-              <input
-                type="email"
-                value={profile.email}
-                onChange={(e) => setProfile({ ...profile, email: e.target.value })}
-                className="w-full px-3 py-2 text-xs rounded-xl border border-border bg-background focus:outline-none focus:ring-1 focus:ring-primary"
-              />
-            </div>
-
-            <div>
-              <label className="text-xs font-bold text-foreground block mb-1">Phone Number</label>
-              <input
-                type="text"
-                value={profile.phone}
-                onChange={(e) => setProfile({ ...profile, phone: e.target.value })}
-                className="w-full px-3 py-2 text-xs rounded-xl border border-border bg-background focus:outline-none focus:ring-1 focus:ring-primary"
-              />
-            </div>
-
-            <div>
-              <label className="text-xs font-bold text-foreground block mb-1">Specialization</label>
-              <input
-                type="text"
-                value={profile.specialization}
-                onChange={(e) => setProfile({ ...profile, specialization: e.target.value })}
-                className="w-full px-3 py-2 text-xs rounded-xl border border-border bg-background focus:outline-none focus:ring-1 focus:ring-primary"
-              />
-            </div>
-
-            <div>
-              <label className="text-xs font-bold text-foreground block mb-1">Office Address</label>
-              <input
-                type="text"
-                value={profile.address}
-                onChange={(e) => setProfile({ ...profile, address: e.target.value })}
-                className="w-full px-3 py-2 text-xs rounded-xl border border-border bg-background focus:outline-none focus:ring-1 focus:ring-primary"
-              />
-            </div>
-          </div>
-
-          <div>
-            <label className="text-xs font-bold text-foreground block mb-1">Assigned Subjects</label>
-            <div className="flex flex-wrap gap-2">
-              {profile.assignedSubjects.map((subj, idx) => (
-                <span
-                  key={idx}
-                  className="px-3 py-1 rounded-full text-xs font-semibold bg-accent/40 border border-border text-foreground"
-                >
-                  {subj}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 text-xs">
+              <div className="p-4 rounded-2xl bg-zinc-50 border border-zinc-200/70">
+                <span className="text-[11px] text-zinc-400 font-medium block">
+                  Full Name
                 </span>
-              ))}
-            </div>
-          </div>
-
-          <div>
-            <label className="text-xs font-bold text-foreground block mb-1">Professional Bio</label>
-            <textarea
-              rows={4}
-              value={profile.bio}
-              onChange={(e) => setProfile({ ...profile, bio: e.target.value })}
-              className="w-full p-3 text-xs rounded-xl border border-border bg-background focus:outline-none focus:ring-1 focus:ring-primary"
-            />
-          </div>
-        </div>
-      )}
-
-      {/* TAB 2: Qualifications */}
-      {activeTab === "qualifications" && (
-        <div className="p-6 rounded-2xl border border-border bg-card shadow-sm space-y-6">
-          <h3 className="text-base font-bold text-foreground">Degrees & Professional Accreditations</h3>
-
-          <div className="space-y-4">
-            <div className="p-4 rounded-xl border border-border bg-accent/20 flex items-start gap-3">
-              <div className="p-2 rounded-lg bg-primary/10 text-primary">
-                <GraduationCap className="w-5 h-5" />
+                <span className="text-sm font-bold text-zinc-900">
+                  {teacher.fullName || "—"}
+                </span>
               </div>
-              <div>
-                <h4 className="font-bold text-foreground text-sm">Doctor of Philosophy (Ph.D.)</h4>
-                <p className="text-xs text-muted-foreground mt-0.5">{profile.education}</p>
-                <span className="text-[11px] text-emerald-600 dark:text-emerald-400 font-semibold mt-1 inline-block">
-                  Verified Academic Credential
+              <div className="p-4 rounded-2xl bg-zinc-50 border border-zinc-200/70">
+                <span className="text-[11px] text-zinc-400 font-medium block">
+                  Email Address
+                </span>
+                <span className="text-sm font-bold text-zinc-900 truncate block">
+                  {teacher.email || "—"}
+                </span>
+              </div>
+              <div className="p-4 rounded-2xl bg-zinc-50 border border-zinc-200/70">
+                <span className="text-[11px] text-zinc-400 font-medium block">
+                  Phone Number
+                </span>
+                <span className="text-sm font-bold text-zinc-900">
+                  {teacher.phoneNumber || "—"}
+                </span>
+              </div>
+              <div className="p-4 rounded-2xl bg-zinc-50 border border-zinc-200/70">
+                <span className="text-[11px] text-zinc-400 font-medium block">
+                  National ID
+                </span>
+                <span className="text-sm font-bold text-zinc-900">
+                  {teacher.nationalId || "—"}
+                </span>
+              </div>
+              <div className="p-4 rounded-2xl bg-zinc-50 border border-zinc-200/70">
+                <span className="text-[11px] text-zinc-400 font-medium block">
+                  Gender & Birth Date
+                </span>
+                <span className="text-sm font-bold text-zinc-900 capitalize">
+                  {teacher.gender || "—"} • {formatDate(teacher.dateOfBirth)}
+                </span>
+              </div>
+              <div className="p-4 rounded-2xl bg-zinc-50 border border-zinc-200/70">
+                <span className="text-[11px] text-zinc-400 font-medium block">
+                  Account Status
+                </span>
+                <span className="text-sm font-bold text-emerald-700 flex items-center gap-1">
+                  <ShieldCheck className="size-4" />
+                  {teacher.isActive ? "Active" : "Inactive"}
                 </span>
               </div>
             </div>
 
-            <div className="space-y-2">
-              <label className="text-xs font-bold text-foreground block">Professional Certifications & Honors</label>
-              {profile.qualifications.map((qual, i) => (
-                <div
-                  key={i}
-                  className="p-3.5 rounded-xl border border-border bg-card flex items-center justify-between text-xs"
-                >
-                  <div className="flex items-center gap-2">
-                    <Award className="w-4 h-4 text-primary" />
-                    <span className="font-medium text-foreground">{qual}</span>
-                  </div>
-                  <CheckCircle2 className="w-4 h-4 text-emerald-500" />
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* TAB 3: Weekly Live Availability */}
-      {activeTab === "schedule" && (
-        <div className="p-6 rounded-2xl border border-border bg-card shadow-sm space-y-4">
-          <div>
-            <h3 className="text-base font-bold text-foreground">Weekly Office Hours & Live Clinic Availability</h3>
-            <p className="text-xs text-muted-foreground mt-0.5">
-              Select time intervals when you are available to host live sessions, Q&A office hours, or one-on-one student consultations.
-            </p>
-          </div>
-
-          <div className="border border-border rounded-xl overflow-hidden pt-2">
-            <div className="overflow-x-auto">
-              <table className="w-full text-left text-xs">
-                <thead className="bg-accent/40 border-b border-border text-muted-foreground font-semibold">
-                  <tr>
-                    <th className="py-3 px-4 w-32">Day</th>
-                    <th className="py-3 px-4 text-center">09:00 - 12:00 (Morning)</th>
-                    <th className="py-3 px-4 text-center">14:00 - 17:00 (Afternoon)</th>
-                    <th className="py-3 px-4 text-center">18:00 - 21:00 (Evening Live)</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-border">
-                  {days.map((day) => (
-                    <tr key={day} className="hover:bg-accent/20 transition-colors">
-                      <td className="py-3.5 px-4 font-bold text-foreground">{day}</td>
-
-                      {["09:00 - 12:00 (Morning)", "14:00 - 17:00 (Afternoon)", "18:00 - 21:00 (Evening Live)"].map(
-                        (slot) => {
-                          const isAvailable = schedule[day]?.[slot] ?? false
-                          return (
-                            <td key={slot} className="py-3.5 px-4 text-center">
-                              <button
-                                type="button"
-                                onClick={() => toggleSlot(day, slot)}
-                                className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
-                                  isAvailable
-                                    ? "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30"
-                                    : "bg-muted text-muted-foreground hover:bg-accent"
-                                }`}
-                              >
-                                {isAvailable ? "Available" : "Unavailable"}
-                              </button>
-                            </td>
-                          )
-                        }
-                      )}
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* TAB 4: Security & Preferences */}
-      {activeTab === "security" && (
-        <div className="p-6 rounded-2xl border border-border bg-card shadow-sm space-y-6">
-          <h3 className="text-base font-bold text-foreground">Account Security & Notifications</h3>
-
-          <div className="space-y-4">
-            <div className="p-4 rounded-xl border border-border bg-accent/20 flex items-center justify-between">
-              <div>
-                <h4 className="font-bold text-foreground text-sm">Two-Factor Authentication (2FA)</h4>
-                <p className="text-xs text-muted-foreground mt-0.5">
-                  Protect gradebook access and earnings withdrawals with SMS or Authenticator verification.
+            {/* Qualifications, Bio & History */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+              <div className="p-5 rounded-2xl bg-zinc-50 border border-zinc-200/70 flex flex-col gap-1.5">
+                <span className="text-[11px] font-bold uppercase text-zinc-400">
+                  Qualifications
+                </span>
+                <p className="font-semibold text-zinc-800 leading-relaxed">
+                  {teacher.qualifications || "—"}
                 </p>
               </div>
-              <span className="px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
-                Enabled
-              </span>
-            </div>
-
-            <div className="space-y-3 pt-2">
-              <h4 className="text-xs font-bold text-foreground uppercase tracking-wider">
-                Notification Subscriptions
-              </h4>
-
-              <div className="space-y-2">
-                {[
-                  { key: "newSubmissions", label: "New Exam & Assignment Submissions", desc: "Notify when a student uploads work waiting for grading" },
-                  { key: "urgentQuestions", label: "Student Lesson Inquiries", desc: "Notify immediately when a student asks a lesson question" },
-                  { key: "liveReminders", label: "Live Session Reminders", desc: "Send 15-minute countdown alert before scheduled live classes" },
-                ].map((item) => (
-                  <label
-                    key={item.key}
-                    className="p-3.5 rounded-xl border border-border bg-card flex items-center justify-between cursor-pointer hover:bg-accent/20 transition-colors"
-                  >
-                    <div>
-                      <span className="font-semibold text-foreground text-xs block">{item.label}</span>
-                      <span className="text-[11px] text-muted-foreground">{item.desc}</span>
-                    </div>
-                    <input
-                      type="checkbox"
-                      checked={(notifs as any)[item.key]}
-                      onChange={() =>
-                        setNotifs({ ...notifs, [item.key]: !(notifs as any)[item.key] })
-                      }
-                      className="w-4 h-4 accent-primary"
-                    />
-                  </label>
-                ))}
+              <div className="p-5 rounded-2xl bg-zinc-50 border border-zinc-200/70 flex flex-col gap-1.5">
+                <span className="text-[11px] font-bold uppercase text-zinc-400">
+                  Biography
+                </span>
+                <p className="text-zinc-700 leading-relaxed">
+                  {teacher.bio || "—"}
+                </p>
               </div>
             </div>
+
+            {teacher.history && (
+              <div className="p-5 rounded-2xl bg-zinc-50 border border-zinc-200/70 flex flex-col gap-1.5 text-xs">
+                <span className="text-[11px] font-bold uppercase text-zinc-400">
+                  Teaching History
+                </span>
+                <p className="text-zinc-700 leading-relaxed">{teacher.history}</p>
+              </div>
+            )}
           </div>
-        </div>
-      )}
+        )}
+
+        {/* TAB 2: SPECIALIZATIONS & AVAILABILITY */}
+        {activeTab === "specializations" && (
+          <div className="flex flex-col gap-6">
+            <div>
+              <h3 className="text-sm font-extrabold text-zinc-900 mb-3">
+                Subject Specializations ({specializations.length})
+              </h3>
+              {specializations.length > 0 ? (
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                  {specializations.map((sp, i) => (
+                    <div
+                      key={`${sp.subjectId}-${i}`}
+                      className="p-4 rounded-2xl bg-zinc-50 border border-zinc-200/80 flex items-center gap-3 text-xs"
+                    >
+                      <div className="size-10 rounded-xl bg-brand-orange text-white flex items-center justify-center shrink-0">
+                        <BookOpen className="size-5" />
+                      </div>
+                      <div className="flex flex-col min-w-0">
+                        <span className="font-bold text-zinc-900 truncate">
+                          {sp.subjectName}
+                        </span>
+                        <span className="text-[11px] text-zinc-500 truncate">
+                          {sp.academicStageName} • {sp.teachingLevelName}
+                        </span>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <div className="p-6 rounded-2xl bg-zinc-50 border border-dashed border-zinc-200 text-center text-xs text-zinc-500">
+                  No specializations listed.
+                </div>
+              )}
+            </div>
+
+            <div className="pt-4 border-t border-zinc-100">
+              <h3 className="text-sm font-extrabold text-zinc-900 mb-3">
+                Weekly Availability Slots ({availabilitySlots.length})
+              </h3>
+              {availabilitySlots.length > 0 ? (
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
+                  {availabilitySlots.map((slot) => (
+                    <div
+                      key={slot.id}
+                      className="p-4 rounded-2xl bg-zinc-50 border border-zinc-200/80 flex items-center justify-between"
+                    >
+                      <span className="font-bold text-zinc-900">
+                        {DAY_NAMES[slot.dayOfWeek] || `Day ${slot.dayOfWeek}`}
+                      </span>
+                      <span className="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900 font-bold">
+                        {slot.startTime} - {slot.endTime}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <div className="p-6 rounded-2xl bg-zinc-50 border border-dashed border-zinc-200 text-center text-xs text-zinc-500">
+                  No availability slots configured.
+                </div>
+              )}
+            </div>
+          </div>
+        )}
+
+        {/* TAB 3: UPCOMING & PREVIOUS SESSIONS */}
+        {activeTab === "sessions" && (
+          <div className="flex flex-col gap-6">
+            <div>
+              <h3 className="text-sm font-extrabold text-zinc-900 mb-3">
+                Upcoming Sessions ({upcomingSessions.length})
+              </h3>
+              {upcomingSessions.length > 0 ? (
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+                  {upcomingSessions.map((s) => (
+                    <div
+                      key={s.id}
+                      className="p-4 rounded-2xl bg-zinc-50 border border-zinc-200/80 flex flex-col gap-1.5"
+                    >
+                      <div className="flex items-center justify-between">
+                        <span className="font-bold text-zinc-900">{s.title}</span>
+                        <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-brand-orange text-white">
+                          {s.displayStatus || s.status}
+                        </span>
+                      </div>
+                      <span className="text-zinc-500">
+                        {s.courseOrSubject} • {s.studentName} ({s.studentCount})
+                      </span>
+                      <span className="text-zinc-500 flex items-center gap-1.5">
+                        <Clock className="size-3.5 text-brand-orange" />
+                        {formatDateTime(s.scheduledStart)} ({s.durationMinutes} mins)
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <div className="p-6 rounded-2xl bg-zinc-50 border border-dashed border-zinc-200 text-center text-xs text-zinc-500">
+                  No upcoming sessions scheduled.
+                </div>
+              )}
+            </div>
+
+            <div className="pt-4 border-t border-zinc-100">
+              <h3 className="text-sm font-extrabold text-zinc-900 mb-3">
+                Previous Sessions ({previousSessions.length})
+              </h3>
+              {previousSessions.length > 0 ? (
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+                  {previousSessions.map((s) => (
+                    <div
+                      key={s.id}
+                      className="p-4 rounded-2xl bg-zinc-50 border border-zinc-200/80 flex flex-col gap-1.5"
+                    >
+                      <div className="flex items-center justify-between">
+                        <span className="font-bold text-zinc-900">{s.title}</span>
+                        <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-zinc-200 text-zinc-700">
+                          {s.displayStatus || s.status}
+                        </span>
+                      </div>
+                      <span className="text-zinc-500">
+                        {s.courseOrSubject} • {s.studentName} ({s.studentCount})
+                      </span>
+                      <span className="text-zinc-500 flex items-center gap-1.5">
+                        <Clock className="size-3.5 text-zinc-400" />
+                        {formatDateTime(s.scheduledStart)} ({s.durationMinutes} mins)
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <div className="p-6 rounded-2xl bg-zinc-50 border border-dashed border-zinc-200 text-center text-xs text-zinc-500">
+                  No previous sessions recorded yet.
+                </div>
+              )}
+            </div>
+          </div>
+        )}
+      </div>
     </div>
   )
 }

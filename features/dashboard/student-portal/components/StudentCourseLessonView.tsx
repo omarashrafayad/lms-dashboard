@@ -20,6 +20,7 @@ import { PageHeader } from "@/components/layout/PageHeader"
 import { useStudentLessonDetail } from "../hooks/useStudentPortal"
 import { StudentVideoPlayer } from "./StudentVideoPlayer"
 import { StudentLessonMaterialsSection } from "./StudentLessonMaterialsSection"
+import { getLessonQuizActionState } from "../utils/quizHelpers"
 
 interface StudentCourseLessonViewProps {
   courseId: string
@@ -116,7 +117,7 @@ export function StudentCourseLessonView({
               <StudentVideoPlayer videos={videos} lessonTitle={lesson?.name} />
 
               {/* About Lesson */}
-              <div className="p-6 rounded-3xl bg-white border border-zinc-200/80 shadow-2xs flex flex-col gap-3">
+              {/* <div className="p-6 rounded-3xl bg-white border border-zinc-200/80 shadow-2xs flex flex-col gap-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
                     <span className="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-brand-orange text-white">
@@ -138,13 +139,15 @@ export function StudentCourseLessonView({
                 <p className="text-xs text-zinc-600 leading-relaxed">
                   {lesson?.description || "No additional lesson description provided."}
                 </p>
-              </div>
+              </div> */}
 
               {/* Study Materials */}
-              <StudentLessonMaterialsSection materials={materials} />
+              {/* <StudentLessonMaterialsSection materials={materials} /> */}
 
               {/* Lesson Quiz Section (if present) */}
-              {quiz && (
+              {quiz && (() => {
+                const quizAction = getLessonQuizActionState(quiz, quizGroups)
+                return (
                 <div className="p-6 rounded-3xl bg-white border border-amber-200/80 shadow-2xs flex flex-col gap-4">
                   <div className="flex flex-wrap items-start justify-between gap-4">
                     <div className="flex items-center gap-3">
@@ -161,18 +164,37 @@ export function StudentCourseLessonView({
                       </div>
                     </div>
 
-                    <button
-                      type="button"
-                      onClick={() =>
-                        router.push(
-                          `/student/quizzes/${quiz.id}?lessonId=${lessonId}&courseId=${courseId}`
-                        )
-                      }
-                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand-orange hover:brightness-105 text-white text-xs font-bold shadow-2xs transition-all cursor-pointer"
-                    >
-                      <PlayCircle className="size-4" />
-                      <span>{quiz.attempts > 0 ? "Continue / Review Quiz" : "Start Quiz"}</span>
-                    </button>
+                    <div className="flex flex-wrap items-center gap-2">
+                      {quizAction.showResultButton && (
+                        <button
+                          type="button"
+                          onClick={() =>
+                            router.push(
+                              `/student/quizzes/${quiz.id}/result?lessonId=${lessonId}&courseId=${courseId}`
+                            )
+                          }
+                          className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white text-xs font-bold transition-all cursor-pointer"
+                        >
+                          <Award className="size-3.5" />
+                          <span>View Result</span>
+                        </button>
+                      )}
+
+                      {quizAction.showActionButton && (
+                        <button
+                          type="button"
+                          onClick={() =>
+                            router.push(
+                              `/student/quizzes/${quiz.id}?lessonId=${lessonId}&courseId=${courseId}`
+                            )
+                          }
+                          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand-orange hover:brightness-105 text-white text-xs font-bold shadow-2xs transition-all cursor-pointer"
+                        >
+                          <PlayCircle className="size-4" />
+                          <span>{quizAction.actionLabel}</span>
+                        </button>
+                      )}
+                    </div>
                   </div>
 
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 p-3.5 rounded-2xl bg-zinc-50 border border-zinc-100 text-xs">
@@ -223,7 +245,8 @@ export function StudentCourseLessonView({
                     </div>
                   )}
                 </div>
-              )}
+                )
+              })()}
             </div>
 
             {/* Right Sidebar */}

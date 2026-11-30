@@ -130,7 +130,7 @@ export function Sidebar() {
               effectiveRole === "student"
                 ? "bg-amber-50 text-amber-700 border border-amber-200/60"
                 : effectiveRole === "instructor"
-                ? "bg-blue-50 text-blue-700 border border-blue-200/60"
+                ? "bg-amber-50 text-amber-700 border border-amber-200/60"
                 : "bg-amber-50 text-amber-700 border border-amber-200/60"
             )}
           >
@@ -203,7 +203,7 @@ export function Sidebar() {
                     className={cn(
                       "flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium transition-all group",
                       active
-                        ? "bg-blue-50/80 text-blue-900 font-semibold border-l-2 border-blue-600 pl-2.5 shadow-2xs"
+                        ? "bg-[#FFF9F2] text-[#D97706] font-semibold border-l-2 border-[#FFB543] pl-2.5 shadow-2xs"
                         : "text-zinc-500 hover:text-zinc-900 hover:bg-zinc-50"
                     )}
                   >
@@ -212,7 +212,7 @@ export function Sidebar() {
                         className={cn(
                           "size-[18px] transition-colors",
                           active
-                            ? "text-blue-600"
+                            ? "text-brand-orange"
                             : "text-zinc-400 group-hover:text-zinc-600"
                         )}
                       />

@@ -28,6 +28,7 @@ import {
 } from "../hooks/useStudentPortal"
 import { StudentVideoPlayer } from "./StudentVideoPlayer"
 import { StudentLessonMaterialsSection } from "./StudentLessonMaterialsSection"
+import { getLessonQuizActionState } from "../utils/quizHelpers"
 
 interface StudentSubjectLessonViewProps {
   subjectId: string
@@ -53,6 +54,7 @@ export function StudentSubjectLessonView({
 
   const effectiveQuizId = quiz?.id || lessonQuizData?.id
   const effectiveQuizTitle = quiz?.title || lessonQuizData?.title
+  const quizAction = getLessonQuizActionState(quiz, quizGroups)
 
   const backToUnitHref =
     placement?.chapter?.id && placement?.unit?.id
@@ -184,12 +186,12 @@ export function StudentSubjectLessonView({
 
                   {effectiveQuizId && (
                     <div className="flex flex-wrap items-center gap-2">
-                      {(quiz?.attempts ?? 0) > 0 && (
+                      {quizAction.showResultButton && (
                         <button
                           type="button"
                           onClick={() =>
                             router.push(
-                              `/student/quizzes/${effectiveQuizId}?lessonId=${lessonId}&subjectId=${subjectId}&view=result`
+                              `/student/quizzes/${effectiveQuizId}/result?lessonId=${lessonId}&subjectId=${subjectId}`
                             )
                           }
                           className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white text-xs font-bold transition-all cursor-pointer"
@@ -199,18 +201,20 @@ export function StudentSubjectLessonView({
                         </button>
                       )}
 
-                      <button
-                        type="button"
-                        onClick={() =>
-                          router.push(
-                            `/student/quizzes/${effectiveQuizId}?lessonId=${lessonId}&subjectId=${subjectId}`
-                          )
-                        }
-                        className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand-orange hover:brightness-105 text-white text-xs font-bold shadow-2xs transition-all cursor-pointer"
-                      >
-                        <PlayCircle className="size-4" />
-                        <span>{(quiz?.attempts ?? 0) > 0 ? "Take / Continue Quiz" : "Start Quiz"}</span>
-                      </button>
+                      {quizAction.showActionButton && (
+                        <button
+                          type="button"
+                          onClick={() =>
+                            router.push(
+                              `/student/quizzes/${effectiveQuizId}?lessonId=${lessonId}&subjectId=${subjectId}`
+                            )
+                          }
+                          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand-orange hover:brightness-105 text-white text-xs font-bold shadow-2xs transition-all cursor-pointer"
+                        >
+                          <PlayCircle className="size-4" />
+                          <span>{quizAction.actionLabel}</span>
+                        </button>
+                      )}
                     </div>
                   )}
                 </div>

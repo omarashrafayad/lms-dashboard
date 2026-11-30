@@ -22,6 +22,16 @@ import {
   StudentQuizAttemptPayload,
   StudentQuizResultResponse,
   StudentHomeResponse,
+  StudentNewsQueryParams,
+  StudentNewsResponse,
+  StudentNewsItem,
+  StudentTeachersQueryParams,
+  StudentTeachersResponse,
+  StudentSessionOfferResponse,
+  StudentSessionSlotsQueryParams,
+  StudentSessionSlotsResponse,
+  StudentSessionQuotePayload,
+  StudentSessionQuoteResponse,
 } from "../types/studentApi.types"
 
 const unwrap = <T>(res: { data: any }): T => {
@@ -268,4 +278,82 @@ export const getStudentQuizResult = async (
 export const getStudentHome = async (): Promise<StudentHomeResponse> => {
   const res = await clientAxios.get("/mobile/student/home")
   return unwrap<StudentHomeResponse>(res)
+}
+
+// -------------------------------------------------------------
+// 22. Content News (/api/v1/content/news & /api/v1/content/news/{newsId})
+// -------------------------------------------------------------
+export const getStudentNews = async (
+  params: StudentNewsQueryParams = {}
+): Promise<StudentNewsResponse> => {
+  const queryParams: Record<string, any> = {}
+  if (params.page !== undefined) queryParams.page = params.page
+  if (params.pageSize !== undefined) queryParams.pageSize = params.pageSize
+
+  const res = await clientAxios.get("/content/news", {
+    params: Object.keys(queryParams).length > 0 ? queryParams : undefined,
+  })
+  return unwrap<StudentNewsResponse>(res)
+}
+
+export const getStudentNewsDetail = async (
+  newsId: string
+): Promise<StudentNewsItem> => {
+  const res = await clientAxios.get(`/content/news/${newsId}`)
+  return unwrap<StudentNewsItem>(res)
+}
+
+// -------------------------------------------------------------
+// 23. My Teachers (/api/v1/mobile/student/teachers)
+// -------------------------------------------------------------
+export const getStudentTeachers = async (
+  params: StudentTeachersQueryParams = {}
+): Promise<StudentTeachersResponse> => {
+  const queryParams: Record<string, any> = {}
+  if (params.page !== undefined) queryParams.page = params.page
+  if (params.pageSize !== undefined) queryParams.pageSize = params.pageSize
+  if (params.search && params.search.trim()) queryParams.search = params.search.trim()
+
+  const res = await clientAxios.get("/mobile/student/teachers", {
+    params: Object.keys(queryParams).length > 0 ? queryParams : undefined,
+  })
+  return unwrap<StudentTeachersResponse>(res)
+}
+
+// -------------------------------------------------------------
+// 24. Teacher Session Offer (/api/v1/mobile/student/sessions/offer/{teacherId})
+// -------------------------------------------------------------
+export const getStudentSessionOffer = async (
+  teacherId: string
+): Promise<StudentSessionOfferResponse> => {
+  const res = await clientAxios.get(`/mobile/student/sessions/offer/${teacherId}`)
+  return unwrap<StudentSessionOfferResponse>(res)
+}
+
+// -------------------------------------------------------------
+// 25. Teacher Available Slots (/api/v1/mobile/student/sessions/{teacherId}/slots)
+// -------------------------------------------------------------
+export const getStudentTeacherSlots = async (
+  teacherId: string,
+  params: StudentSessionSlotsQueryParams = {}
+): Promise<StudentSessionSlotsResponse> => {
+  const queryParams: Record<string, any> = {}
+  if (params.date) queryParams.date = params.date
+  if (params.durationMinutes !== undefined)
+    queryParams.durationMinutes = params.durationMinutes
+
+  const res = await clientAxios.get(`/mobile/student/sessions/${teacherId}/slots`, {
+    params: Object.keys(queryParams).length > 0 ? queryParams : undefined,
+  })
+  return unwrap<StudentSessionSlotsResponse>(res)
+}
+
+// -------------------------------------------------------------
+// 26. Session Booking Quote (/api/v1/mobile/student/sessions/quote)
+// -------------------------------------------------------------
+export const requestStudentSessionQuote = async (
+  payload: StudentSessionQuotePayload
+): Promise<StudentSessionQuoteResponse> => {
+  const res = await clientAxios.post("/mobile/student/sessions/quote", payload)
+  return unwrap<StudentSessionQuoteResponse>(res)
 }

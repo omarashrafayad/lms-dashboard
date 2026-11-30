@@ -3,7 +3,7 @@
 import * as React from "react"
 import Link from "next/link"
 import { createPortal } from "react-dom"
-import { MoreVertical, Eye, Trash2, Loader2 } from "lucide-react"
+import { MoreVertical, Eye, Pencil, Trash2, Loader2 } from "lucide-react"
 import { ApiExam } from "../../types/exam.types"
 import { useDeleteExam, useDuplicateExam } from "../../hooks/useExams"
 import { toast } from "sonner"
@@ -118,6 +118,15 @@ export function ExamRowActions({ exam, onEdit }: ExamRowActionsProps) {
             >
               <Eye className="size-3.5 text-zinc-400" />
               <span>View Details</span>
+            </Link>
+
+            <Link
+              href={`/academic/exams/${exam.id}/edit`}
+              onClick={() => setIsOpen(false)}
+              className="flex items-center gap-2.5 px-3 py-2 text-xs font-medium text-zinc-700 hover:text-zinc-900 hover:bg-zinc-50 transition-colors cursor-pointer"
+            >
+              <Pencil className="size-3.5 text-zinc-400" />
+              <span>Edit Exam</span>
             </Link>
 
             <div className="my-1 border-t border-zinc-100" />
