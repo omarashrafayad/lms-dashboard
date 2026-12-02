@@ -1,6 +1,7 @@
 "use client"
 
 import * as React from "react"
+import Link from "next/link"
 import {
   Video,
   Clock,
@@ -13,7 +14,7 @@ import {
   AlertCircle,
   ChevronLeft,
   ChevronRight,
-  ExternalLink,
+  CheckCircle2,
   X,
   User,
   BookOpen,
@@ -166,6 +167,12 @@ export function TeacherSessionsPage() {
           {filteredSessions.map((session) => {
             const start = formatDateTime(session.scheduledStart)
             const end = formatDateTime(session.scheduledEnd)
+            const st = `${session.status} ${session.displayStatus}`.toLowerCase()
+            const isFinished =
+              st.includes("completed") || st.includes("ended") || st.includes("cancelled")
+            const roomHref = `/live-sessions/${session.sessionId}?title=${encodeURIComponent(
+              session.title || "Live Session"
+            )}&subject=${encodeURIComponent(session.subjectName || session.courseName || "")}`
 
             return (
               <div
@@ -242,27 +249,22 @@ export function TeacherSessionsPage() {
                     <span>Details</span>
                   </button>
 
-                  {session.isJoinable && session.meetingUrl ? (
-                    <a
-                      href={session.meetingUrl}
-                      target="_blank"
-                      rel="noreferrer"
+                  {!isFinished && session.sessionId ? (
+                    <Link
+                      href={roomHref}
                       className="flex-1 flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-brand-orange hover:brightness-105 text-white font-bold text-xs shadow-sm transition-all cursor-pointer"
                     >
                       <Play className="size-3.5 fill-current" />
-                      <span>Join Room Now</span>
-                    </a>
+                      <span>{session.isJoinable ? "Join Live Room" : "Start & Join"}</span>
+                    </Link>
                   ) : (
                     <button
                       type="button"
-                      disabled={!session.meetingUrl}
-                      onClick={() => {
-                        if (session.meetingUrl) window.open(session.meetingUrl, "_blank")
-                      }}
-                      className="flex-1 flex items-center justify-center gap-1.5 py-2.5 px-4 rounded-xl bg-brand-orange hover:brightness-105 text-white font-bold text-xs transition-all disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+                      disabled
+                      className="flex-1 flex items-center justify-center gap-1.5 py-2.5 px-4 rounded-xl bg-zinc-200 text-zinc-500 font-bold text-xs disabled:cursor-not-allowed"
                     >
-                      <ExternalLink className="size-3.5" />
-                      <span>Meeting Link</span>
+                      <CheckCircle2 className="size-3.5" />
+                      <span>Completed</span>
                     </button>
                   )}
                 </div>
@@ -385,16 +387,24 @@ export function TeacherSessionsPage() {
               >
                 Close
               </button>
-              {selectedSession.isJoinable && selectedSession.meetingUrl && (
-                <a
-                  href={selectedSession.meetingUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="flex-1 py-2.5 rounded-xl bg-brand-orange hover:brightness-105 text-white font-bold text-xs text-center"
-                >
-                  Join Meeting Now
-                </a>
-              )}
+              {(() => {
+                const st = `${selectedSession.status} ${selectedSession.displayStatus}`.toLowerCase()
+                const isFinished =
+                  st.includes("completed") || st.includes("ended") || st.includes("cancelled")
+                if (isFinished || !selectedSession.sessionId) return null
+                return (
+                  <Link
+                    href={`/live-sessions/${selectedSession.sessionId}?title=${encodeURIComponent(
+                      selectedSession.title || "Live Session"
+                    )}&subject=${encodeURIComponent(
+                      selectedSession.subjectName || selectedSession.courseName || ""
+                    )}`}
+                    className="flex-1 py-2.5 rounded-xl bg-brand-orange hover:brightness-105 text-white font-bold text-xs text-center"
+                  >
+                    {selectedSession.isJoinable ? "Join Live Room" : "Start & Join Room"}
+                  </Link>
+                )
+              })()}
             </div>
           </div>
         </div>

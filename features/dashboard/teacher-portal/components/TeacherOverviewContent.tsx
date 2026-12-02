@@ -220,17 +220,18 @@ export function TeacherOverviewContent() {
             </div>
           </div>
 
-          {liveSession.isJoinable && liveSession.meetingUrl && (
-            <a
-              href={liveSession.meetingUrl}
-              target="_blank"
-              rel="noreferrer"
+          {liveSession.sessionId && (
+            <Link
+              href={`/live-sessions/${liveSession.sessionId}?title=${encodeURIComponent(
+                liveSession.title || "Live Session"
+              )}&subject=${encodeURIComponent(
+                liveSession.subjectName || liveSession.courseName || ""
+              )}`}
               className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-brand-orange hover:brightness-105 text-white font-bold text-xs shadow-md shrink-0 transition-all"
             >
               <Play className="size-4 fill-current" />
-              <span>Join Live Room Now</span>
-              <ExternalLink className="size-3.5" />
-            </a>
+              <span>{liveSession.isJoinable ? "Join Live Room Now" : "Start & Join Room"}</span>
+            </Link>
           )}
         </section>
       )}
@@ -326,16 +327,18 @@ export function TeacherOverviewContent() {
                       </div>
                     </div>
 
-                    {sess.isJoinable && sess.meetingUrl ? (
-                      <a
-                        href={sess.meetingUrl}
-                        target="_blank"
-                        rel="noreferrer"
+                    {sess.sessionId ? (
+                      <Link
+                        href={`/live-sessions/${sess.sessionId}?title=${encodeURIComponent(
+                          sess.title || "Live Session"
+                        )}&subject=${encodeURIComponent(
+                          sess.subjectName || sess.courseName || ""
+                        )}`}
                         className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-brand-orange hover:brightness-105 text-white text-xs font-bold shrink-0"
                       >
                         <Play className="size-3.5 fill-current" />
-                        <span>Join</span>
-                      </a>
+                        <span>{sess.isJoinable ? "Join" : "Start"}</span>
+                      </Link>
                     ) : (
                       <span className="px-3 py-1.5 rounded-xl bg-zinc-200 text-zinc-700 text-[11px] font-bold shrink-0 text-center">
                         {sess.durationMinutes} mins

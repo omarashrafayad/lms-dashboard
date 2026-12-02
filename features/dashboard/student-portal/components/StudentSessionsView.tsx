@@ -1,6 +1,7 @@
 "use client"
 
 import * as React from "react"
+import Link from "next/link"
 import {
   Video,
   Clock,
@@ -8,15 +9,10 @@ import {
   Calendar as CalendarIcon,
   Play,
   X,
-  CheckCircle2,
-  AlertCircle,
-  ExternalLink,
   Coins,
   RefreshCw,
   User,
   PhoneCall,
-  CalendarDays,
-  List,
 } from "lucide-react"
 import { useStudentSessions } from "../hooks/useStudentPortal"
 import { StudentSessionItem } from "../types/studentApi.types"
@@ -252,27 +248,30 @@ export function StudentSessionsView() {
                     <span>View Details</span>
                   </button>
 
-                  {session.isJoinable ? (
-                    <a
-                      href={session.meetingUrl || "#"}
-                      target="_blank"
-                      rel="noreferrer"
+                  {session.isJoinable && session.sessionId ? (
+                    <Link
+                      href={`/live-sessions/${session.sessionId}?title=${encodeURIComponent(
+                        session.subjectName || "Live Classroom"
+                      )}&subject=${encodeURIComponent(
+                        session.subjectName || ""
+                      )}&instructor=${encodeURIComponent(session.teacherName || "")}`}
                       className="flex-1 flex items-center justify-center gap-2 py-2.5 rounded-xl bg-brand-orange hover:brightness-105 text-white font-bold text-xs shadow-md transition-all cursor-pointer"
                     >
                       <Play className="size-3.5 fill-current" />
                       <span>Join Room Now</span>
-                    </a>
+                    </Link>
                   ) : (
                     <button
                       type="button"
-                      disabled={!session.meetingUrl}
-                      onClick={() => {
-                        if (session.meetingUrl) window.open(session.meetingUrl, "_blank")
-                      }}
-                      className="flex-1 flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-brand-orange hover:brightness-105 text-white font-bold text-xs transition-colors disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+                      disabled
+                      className="flex-1 flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-zinc-200 text-zinc-500 font-bold text-xs disabled:cursor-not-allowed"
                     >
-                      <ExternalLink className="size-3.5" />
-                      <span>Meeting Link</span>
+                      <Clock className="size-3.5" />
+                      <span>
+                        {session.isAwaitingTeacher
+                          ? "Awaiting Teacher"
+                          : "Not Started"}
+                      </span>
                     </button>
                   )}
                 </div>
@@ -367,15 +366,17 @@ export function StudentSessionsView() {
                   Cancel Booking
                 </button>
               )}
-              {selectedSession.isJoinable && selectedSession.meetingUrl ? (
-                <a
-                  href={selectedSession.meetingUrl}
-                  target="_blank"
-                  rel="noreferrer"
+              {selectedSession.isJoinable && selectedSession.sessionId ? (
+                <Link
+                  href={`/live-sessions/${selectedSession.sessionId}?title=${encodeURIComponent(
+                    selectedSession.subjectName || "Live Classroom"
+                  )}&subject=${encodeURIComponent(
+                    selectedSession.subjectName || ""
+                  )}&instructor=${encodeURIComponent(selectedSession.teacherName || "")}`}
                   className="flex-1 py-2.5 rounded-xl bg-brand-orange text-white font-bold text-xs text-center hover:brightness-105 cursor-pointer"
                 >
-                  Join Meeting Now
-                </a>
+                  Join Live Classroom
+                </Link>
               ) : (
                 <button
                   type="button"
