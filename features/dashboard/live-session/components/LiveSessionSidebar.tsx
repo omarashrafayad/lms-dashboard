@@ -3,6 +3,7 @@
 import * as React from "react"
 import {
   useChat,
+  useLocalParticipantPermissions,
   useParticipants,
   useSpeakingParticipants,
 } from "@livekit/components-react"
@@ -67,6 +68,8 @@ export function LiveSessionSidebar({
   onClosePoll,
 }: LiveSessionSidebarProps) {
   const { chatMessages, send, isSending } = useChat()
+  const localPermissions = useLocalParticipantPermissions()
+  const canPublishData = localPermissions ? localPermissions.canPublishData !== false : true
   const participants = useParticipants()
   const speakingParticipants = useSpeakingParticipants()
   const speakingSet = React.useMemo(
@@ -107,6 +110,12 @@ export function LiveSessionSidebar({
     e.preventDefault()
     const trimmed = draft.trim()
     if (!trimmed || isSending) return
+    if (!canPublishData) {
+      setChatError(
+        "Your LiveKit access token does not allow publishing chat/data (canPublishData is false on the server)."
+      )
+      return
+    }
     setChatError(null)
     try {
       await send(trimmed)
@@ -241,6 +250,16 @@ export function LiveSessionSidebar({
             <div ref={chatEndRef} />
           </div>
 
+          {!canPublishData && (
+            <div className="mx-3 mb-2 p-2.5 rounded-xl bg-amber-950/70 border border-amber-700/60 text-amber-200 text-[11px] flex items-start gap-2">
+              <AlertCircle className="size-4 shrink-0 mt-0.5 text-brand-orange" />
+              <span>
+                Chat sending is currently disabled by server token permissions (
+                <code>canPublishData: false</code> for this role).
+              </span>
+            </div>
+          )}
+
           {chatError && (
             <div className="mx-3 mb-2 p-2.5 rounded-xl bg-rose-950/80 border border-rose-700/70 text-rose-200 text-[11px] flex items-start gap-2">
               <AlertCircle className="size-4 shrink-0 mt-0.5 text-rose-400" />
@@ -256,14 +275,17 @@ export function LiveSessionSidebar({
               type="text"
               value={draft}
               onChange={(e) => setDraft(e.target.value)}
-              placeholder="Write a message..."
+              disabled={!canPublishData}
+              placeholder={
+                canPublishData ? "Write a message..." : "Chat sending disabled by server..."
+              }
               maxLength={1000}
               aria-label="Chat message"
-              className="flex-1 bg-zinc-900 border border-zinc-700 focus:border-brand-orange rounded-xl px-3.5 py-2.5 text-xs text-white placeholder:text-zinc-500 outline-none"
+              className="flex-1 bg-zinc-900 border border-zinc-700 focus:border-brand-orange rounded-xl px-3.5 py-2.5 text-xs text-white placeholder:text-zinc-500 outline-none disabled:opacity-50"
             />
             <button
               type="submit"
-              disabled={!draft.trim() || isSending}
+              disabled={!canPublishData || !draft.trim() || isSending}
               className="p-2.5 rounded-xl bg-brand-orange hover:brightness-105 text-white disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition-all shrink-0"
               aria-label="Send message"
             >

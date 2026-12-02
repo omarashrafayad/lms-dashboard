@@ -91,6 +91,7 @@ export function LiveSessionEntry({ sessionId }: LiveSessionEntryProps) {
   const [credentials, setCredentials] = React.useState<JoinLiveSessionResponse | null>(null)
   const [startedTitle, setStartedTitle] = React.useState<string | undefined>(undefined)
   const [errorMessage, setErrorMessage] = React.useState<string | null>(null)
+  const [isWaitingForInstructor, setIsWaitingForInstructor] = React.useState(false)
   const [exitSummary, setExitSummary] = React.useState<{
     outcome: "left" | "ended" | "disconnected"
     durationSeconds?: number
@@ -104,6 +105,7 @@ export function LiveSessionEntry({ sessionId }: LiveSessionEntryProps) {
     async function initiateConnection() {
       setPhase("requestingCredentials")
       setErrorMessage(null)
+      setIsWaitingForInstructor(false)
       setExitSummary(null)
       setCredentials(null)
 
@@ -162,7 +164,18 @@ export function LiveSessionEntry({ sessionId }: LiveSessionEntryProps) {
         setPhase("connected")
       } catch (err) {
         if (ignore) return
-        setErrorMessage(extractSafeErrorMessage(err))
+        const msg = extractSafeErrorMessage(err)
+        const lower = msg.toLowerCase()
+        const notStartedYet =
+          !isTeacher &&
+          (lower.includes("not started") ||
+            lower.includes("hasn't started") ||
+            lower.includes("waiting") ||
+            lower.includes("scheduled") ||
+            lower.includes("not active") ||
+            lower.includes("not live"))
+        setIsWaitingForInstructor(notStartedYet)
+        setErrorMessage(msg)
         setPhase("error")
       }
     }
@@ -176,6 +189,15 @@ export function LiveSessionEntry({ sessionId }: LiveSessionEntryProps) {
   const handleRetry = () => {
     setAttemptNonce((n) => n + 1)
   }
+
+  // Auto-poll every 5 seconds while student is in the waiting room for the instructor to start
+  React.useEffect(() => {
+    if (phase !== "error" || !isWaitingForInstructor || isTeacher) return
+    const timer = window.setTimeout(() => {
+      setAttemptNonce((n) => n + 1)
+    }, 5000)
+    return () => window.clearTimeout(timer)
+  }, [phase, isWaitingForInstructor, isTeacher])
 
   const handleExited = React.useCallback(
     (outcome: "left" | "ended" | "disconnected", durationSeconds?: number) => {
@@ -283,15 +305,31 @@ export function LiveSessionEntry({ sessionId }: LiveSessionEntryProps) {
     return (
       <div className="min-h-screen bg-zinc-950 text-white flex items-center justify-center p-6">
         <div
-          role="alert"
-          className="w-full max-w-md rounded-3xl bg-zinc-900 border border-rose-500/30 p-8 shadow-2xl text-center flex flex-col items-center gap-4"
+          role={isWaitingForInstructor ? "status" : "alert"}
+          className={`w-full max-w-md rounded-3xl bg-zinc-900 border p-8 shadow-2xl text-center flex flex-col items-center gap-4 ${
+            isWaitingForInstructor ? "border-amber-500/30" : "border-rose-500/30"
+          }`}
         >
-          <div className="size-16 rounded-2xl bg-rose-500/15 text-rose-400 border border-rose-500/30 flex items-center justify-center">
-            <AlertCircle className="size-8" />
+          <div
+            className={`size-16 rounded-2xl border flex items-center justify-center ${
+              isWaitingForInstructor
+                ? "bg-amber-500/15 text-brand-orange border-amber-500/30"
+                : "bg-rose-500/15 text-rose-400 border-rose-500/30"
+            }`}
+          >
+            {isWaitingForInstructor ? (
+              <Clock className="size-8 animate-pulse" />
+            ) : (
+              <AlertCircle className="size-8" />
+            )}
           </div>
-          <h1 className="text-xl font-extrabold tracking-tight">Unable to Join Session</h1>
+          <h1 className="text-xl font-extrabold tracking-tight">
+            {isWaitingForInstructor ? "Waiting for Instructor" : "Unable to Join Session"}
+          </h1>
           <p className="text-xs text-zinc-300 leading-relaxed max-w-sm">
-            {errorMessage || "Could not establish connection to the live classroom."}
+            {isWaitingForInstructor
+              ? "The live classroom has not been started by the instructor yet. Checking automatically every 5 seconds..."
+              : errorMessage || "Could not establish connection to the live classroom."}
           </p>
 
           <div className="flex items-center gap-3 w-full pt-2">
@@ -308,7 +346,7 @@ export function LiveSessionEntry({ sessionId }: LiveSessionEntryProps) {
               className="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-3 rounded-xl bg-brand-orange hover:brightness-105 text-white font-bold text-xs shadow-md transition-all cursor-pointer"
             >
               <RefreshCw className="size-4" />
-              <span>Try Again</span>
+              <span>{isWaitingForInstructor ? "Check Now" : "Try Again"}</span>
             </button>
           </div>
         </div>

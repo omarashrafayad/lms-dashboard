@@ -164,12 +164,30 @@ export function StudentSessionsView() {
           {displayedSessions.map((session) => {
             const startObj = formatSessionTime(session.scheduledStart)
             const endObj = formatSessionTime(session.scheduledEnd)
+            const st = `${session.sessionStatus || ""} ${session.bookingStatus || ""}`.toLowerCase()
+            const isFinished =
+              st.includes("completed") ||
+              st.includes("ended") ||
+              st.includes("cancelled") ||
+              st.includes("canceled")
+            const isLiveOrActive =
+              session.isJoinable ||
+              st.includes("live") ||
+              st.includes("active") ||
+              st.includes("started") ||
+              st.includes("inprogress") ||
+              st.includes("ongoing")
+            const roomHref = `/live-sessions/${session.sessionId}?title=${encodeURIComponent(
+              session.subjectName || "Live Classroom"
+            )}&subject=${encodeURIComponent(
+              session.subjectName || ""
+            )}&instructor=${encodeURIComponent(session.teacherName || "")}`
 
             return (
               <div
                 key={session.sessionId || session.bookingId}
                 className={`p-6 rounded-3xl border flex flex-col justify-between gap-5 transition-all shadow-2xs hover:shadow-md ${
-                  session.isJoinable
+                  isLiveOrActive
                     ? "bg-amber-50/30 border-amber-300 ring-2 ring-amber-400/20"
                     : "bg-white border-zinc-200/80"
                 }`}
@@ -182,14 +200,14 @@ export function StudentSessionsView() {
                     </span>
 
                     <div className="flex items-center gap-2">
-                      {session.isJoinable && (
+                      {isLiveOrActive && (
                         <span className="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-red-600 text-white flex items-center gap-1.5 shadow-2xs animate-pulse">
                           <Radio className="size-3" />
                           LIVE NOW
                         </span>
                       )}
 
-                      {session.isAwaitingTeacher && (
+                      {session.isAwaitingTeacher && !isLiveOrActive && (
                         <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-100 text-amber-800">
                           Waiting for Teacher
                         </span>
@@ -248,17 +266,13 @@ export function StudentSessionsView() {
                     <span>View Details</span>
                   </button>
 
-                  {session.isJoinable && session.sessionId ? (
+                  {!isFinished && session.sessionId ? (
                     <Link
-                      href={`/live-sessions/${session.sessionId}?title=${encodeURIComponent(
-                        session.subjectName || "Live Classroom"
-                      )}&subject=${encodeURIComponent(
-                        session.subjectName || ""
-                      )}&instructor=${encodeURIComponent(session.teacherName || "")}`}
+                      href={roomHref}
                       className="flex-1 flex items-center justify-center gap-2 py-2.5 rounded-xl bg-brand-orange hover:brightness-105 text-white font-bold text-xs shadow-md transition-all cursor-pointer"
                     >
                       <Play className="size-3.5 fill-current" />
-                      <span>Join Room Now</span>
+                      <span>{isLiveOrActive ? "Join Room Now" : "Join Classroom"}</span>
                     </Link>
                   ) : (
                     <button
@@ -268,9 +282,9 @@ export function StudentSessionsView() {
                     >
                       <Clock className="size-3.5" />
                       <span>
-                        {session.isAwaitingTeacher
-                          ? "Awaiting Teacher"
-                          : "Not Started"}
+                        {st.includes("cancelled") || st.includes("canceled")
+                          ? "Cancelled"
+                          : "Completed"}
                       </span>
                     </button>
                   )}
@@ -366,26 +380,43 @@ export function StudentSessionsView() {
                   Cancel Booking
                 </button>
               )}
-              {selectedSession.isJoinable && selectedSession.sessionId ? (
-                <Link
-                  href={`/live-sessions/${selectedSession.sessionId}?title=${encodeURIComponent(
-                    selectedSession.subjectName || "Live Classroom"
-                  )}&subject=${encodeURIComponent(
-                    selectedSession.subjectName || ""
-                  )}&instructor=${encodeURIComponent(selectedSession.teacherName || "")}`}
-                  className="flex-1 py-2.5 rounded-xl bg-brand-orange text-white font-bold text-xs text-center hover:brightness-105 cursor-pointer"
-                >
-                  Join Live Classroom
-                </Link>
-              ) : (
-                <button
-                  type="button"
-                  onClick={() => setIsDetailOpen(false)}
-                  className="flex-1 py-2.5 rounded-xl bg-zinc-900 text-white font-bold text-xs hover:bg-black cursor-pointer"
-                >
-                  Close
-                </button>
-              )}
+              {(() => {
+                const modalSt = `${selectedSession.sessionStatus || ""} ${
+                  selectedSession.bookingStatus || ""
+                }`.toLowerCase()
+                const isModalFinished =
+                  modalSt.includes("completed") ||
+                  modalSt.includes("ended") ||
+                  modalSt.includes("cancelled") ||
+                  modalSt.includes("canceled")
+
+                if (!isModalFinished && selectedSession.sessionId) {
+                  return (
+                    <Link
+                      href={`/live-sessions/${selectedSession.sessionId}?title=${encodeURIComponent(
+                        selectedSession.subjectName || "Live Classroom"
+                      )}&subject=${encodeURIComponent(
+                        selectedSession.subjectName || ""
+                      )}&instructor=${encodeURIComponent(
+                        selectedSession.teacherName || ""
+                      )}`}
+                      className="flex-1 py-2.5 rounded-xl bg-brand-orange text-white font-bold text-xs text-center hover:brightness-105 cursor-pointer"
+                    >
+                      Join Live Classroom
+                    </Link>
+                  )
+                }
+
+                return (
+                  <button
+                    type="button"
+                    onClick={() => setIsDetailOpen(false)}
+                    className="flex-1 py-2.5 rounded-xl bg-zinc-900 text-white font-bold text-xs hover:bg-black cursor-pointer"
+                  >
+                    Close
+                  </button>
+                )
+              })()}
             </div>
           </div>
         </div>

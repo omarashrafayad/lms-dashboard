@@ -77,6 +77,10 @@ export const useStudentSessions = () => {
   return useQuery({
     queryKey: ["student-sessions"],
     queryFn: () => getStudentSessions(),
+    staleTime: 0,
+    refetchOnMount: "always",
+    refetchOnWindowFocus: true,
+    refetchInterval: 15000,
   })
 }
 
