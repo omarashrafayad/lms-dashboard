@@ -1,5 +1,5 @@
 import { Metadata } from "next"
-import { SupportMainPage } from "@/features/dashboard/support/template/SupportMainPage"
+import { SupportMainPage } from "@/features/shared/support/template/SupportMainPage"
 
 export const metadata: Metadata = {
   title: "Support & Help Center | LMS Dashboard",

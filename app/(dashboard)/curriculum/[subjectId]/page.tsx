@@ -1,4 +1,4 @@
-import CurriculumStructurePage from "@/features/dashboard/curriculum/template/curriculumStructurePage"
+import CurriculumStructurePage from "@/features/admin/curriculum/template/curriculumStructurePage"
 
 export const metadata = {
   title: "Subject Structure | Scholar Admin Console",

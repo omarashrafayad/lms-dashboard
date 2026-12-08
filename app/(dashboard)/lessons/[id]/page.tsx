@@ -1,4 +1,4 @@
-import LessonDetailPage from "@/features/dashboard/lesson/template/lessonDetailPage"
+import LessonDetailPage from "@/features/admin/lesson/template/lessonDetailPage"
 
 export const metadata = {
   title: "Lesson Details | Scholar Admin Console",

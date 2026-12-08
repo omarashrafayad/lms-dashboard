@@ -1,7 +1,7 @@
 "use client"
 
 import { PageHeader } from "@/components/layout/PageHeader"
-import { StudentCertificatesView } from "@/features/dashboard/student-portal/components/StudentCertificatesView"
+import { StudentCertificatesView } from "@/features/student-portal/components/StudentCertificatesView"
 
 export default function StudentCertificatesRoute() {
   return (

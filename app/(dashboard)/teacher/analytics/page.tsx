@@ -1,7 +1,7 @@
 "use client"
 
 import { PageHeader } from "@/components/layout/PageHeader"
-import { TeacherAnalyticsPage } from "@/features/dashboard/teacher-portal/components/TeacherAnalyticsPage"
+import { TeacherAnalyticsPage } from "@/features/teacher-portal/components/TeacherAnalyticsPage"
 
 export default function TeacherAnalyticsRoute() {
   return (

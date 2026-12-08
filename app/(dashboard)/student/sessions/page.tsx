@@ -1,7 +1,7 @@
 "use client"
 
 import { PageHeader } from "@/components/layout/PageHeader"
-import { StudentSessionsView } from "@/features/dashboard/student-portal/components/StudentSessionsView"
+import { StudentSessionsView } from "@/features/student-portal/components/StudentSessionsView"
 
 export default function StudentSessionsRoute() {
   return (

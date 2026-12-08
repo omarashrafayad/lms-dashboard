@@ -1,5 +1,5 @@
 import { Metadata } from "next"
-import TeachingLevelsPage from "@/features/dashboard/reference-data/template/TeachingLevelsPage"
+import TeachingLevelsPage from "@/features/admin/reference-data/template/TeachingLevelsPage"
 
 export const metadata: Metadata = {
   title: "Teaching Levels | LMS Admin",

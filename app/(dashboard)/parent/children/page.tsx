@@ -1,5 +1,5 @@
 import { PageHeader } from "@/components/layout/PageHeader"
-import { ParentChildrenView } from "@/features/dashboard/parent-portal/components/ParentChildrenView"
+import { ParentChildrenView } from "@/features/parent-portal/components/ParentChildrenView"
 
 export default function ParentChildrenPage() {
   return (

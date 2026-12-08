@@ -1,5 +1,5 @@
 import { Metadata } from "next"
-import QuizzesListPage from "@/features/dashboard/content-curriculum/template/QuizzesListPage"
+import QuizzesListPage from "@/features/admin/content-curriculum/template/QuizzesListPage"
 
 export const metadata: Metadata = {
   title: "Quizzes & Assessments | LMS Admin",

@@ -1,5 +1,5 @@
 import { PageHeader } from "@/components/layout/PageHeader"
-import { ParentProfileView } from "@/features/dashboard/parent-portal/components/ParentProfileView"
+import { ParentProfileView } from "@/features/parent-portal/components/ParentProfileView"
 
 export default function ParentProfilePage() {
   return (

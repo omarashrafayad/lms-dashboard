@@ -1,7 +1,7 @@
 "use client"
 
 import { PageHeader } from "@/components/layout/PageHeader"
-import { StudentNewsView } from "@/features/dashboard/student-portal/components/StudentNewsView"
+import { StudentNewsView } from "@/features/student-portal/components/StudentNewsView"
 
 export default function StudentNewsRoute() {
   return (

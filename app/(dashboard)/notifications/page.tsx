@@ -1,5 +1,5 @@
 import { Metadata } from "next"
-import NotificationsMainPage from "@/features/dashboard/notifications/template/notificationsMainPage"
+import NotificationsMainPage from "@/features/shared/notifications/template/notificationsMainPage"
 
 export const metadata: Metadata = {
   title: "Notifications & Announcements | LMS Admin",

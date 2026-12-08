@@ -1,7 +1,7 @@
 "use client"
 
 import { PageHeader } from "@/components/layout/PageHeader"
-import { StudentResultsView } from "@/features/dashboard/student-portal/components/StudentResultsView"
+import { StudentResultsView } from "@/features/student-portal/components/StudentResultsView"
 
 export default function StudentResultsRoute() {
   return (

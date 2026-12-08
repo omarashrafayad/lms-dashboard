@@ -3,9 +3,9 @@
 import React, { useEffect, useState } from "react"
 import { useAuthStore } from "@/stores/useAuthStore"
 import { isInstructorRole, isStudentRole } from "@/features/auth/types/auth.types"
-import DashboardOverviewPage from "@/features/dashboard/overview/template/DashboardOverviewPage"
-import { StudentDashboardPage } from "@/features/dashboard/student-portal/template/StudentDashboardPage"
-import { TeacherDashboardPage } from "@/features/dashboard/teacher-portal/template/TeacherDashboardPage"
+import DashboardOverviewPage from "@/features/admin/overview/template/DashboardOverviewPage"
+import { StudentDashboardPage } from "@/features/student-portal/template/StudentDashboardPage"
+import { TeacherDashboardPage } from "@/features/teacher-portal/template/TeacherDashboardPage"
 
 export default function OverviewPage() {
   const role = useAuthStore((s) => s.role)

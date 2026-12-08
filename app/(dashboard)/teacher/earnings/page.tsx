@@ -1,7 +1,7 @@
 "use client"
 
 import { PageHeader } from "@/components/layout/PageHeader"
-import { TeacherEarningsPage } from "@/features/dashboard/teacher-portal/components/TeacherEarningsPage"
+import { TeacherEarningsPage } from "@/features/teacher-portal/components/TeacherEarningsPage"
 
 export default function TeacherEarningsRoute() {
   return (

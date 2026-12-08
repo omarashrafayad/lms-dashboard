@@ -20,8 +20,44 @@ import {
   STUDENT_SIDEBAR_ITEMS,
   TEACHER_SIDEBAR_ITEMS,
   PARENT_SIDEBAR_ITEMS,
+  NavSingleItem,
   filterSidebarItems,
 } from "./sidebarConfig"
+
+type PortalRole = "student" | "instructor" | "parent"
+
+const PORTAL_SIDEBAR_META: Record<
+  PortalRole,
+  {
+    portalName: string
+    sectionLabel: string
+    badgeLabel: string
+    profileHref: string
+    items: NavSingleItem[]
+  }
+> = {
+  student: {
+    portalName: "Student Portal",
+    sectionLabel: "LEARNING MENU",
+    badgeLabel: "student",
+    profileHref: "/student/profile",
+    items: STUDENT_SIDEBAR_ITEMS,
+  },
+  instructor: {
+    portalName: "Instructor Portal",
+    sectionLabel: "TEACHING MENU",
+    badgeLabel: "Instructor",
+    profileHref: "/teacher/profile",
+    items: TEACHER_SIDEBAR_ITEMS,
+  },
+  parent: {
+    portalName: "Parent Portal",
+    sectionLabel: "FAMILY MENU",
+    badgeLabel: "parent",
+    profileHref: "/parent/profile",
+    items: PARENT_SIDEBAR_ITEMS,
+  },
+}
 
 export function Sidebar() {
   const pathname = usePathname()
@@ -104,6 +140,11 @@ export function Sidebar() {
 
   const isSettingsActive = pathname.startsWith("/settings")
 
+  const portalConfig =
+    effectiveRole !== "admin"
+      ? PORTAL_SIDEBAR_META[effectiveRole as PortalRole]
+      : null
+
   return (
     <aside className="w-64 min-w-[16rem] h-screen sticky top-0 flex flex-col justify-between bg-white border-r border-zinc-200/80 px-4 py-6 select-none z-30 overflow-y-auto">
       {/* Top: Brand Logo & Role Pill */}
@@ -118,28 +159,13 @@ export function Sidebar() {
                 LMS
               </span>
               <span className="text-[11px] font-medium text-zinc-400 capitalize">
-                {effectiveRole === "student"
-                  ? "Student Portal"
-                  : effectiveRole === "instructor"
-                  ? "Instructor Portal"
-                  : effectiveRole === "parent"
-                  ? "Parent Portal"
-                  : "Admin Workspace"}
+                {portalConfig ? portalConfig.portalName : "Admin Workspace"}
               </span>
             </div>
           </div>
 
-          <span
-            className={cn(
-              "px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider",
-              effectiveRole === "student"
-                ? "bg-amber-50 text-amber-700 border border-amber-200/60"
-                : effectiveRole === "instructor"
-                ? "bg-amber-50 text-amber-700 border border-amber-200/60"
-                : "bg-amber-50 text-amber-700 border border-amber-200/60"
-            )}
-          >
-            {effectiveRole === "instructor" ? "Instructor" : effectiveRole}
+          <span className="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-amber-50 text-amber-700 border border-amber-200/60">
+            {portalConfig ? portalConfig.badgeLabel : effectiveRole}
           </span>
         </div>
 
@@ -147,13 +173,7 @@ export function Sidebar() {
         <div>
           <div className="px-3 mb-2 flex items-center justify-between text-[11px] font-semibold text-zinc-400 tracking-wider uppercase">
             <span>
-              {effectiveRole === "student"
-                ? "LEARNING MENU"
-                : effectiveRole === "instructor"
-                ? "TEACHING MENU"
-                : effectiveRole === "parent"
-                ? "FAMILY MENU"
-                : "MAIN"}
+              {portalConfig ? portalConfig.sectionLabel : "MAIN"}
             </span>
           </div>
 
@@ -166,71 +186,9 @@ export function Sidebar() {
                 <div className="h-9 w-full rounded-xl bg-zinc-100/70 animate-pulse" />
                 <div className="h-9 w-full rounded-xl bg-zinc-100/70 animate-pulse" />
               </div>
-            ) : effectiveRole === "student" ? (
-              /* STUDENT NAVIGATION ONLY */
-              STUDENT_SIDEBAR_ITEMS.map((item) => {
-                const Icon = item.icon
-                const active = item.isActive ? item.isActive(pathname) : pathname.startsWith(item.href)
-
-                return (
-                  <Link
-                    key={item.id}
-                    href={item.href}
-                    className={cn(
-                      "flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium transition-all group",
-                      active
-                        ? "bg-[#FFF9F2] text-[#D97706] font-semibold border-l-2 border-[#FFB543] pl-2.5 shadow-2xs"
-                        : "text-zinc-500 hover:text-zinc-900 hover:bg-zinc-50"
-                    )}
-                  >
-                    <div className="flex items-center gap-3">
-                      <Icon
-                        className={cn(
-                          "size-[18px] transition-colors",
-                          active
-                            ? "text-brand-orange"
-                            : "text-zinc-400 group-hover:text-zinc-600"
-                        )}
-                      />
-                      <span>{item.label}</span>
-                    </div>
-                  </Link>
-                )
-              })
-            ) : effectiveRole === "instructor" ? (
-              /* INSTRUCTOR / TEACHER NAVIGATION ONLY */
-              TEACHER_SIDEBAR_ITEMS.map((item) => {
-                const Icon = item.icon
-                const active = item.isActive ? item.isActive(pathname) : pathname.startsWith(item.href)
-
-                return (
-                  <Link
-                    key={item.id}
-                    href={item.href}
-                    className={cn(
-                      "flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium transition-all group",
-                      active
-                        ? "bg-[#FFF9F2] text-[#D97706] font-semibold border-l-2 border-[#FFB543] pl-2.5 shadow-2xs"
-                        : "text-zinc-500 hover:text-zinc-900 hover:bg-zinc-50"
-                    )}
-                  >
-                    <div className="flex items-center gap-3">
-                      <Icon
-                        className={cn(
-                          "size-[18px] transition-colors",
-                          active
-                            ? "text-brand-orange"
-                            : "text-zinc-400 group-hover:text-zinc-600"
-                        )}
-                      />
-                      <span>{item.label}</span>
-                    </div>
-                  </Link>
-                )
-              })
-            ) : effectiveRole === "parent" ? (
-              /* PARENT NAVIGATION ONLY */
-              PARENT_SIDEBAR_ITEMS.map((item) => {
+            ) : portalConfig ? (
+              /* ROLE-BASED PORTAL NAVIGATION (Student / Instructor / Parent) */
+              portalConfig.items.map((item) => {
                 const Icon = item.icon
                 const active = item.isActive ? item.isActive(pathname) : pathname.startsWith(item.href)
 
@@ -422,15 +380,7 @@ export function Sidebar() {
       {/* Bottom Profile / Quick Info Card */}
       <div className="flex flex-col gap-2 pt-4 border-t border-zinc-100">
         <Link
-          href={
-            effectiveRole === "student"
-              ? "/student/profile"
-              : effectiveRole === "instructor"
-              ? "/teacher/profile"
-              : effectiveRole === "parent"
-              ? "/parent/profile"
-              : "/settings"
-          }
+          href={portalConfig ? portalConfig.profileHref : "/settings"}
           className={cn(
             "flex items-center justify-between px-3 py-2 rounded-xl text-xs font-medium transition-all group bg-zinc-50/70 border border-zinc-100 hover:bg-zinc-100",
             (isSettingsActive || pathname.includes("/profile")) && "bg-zinc-100 text-zinc-900 font-semibold"

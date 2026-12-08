@@ -1,4 +1,4 @@
-import CourseListPage from "@/features/dashboard/course/template/courseListPage"
+import CourseListPage from "@/features/admin/course/template/courseListPage"
 
 export const metadata = {
   title: "Courses | Scholar Admin Console",

@@ -1,5 +1,5 @@
 import * as React from "react"
-import { StudentQuizPlayerView } from "@/features/dashboard/student-portal/components/StudentQuizPlayerView"
+import { StudentQuizPlayerView } from "@/features/student-portal/components/StudentQuizPlayerView"
 
 interface PageProps {
   params: Promise<{ quizId: string }>

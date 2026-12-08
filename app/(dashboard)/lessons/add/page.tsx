@@ -1,4 +1,4 @@
-import LessonAddPage from "@/features/dashboard/lesson/template/lessonAddPage"
+import LessonAddPage from "@/features/admin/lesson/template/lessonAddPage"
 
 export const metadata = {
   title: "Add Lesson | Scholar Admin Console",

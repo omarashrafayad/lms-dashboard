@@ -1,7 +1,7 @@
 "use client"
 
 import { PageHeader } from "@/components/layout/PageHeader"
-import { StudentAssignmentsView } from "@/features/dashboard/student-portal/components/StudentAssignmentsView"
+import { StudentAssignmentsView } from "@/features/student-portal/components/StudentAssignmentsView"
 
 export default function StudentAssignmentsRoute() {
   return (

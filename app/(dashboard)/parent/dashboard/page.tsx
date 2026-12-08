@@ -1,4 +1,4 @@
-import { ParentDashboardPage } from "@/features/dashboard/parent-portal/template/ParentDashboardPage"
+import { ParentDashboardPage } from "@/features/parent-portal/template/ParentDashboardPage"
 
 export default function Page() {
   return <ParentDashboardPage />

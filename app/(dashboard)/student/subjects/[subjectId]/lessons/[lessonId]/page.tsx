@@ -1,4 +1,4 @@
-import { StudentSubjectLessonView } from "@/features/dashboard/student-portal/components/StudentSubjectLessonView"
+import { StudentSubjectLessonView } from "@/features/student-portal/components/StudentSubjectLessonView"
 
 interface PageProps {
   params: Promise<{ subjectId: string; lessonId: string }>

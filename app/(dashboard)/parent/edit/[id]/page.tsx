@@ -1,4 +1,4 @@
-import ParentEditPage from "@/features/dashboard/parent/template/parentEditPage"
+import ParentEditPage from "@/features/admin/parent/template/parentEditPage"
 
 interface PageProps {
   params: Promise<{ id: string }>

@@ -1,5 +1,5 @@
 import { Metadata } from "next"
-import CouponsMainPage from "@/features/dashboard/coupons/template/couponsMainPage"
+import CouponsMainPage from "@/features/admin/coupons/template/couponsMainPage"
 
 export const metadata: Metadata = {
   title: "Promotional Coupons | LMS Admin",

@@ -1,5 +1,5 @@
 import { PageHeader } from "@/components/layout/PageHeader"
-import { ParentFinanceView } from "@/features/dashboard/parent-portal/components/ParentFinanceView"
+import { ParentFinanceView } from "@/features/parent-portal/components/ParentFinanceView"
 
 export default function ParentFinancePage() {
   return (

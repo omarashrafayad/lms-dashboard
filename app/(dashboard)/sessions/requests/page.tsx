@@ -1,5 +1,5 @@
 import { Metadata } from "next"
-import { RescheduleRequestsPage } from "@/features/dashboard/session/template/rescheduleRequestsPage"
+import { RescheduleRequestsPage } from "@/features/admin/session/template/rescheduleRequestsPage"
 
 export const metadata: Metadata = {
   title: "Session Reschedule Requests | Scholar LMS Admin",

@@ -1,5 +1,5 @@
 import { PageHeader } from "@/components/layout/PageHeader"
-import { ParentInvoiceDetailView } from "@/features/dashboard/parent-portal/components/ParentInvoiceDetailView"
+import { ParentInvoiceDetailView } from "@/features/parent-portal/components/ParentInvoiceDetailView"
 
 interface PageProps {
   params: Promise<{ invoiceId: string }>

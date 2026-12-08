@@ -1,5 +1,5 @@
 import { PageHeader } from "@/components/layout/PageHeader"
-import { ParentChildDetailView } from "@/features/dashboard/parent-portal/components/ParentChildDetailView"
+import { ParentChildDetailView } from "@/features/parent-portal/components/ParentChildDetailView"
 
 interface PageProps {
   params: Promise<{ childId: string }>

@@ -1,5 +1,5 @@
 import { PageHeader } from "@/components/layout/PageHeader"
-import { ParentPerformanceView } from "@/features/dashboard/parent-portal/components/ParentPerformanceView"
+import { ParentPerformanceView } from "@/features/parent-portal/components/ParentPerformanceView"
 
 export default function ParentPerformancePage() {
   return (

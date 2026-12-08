@@ -1,5 +1,5 @@
 import { Metadata } from "next"
-import ChaptersListPage from "@/features/dashboard/content-curriculum/template/ChaptersListPage"
+import ChaptersListPage from "@/features/admin/content-curriculum/template/ChaptersListPage"
 
 export const metadata: Metadata = {
   title: "Curriculum Chapters | LMS Admin",

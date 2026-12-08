@@ -1,4 +1,4 @@
-import ParentDetailPage from "@/features/dashboard/parent/template/parentDetailPage"
+import ParentDetailPage from "@/features/admin/parent/template/parentDetailPage"
 
 interface PageProps {
   params: Promise<{ id: string }>

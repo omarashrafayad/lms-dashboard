@@ -1,5 +1,5 @@
 import { Metadata } from "next"
-import EducationSystemsPage from "@/features/dashboard/reference-data/template/EducationSystemsPage"
+import EducationSystemsPage from "@/features/admin/reference-data/template/EducationSystemsPage"
 
 export const metadata: Metadata = {
   title: "Education Systems | Scholar Admin Console",

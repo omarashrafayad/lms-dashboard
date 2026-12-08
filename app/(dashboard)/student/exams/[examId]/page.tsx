@@ -1,4 +1,4 @@
-import { StudentExamPlayerView } from "@/features/dashboard/student-portal/components/StudentExamPlayerView"
+import { StudentExamPlayerView } from "@/features/student-portal/components/StudentExamPlayerView"
 
 interface PageProps {
   params: Promise<{ examId: string }>

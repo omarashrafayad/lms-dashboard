@@ -1,7 +1,7 @@
 "use client"
 
 import { PageHeader } from "@/components/layout/PageHeader"
-import { TeacherAssignmentsPage } from "@/features/dashboard/teacher-portal/components/TeacherAssignmentsPage"
+import { TeacherAssignmentsPage } from "@/features/teacher-portal/components/TeacherAssignmentsPage"
 
 export default function TeacherAssignmentsRoute() {
   return (

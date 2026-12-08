@@ -1,7 +1,7 @@
 "use client"
 
 import { PageHeader } from "@/components/layout/PageHeader"
-import { TeacherContentPage } from "@/features/dashboard/teacher-portal/components/TeacherContentPage"
+import { TeacherContentPage } from "@/features/teacher-portal/components/TeacherContentPage"
 
 export default function TeacherContentRoute() {
   return (

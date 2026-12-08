@@ -1,7 +1,7 @@
 "use client"
 
 import { PageHeader } from "@/components/layout/PageHeader"
-import { TeacherExamsPage } from "@/features/dashboard/teacher-portal/components/TeacherExamsPage"
+import { TeacherExamsPage } from "@/features/teacher-portal/components/TeacherExamsPage"
 
 export default function TeacherExamsRoute() {
   return (

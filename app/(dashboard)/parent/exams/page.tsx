@@ -1,5 +1,5 @@
 import { PageHeader } from "@/components/layout/PageHeader"
-import { ParentExamsView } from "@/features/dashboard/parent-portal/components/ParentExamsView"
+import { ParentExamsView } from "@/features/parent-portal/components/ParentExamsView"
 
 export default function ParentExamsPage() {
   return (

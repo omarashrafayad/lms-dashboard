@@ -1,4 +1,4 @@
-import { SubscriptionsMainPage } from "@/features/dashboard/subscriptions/template/SubscriptionsMainPage"
+import { SubscriptionsMainPage } from "@/features/admin/subscriptions/template/SubscriptionsMainPage"
 import { Metadata } from "next"
 
 export const metadata: Metadata = {

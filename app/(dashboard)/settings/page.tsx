@@ -1,5 +1,5 @@
 import { Metadata } from "next"
-import { SettingsMainPage } from "@/features/dashboard/settings/template/SettingsMainPage"
+import { SettingsMainPage } from "@/features/admin/settings/template/SettingsMainPage"
 
 export const metadata: Metadata = {
   title: "Settings & Configuration | LMS Dashboard",

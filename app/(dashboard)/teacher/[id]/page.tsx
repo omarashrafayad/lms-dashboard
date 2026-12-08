@@ -1,4 +1,4 @@
-import TeacherDetailPage from "@/features/dashboard/teacher/template/teacherDetailPage"
+import TeacherDetailPage from "@/features/admin/teacher/template/teacherDetailPage"
 
 interface PageProps {
   params: Promise<{ id: string }>

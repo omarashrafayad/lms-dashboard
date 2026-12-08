@@ -1,5 +1,5 @@
 import * as React from "react"
-import { LiveSessionEntry } from "@/features/dashboard/live-session/components/LiveSessionEntry"
+import { LiveSessionEntry } from "@/features/shared/live-session/components/LiveSessionEntry"
 
 interface PageProps {
   params: Promise<{ id: string }>

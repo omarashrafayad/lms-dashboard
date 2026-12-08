@@ -1,7 +1,7 @@
 "use client"
 
 import { PageHeader } from "@/components/layout/PageHeader"
-import { TeacherSessionsPage } from "@/features/dashboard/teacher-portal/components/TeacherSessionsPage"
+import { TeacherSessionsPage } from "@/features/teacher-portal/components/TeacherSessionsPage"
 
 export default function TeacherSessionsRoute() {
   return (

@@ -1,4 +1,4 @@
-import StudentDashboardPage from "@/features/dashboard/student-portal/template/StudentDashboardPage"
+import StudentDashboardPage from "@/features/student-portal/template/StudentDashboardPage"
 
 export default function StudentDashboardRoute() {
   return <StudentDashboardPage />

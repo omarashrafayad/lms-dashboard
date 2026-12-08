@@ -1,7 +1,7 @@
 "use client"
 
 import { PageHeader } from "@/components/layout/PageHeader"
-import { StudentNotificationsView } from "@/features/dashboard/student-portal/components/StudentNotificationsView"
+import { StudentNotificationsView } from "@/features/student-portal/components/StudentNotificationsView"
 
 export default function StudentNotificationsRoute() {
   return (

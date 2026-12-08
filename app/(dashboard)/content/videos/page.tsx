@@ -1,5 +1,5 @@
 import { Metadata } from "next"
-import VideosListPage from "@/features/dashboard/content-curriculum/template/VideosListPage"
+import VideosListPage from "@/features/admin/content-curriculum/template/VideosListPage"
 
 export const metadata: Metadata = {
   title: "Educational Videos | LMS Admin",

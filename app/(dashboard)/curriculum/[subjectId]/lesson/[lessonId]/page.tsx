@@ -1,4 +1,4 @@
-import CurriculumLessonPage from "@/features/dashboard/curriculum/template/curriculumLessonPage"
+import CurriculumLessonPage from "@/features/admin/curriculum/template/curriculumLessonPage"
 
 export const metadata = {
   title: "Lesson Details | Scholar Admin Console",

@@ -1,5 +1,5 @@
 import { Metadata } from "next"
-import GradesPage from "@/features/dashboard/reference-data/template/GradesPage"
+import GradesPage from "@/features/admin/reference-data/template/GradesPage"
 
 export const metadata: Metadata = {
   title: "Grades | Scholar Admin Console",

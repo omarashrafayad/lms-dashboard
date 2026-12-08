@@ -1,7 +1,7 @@
 "use client"
 
 import { PageHeader } from "@/components/layout/PageHeader"
-import { TeacherCommunicationPage } from "@/features/dashboard/teacher-portal/components/TeacherCommunicationPage"
+import { TeacherCommunicationPage } from "@/features/teacher-portal/components/TeacherCommunicationPage"
 
 export default function TeacherCommunicationRoute() {
   return (

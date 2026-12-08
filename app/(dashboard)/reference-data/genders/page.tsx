@@ -1,5 +1,5 @@
 import { Metadata } from "next"
-import GendersPage from "@/features/dashboard/reference-data/template/GendersPage"
+import GendersPage from "@/features/admin/reference-data/template/GendersPage"
 
 export const metadata: Metadata = {
   title: "Genders | Scholar Admin Console",

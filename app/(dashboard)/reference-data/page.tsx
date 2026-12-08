@@ -1,5 +1,5 @@
 import { Metadata } from "next"
-import ReferenceDataHubPage from "@/features/dashboard/reference-data/template/ReferenceDataHubPage"
+import ReferenceDataHubPage from "@/features/admin/reference-data/template/ReferenceDataHubPage"
 
 export const metadata: Metadata = {
   title: "Reference Data | Scholar Admin Console",

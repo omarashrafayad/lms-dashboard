@@ -1,7 +1,7 @@
 "use client"
 
 import { PageHeader } from "@/components/layout/PageHeader"
-import { StudentSubscriptionsView } from "@/features/dashboard/student-portal/components/StudentSubscriptionsView"
+import { StudentSubscriptionsView } from "@/features/student-portal/components/StudentSubscriptionsView"
 
 export default function StudentSubscriptionsRoute() {
   return (

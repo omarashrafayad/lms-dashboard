@@ -1,4 +1,4 @@
-import StudentAddPage from "@/features/dashboard/student/template/studentAddPage"
+import StudentAddPage from "@/features/admin/student/template/studentAddPage"
 
 export default function Page() {
   return <StudentAddPage />

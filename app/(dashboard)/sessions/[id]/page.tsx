@@ -1,5 +1,5 @@
 import { Metadata } from "next"
-import SessionDetailPage from "@/features/dashboard/session/template/sessionDetailPage"
+import SessionDetailPage from "@/features/admin/session/template/sessionDetailPage"
 
 export const metadata: Metadata = {
   title: "Session Details | Scholar LMS Admin",

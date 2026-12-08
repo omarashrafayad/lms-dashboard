@@ -1,5 +1,5 @@
 import { Metadata } from "next"
-import RolesListPage from "@/features/dashboard/roles/template/rolesListPage"
+import RolesListPage from "@/features/admin/roles/template/rolesListPage"
 
 export const metadata: Metadata = {
   title: "Roles & Permissions | LMS Admin",

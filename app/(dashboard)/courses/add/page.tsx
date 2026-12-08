@@ -1,5 +1,5 @@
 import { Metadata } from "next"
-import CourseAddPage from "@/features/dashboard/course/template/courseAddPage"
+import CourseAddPage from "@/features/admin/course/template/courseAddPage"
 
 export const metadata: Metadata = {
   title: "Add Course | Scholar LMS Admin",

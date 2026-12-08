@@ -1,5 +1,5 @@
 import * as React from "react"
-import { StudentSubjectDetailView } from "@/features/dashboard/student-portal/components/StudentSubjectDetailView"
+import { StudentSubjectDetailView } from "@/features/student-portal/components/StudentSubjectDetailView"
 
 interface PageProps {
   params: Promise<{ subjectId: string }>

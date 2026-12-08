@@ -1,6 +1,6 @@
 import { create } from "zustand"
 import { persist } from "zustand/middleware"
-import { ExamItem } from "@/features/dashboard/exam/types/exam.types"
+import { ExamItem } from "@/features/admin/exam/types/exam.types"
 
 interface ExamStoreState {
   exams: ExamItem[]

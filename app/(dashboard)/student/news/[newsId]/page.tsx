@@ -1,4 +1,4 @@
-import { StudentNewsDetailView } from "@/features/dashboard/student-portal/components/StudentNewsDetailView"
+import { StudentNewsDetailView } from "@/features/student-portal/components/StudentNewsDetailView"
 
 interface PageProps {
   params: Promise<{ newsId: string }>

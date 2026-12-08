@@ -1,7 +1,7 @@
 "use client"
 
 import { PageHeader } from "@/components/layout/PageHeader"
-import { TeacherGradingPage } from "@/features/dashboard/teacher-portal/components/TeacherGradingPage"
+import { TeacherGradingPage } from "@/features/teacher-portal/components/TeacherGradingPage"
 
 export default function TeacherGradingRoute() {
   return (

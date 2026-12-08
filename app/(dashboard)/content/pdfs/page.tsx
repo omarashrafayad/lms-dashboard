@@ -1,5 +1,5 @@
 import { Metadata } from "next"
-import PdfsListPage from "@/features/dashboard/content-curriculum/template/PdfsListPage"
+import PdfsListPage from "@/features/admin/content-curriculum/template/PdfsListPage"
 
 export const metadata: Metadata = {
   title: "PDF Documents & Books | LMS Admin",

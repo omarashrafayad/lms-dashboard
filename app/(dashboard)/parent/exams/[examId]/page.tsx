@@ -1,5 +1,5 @@
 import { PageHeader } from "@/components/layout/PageHeader"
-import { ParentExamDetailView } from "@/features/dashboard/parent-portal/components/ParentExamDetailView"
+import { ParentExamDetailView } from "@/features/parent-portal/components/ParentExamDetailView"
 
 interface PageProps {
   params: Promise<{ examId: string }>

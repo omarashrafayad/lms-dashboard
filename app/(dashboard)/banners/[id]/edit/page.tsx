@@ -1,5 +1,5 @@
 import { Metadata } from "next"
-import BannerEditPage from "@/features/dashboard/banners/template/bannerEditPage"
+import BannerEditPage from "@/features/admin/banners/template/bannerEditPage"
 
 export const metadata: Metadata = {
   title: "Edit Banner | LMS Admin",

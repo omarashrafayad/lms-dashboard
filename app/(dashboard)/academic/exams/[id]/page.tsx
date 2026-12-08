@@ -1,4 +1,4 @@
-import ExamDetailPage from "@/features/dashboard/exam/template/examDetailPage"
+import ExamDetailPage from "@/features/admin/exam/template/examDetailPage"
 
 export const metadata = {
   title: "Exam Details | Lumina Learning Admin",

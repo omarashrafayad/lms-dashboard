@@ -1,4 +1,4 @@
-import { StudentTeacherBookingView } from "@/features/dashboard/student-portal/components/StudentTeacherBookingView"
+import { StudentTeacherBookingView } from "@/features/student-portal/components/StudentTeacherBookingView"
 
 interface PageProps {
   params: Promise<{ teacherId: string }>

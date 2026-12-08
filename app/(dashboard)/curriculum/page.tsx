@@ -1,4 +1,4 @@
-import CurriculumListPage from "@/features/dashboard/curriculum/template/curriculumListPage"
+import CurriculumListPage from "@/features/admin/curriculum/template/curriculumListPage"
 
 export const metadata = {
   title: "Curriculum | Scholar Admin Console",

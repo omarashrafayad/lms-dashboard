@@ -3,7 +3,7 @@
 import Link from "next/link"
 import { Plus } from "lucide-react"
 import { PageHeader } from "@/components/layout/PageHeader"
-import { TeacherCoursesPage } from "@/features/dashboard/teacher-portal/components/TeacherCoursesPage"
+import { TeacherCoursesPage } from "@/features/teacher-portal/components/TeacherCoursesPage"
 
 export default function TeacherCoursesRoute() {
   return (
