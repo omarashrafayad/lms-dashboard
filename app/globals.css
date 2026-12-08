@@ -132,3 +132,59 @@
     @apply font-sans;
   }
 }
+
+@keyframes sonner-bar-countdown {
+  from {
+    background-size: 100% 3px;
+  }
+  to {
+    background-size: 0% 3px;
+  }
+}
+
+[data-sonner-toast] {
+  --toast-bar-color: #FFB543;
+  background-image: linear-gradient(to right, var(--toast-bar-color), var(--toast-bar-color));
+  background-repeat: no-repeat;
+  background-position: left top;
+  background-size: 100% 3px;
+}
+
+[data-sonner-toast][data-mounted="true"] {
+  animation: sonner-bar-countdown 4s linear forwards;
+}
+
+[data-sonner-toaster]:hover [data-sonner-toast][data-mounted="true"] {
+  animation-play-state: paused;
+}
+
+[data-sonner-toast][data-type="success"] {
+  --toast-bar-color: #10B981;
+}
+
+[data-sonner-toast][data-type="error"] {
+  --toast-bar-color: #F43F5E;
+}
+
+[data-sonner-toast][data-type="warning"] {
+  --toast-bar-color: #F59E0B;
+}
+
+[data-sonner-toast][data-type="info"] {
+  --toast-bar-color: #0EA5E9;
+}
+
+[data-sonner-toast][data-type="loading"] {
+  background-image: none;
+  animation: none;
+}
+
+[data-sonner-toast] [data-close-button] {
+  position: absolute !important;
+  top: 10px !important;
+  right: 10px !important;
+  left: auto !important;
+  transform: none !important;
+  width: 22px !important;
+  height: 22px !important;
+}
