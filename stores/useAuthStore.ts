@@ -1,11 +1,18 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
-import { User, RoleType, isInstructorRole, isStudentRole } from "@/features/auth/types/auth.types";
+import {
+  User,
+  RoleType,
+  isInstructorRole,
+  isStudentRole,
+  isParentRole,
+} from "@/features/auth/types/auth.types";
 
 export interface DemoProfile {
   student: User;
   teacher: User;
   instructor: User;
+  parent: User;
   admin: User;
 }
 
@@ -20,6 +27,19 @@ const INSTRUCTOR_PROFILE: User = {
   createdAt: "2024-08-15T09:30:00.000Z",
   roles: ["Instructor"],
   role: "Instructor",
+};
+
+const PARENT_PROFILE: User = {
+  id: "prt-30419",
+  _id: "prt-30419",
+  fullName: "Khaled Mansour",
+  email: "khaled.mansour@parent.edu",
+  active: true,
+  phone: "+20 100 554 8899",
+  profileImg: "/dina-farouk.jpg",
+  createdAt: "2024-09-01T08:00:00.000Z",
+  roles: ["parent"],
+  role: "parent",
 };
 
 export const DEMO_PROFILES: DemoProfile = {
@@ -37,6 +57,7 @@ export const DEMO_PROFILES: DemoProfile = {
   },
   teacher: INSTRUCTOR_PROFILE,
   instructor: INSTRUCTOR_PROFILE,
+  parent: PARENT_PROFILE,
   admin: {
     id: "adm-00101",
     _id: "adm-00101",
@@ -80,6 +101,12 @@ export const useAuthStore = create<AuthState>()(
           detectedRole = "Instructor";
         } else if (rawRole.includes("student") || rawRoles.some((r) => r.includes("student"))) {
           detectedRole = "student";
+        } else if (
+          rawRole.includes("parent") ||
+          rawRole.includes("guardian") ||
+          rawRoles.some((r) => r.includes("parent") || r.includes("guardian"))
+        ) {
+          detectedRole = "parent";
         } else if (rawRole.includes("admin") || rawRoles.some((r) => r.includes("admin"))) {
           detectedRole = "admin";
         }
@@ -93,6 +120,8 @@ export const useAuthStore = create<AuthState>()(
             ? "Dr. Tarek El-Sayed"
             : isStudentRole(newRole)
             ? "Ahmed Mansour"
+            : isParentRole(newRole)
+            ? "Khaled Mansour"
             : "Dina Farouk",
           email: `${newRole}@lms.com`,
           active: true,

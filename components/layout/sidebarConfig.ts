@@ -674,3 +674,48 @@ export const TEACHER_SIDEBAR_ITEMS: NavSingleItem[] = [
     isActive: (p) => p.startsWith("/teacher/profile"),
   },
 ]
+
+export const PARENT_SIDEBAR_ITEMS: NavSingleItem[] = [
+  {
+    id: "parent-overview",
+    label: "Overview",
+    href: "/parent/dashboard",
+    icon: LayoutGrid,
+    isActive: (p) => p === "/parent/dashboard",
+  },
+  {
+    id: "parent-children",
+    label: "My Children",
+    href: "/parent/children",
+    icon: Users,
+    isActive: (p) => p.startsWith("/parent/children"),
+  },
+  // {
+  //   id: "parent-performance",
+  //   label: "Performance",
+  //   href: "/parent/performance",
+  //   icon: BarChart3,
+  //   isActive: (p) => p.startsWith("/parent/performance"),
+  // },
+  {
+    id: "parent-exams",
+    label: "Exams & Results",
+    href: "/parent/exams",
+    icon: FileCheck,
+    isActive: (p) => p.startsWith("/parent/exams"),
+  },
+  {
+    id: "parent-finance",
+    label: "Finance & Invoices",
+    href: "/parent/finance",
+    icon: CreditCard,
+    isActive: (p) => p.startsWith("/parent/finance"),
+  },
+  {
+    id: "parent-profile",
+    label: "Profile & Settings",
+    href: "/parent/profile",
+    icon: User,
+    isActive: (p) => p.startsWith("/parent/profile"),
+  },
+]

@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils"
 import { useAuthStore } from "@/stores/useAuthStore"
 import { logoutAction } from "@/features/auth/api/auth"
 import { queryClient } from "@/app/providers"
-import { isInstructorRole, isStudentRole } from "@/features/auth/types/auth.types"
+import { isInstructorRole, isStudentRole, isParentRole } from "@/features/auth/types/auth.types"
 
 export interface PageHeaderProps {
   title: string
@@ -157,14 +157,28 @@ export function PageHeader({
                     {user?.fullName || "Dina Farouk"}
                   </span>
                   <span className="text-[11px] text-zinc-400 capitalize truncate">
-                    {isStudentRole(currentRole) ? "Student" : isInstructorRole(currentRole) ? "Instructor" : "Administrator"}
+                    {isStudentRole(currentRole)
+                      ? "Student"
+                      : isInstructorRole(currentRole)
+                      ? "Instructor"
+                      : isParentRole(currentRole)
+                      ? "Parent"
+                      : "Administrator"}
                   </span>
                 </div>
               </div>
 
               {/* Profile Link */}
               <Link
-                href={isStudentRole(currentRole) ? "/student/profile" : isInstructorRole(currentRole) ? "/teacher/profile" : "/profile"}
+                href={
+                  isStudentRole(currentRole)
+                    ? "/student/profile"
+                    : isInstructorRole(currentRole)
+                    ? "/teacher/profile"
+                    : isParentRole(currentRole)
+                    ? "/parent/profile"
+                    : "/profile"
+                }
                 onClick={() => setIsDropdownOpen(false)}
                 className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium text-zinc-600 hover:text-zinc-900 hover:bg-zinc-100/70 transition-colors"
               >

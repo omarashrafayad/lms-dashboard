@@ -7,7 +7,7 @@ import { ShieldAlert, ArrowLeft, Home, RefreshCw } from "lucide-react"
 import { usePermissions } from "@/lib/rbac/usePermissions"
 import { getRoutePermissionRule } from "@/lib/rbac/routePermissions"
 import { useAuthStore } from "@/stores/useAuthStore"
-import { isInstructorRole, isStudentRole } from "@/features/auth/types/auth.types"
+import { isInstructorRole, isStudentRole, isParentRole } from "@/features/auth/types/auth.types"
 
 export function RouteGuard({ children }: { children: React.ReactNode }) {
   const pathname = usePathname()
@@ -23,7 +23,7 @@ export function RouteGuard({ children }: { children: React.ReactNode }) {
     setMounted(true)
   }, [])
 
-  // Auto-redirect to student or teacher/instructor dashboard if visiting / or /overview
+  // Auto-redirect to student, teacher/instructor, or parent dashboard if visiting / or /overview
   React.useEffect(() => {
     if (mounted && (pathname === "/" || pathname === "/overview")) {
       if (isStudentRole(role)) {
@@ -32,6 +32,10 @@ export function RouteGuard({ children }: { children: React.ReactNode }) {
       }
       if (isInstructorRole(role)) {
         router.replace("/teacher/dashboard")
+        return
+      }
+      if (isParentRole(role)) {
+        router.replace("/parent/dashboard")
         return
       }
     }
@@ -43,11 +47,18 @@ export function RouteGuard({ children }: { children: React.ReactNode }) {
     }
   }, [mounted, isLoading, pathname, can, router, role])
 
-  // Student and Teacher portal pages should never be blocked by RBAC
+  // Student, Teacher, and Parent portal pages should never be blocked by RBAC
   const isStudentPortalRoute = pathname.startsWith("/student/") && pathname !== "/student/student_list" && pathname !== "/student/add"
   const isTeacherPortalRoute = pathname.startsWith("/teacher/") && pathname !== "/teacher/teacher_list" && pathname !== "/teacher/add" && pathname !== "/teacher/dues"
+  const isParentPortalRoute =
+    pathname.startsWith("/parent/dashboard") ||
+    pathname.startsWith("/parent/children") ||
+    pathname.startsWith("/parent/performance") ||
+    pathname.startsWith("/parent/exams") ||
+    pathname.startsWith("/parent/finance") ||
+    pathname.startsWith("/parent/profile")
 
-  if (isStudentPortalRoute || isTeacherPortalRoute) {
+  if (isStudentPortalRoute || isTeacherPortalRoute || isParentPortalRoute) {
     return <>{children}</>
   }
 

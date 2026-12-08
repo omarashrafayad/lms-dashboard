@@ -2,10 +2,11 @@
 
 import React, { useEffect, useState } from "react"
 import { useAuthStore } from "@/stores/useAuthStore"
-import { isInstructorRole, isStudentRole } from "@/features/auth/types/auth.types"
+import { isInstructorRole, isStudentRole, isParentRole } from "@/features/auth/types/auth.types"
 import DashboardOverviewPage from "@/features/dashboard/overview/template/DashboardOverviewPage"
 import { StudentDashboardPage } from "@/features/dashboard/student-portal/template/StudentDashboardPage"
 import { TeacherDashboardPage } from "@/features/dashboard/teacher-portal/template/TeacherDashboardPage"
+import { ParentDashboardPage } from "@/features/dashboard/parent-portal/template/ParentDashboardPage"
 
 export default function RootDashboardPage() {
   const role = useAuthStore((s) => s.role)
@@ -29,6 +30,10 @@ export default function RootDashboardPage() {
 
   if (isInstructorRole(role)) {
     return <TeacherDashboardPage />
+  }
+
+  if (isParentRole(role)) {
+    return <ParentDashboardPage />
   }
 
   return <DashboardOverviewPage />

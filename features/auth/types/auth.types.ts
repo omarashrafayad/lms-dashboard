@@ -1,6 +1,14 @@
 import { AxiosResponse } from "axios";
 
-export type RoleType = "admin" | "teacher" | "student" | "instructor" | "Instructor" | string;
+export type RoleType =
+  | "admin"
+  | "teacher"
+  | "student"
+  | "instructor"
+  | "Instructor"
+  | "parent"
+  | "Parent"
+  | string;
 
 export const isInstructorRole = (role?: string | null): boolean => {
   if (!role) return false;
@@ -12,6 +20,12 @@ export const isStudentRole = (role?: string | null): boolean => {
   if (!role) return false;
   const r = role.toLowerCase().trim();
   return r === "student";
+};
+
+export const isParentRole = (role?: string | null): boolean => {
+  if (!role) return false;
+  const r = role.toLowerCase().trim();
+  return r === "parent" || r === "guardian";
 };
 
 export interface User {

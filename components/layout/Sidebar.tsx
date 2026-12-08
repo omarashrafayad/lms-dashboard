@@ -14,11 +14,12 @@ import {
 import { cn } from "@/lib/utils"
 import { usePermissions } from "@/lib/rbac/usePermissions"
 import { useAuthStore } from "@/stores/useAuthStore"
-import { isInstructorRole, isStudentRole } from "@/features/auth/types/auth.types"
+import { isInstructorRole, isStudentRole, isParentRole } from "@/features/auth/types/auth.types"
 import {
   SIDEBAR_ITEMS,
   STUDENT_SIDEBAR_ITEMS,
   TEACHER_SIDEBAR_ITEMS,
+  PARENT_SIDEBAR_ITEMS,
   filterSidebarItems,
 } from "./sidebarConfig"
 
@@ -34,13 +35,15 @@ export function Sidebar() {
     setMounted(true)
   }, [])
 
-  // Resolve current effective role (support Instructor, Teacher, Student, Admin)
+  // Resolve current effective role (support Instructor, Teacher, Student, Parent, Admin)
   const effectiveRole = React.useMemo(() => {
     if (isInstructorRole(storeRole) || isInstructorRole(user?.role)) return "instructor"
     if (isStudentRole(storeRole) || isStudentRole(user?.role)) return "student"
+    if (isParentRole(storeRole) || isParentRole(user?.role)) return "parent"
     const allRoles = user?.roles || []
     if (allRoles.some(isInstructorRole)) return "instructor"
     if (allRoles.some(isStudentRole)) return "student"
+    if (allRoles.some(isParentRole)) return "parent"
     return "admin"
   }, [storeRole, user?.role, user?.roles])
 
@@ -119,6 +122,8 @@ export function Sidebar() {
                   ? "Student Portal"
                   : effectiveRole === "instructor"
                   ? "Instructor Portal"
+                  : effectiveRole === "parent"
+                  ? "Parent Portal"
                   : "Admin Workspace"}
               </span>
             </div>
@@ -146,6 +151,8 @@ export function Sidebar() {
                 ? "LEARNING MENU"
                 : effectiveRole === "instructor"
                 ? "TEACHING MENU"
+                : effectiveRole === "parent"
+                ? "FAMILY MENU"
                 : "MAIN"}
             </span>
           </div>
@@ -193,6 +200,37 @@ export function Sidebar() {
             ) : effectiveRole === "instructor" ? (
               /* INSTRUCTOR / TEACHER NAVIGATION ONLY */
               TEACHER_SIDEBAR_ITEMS.map((item) => {
+                const Icon = item.icon
+                const active = item.isActive ? item.isActive(pathname) : pathname.startsWith(item.href)
+
+                return (
+                  <Link
+                    key={item.id}
+                    href={item.href}
+                    className={cn(
+                      "flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium transition-all group",
+                      active
+                        ? "bg-[#FFF9F2] text-[#D97706] font-semibold border-l-2 border-[#FFB543] pl-2.5 shadow-2xs"
+                        : "text-zinc-500 hover:text-zinc-900 hover:bg-zinc-50"
+                    )}
+                  >
+                    <div className="flex items-center gap-3">
+                      <Icon
+                        className={cn(
+                          "size-[18px] transition-colors",
+                          active
+                            ? "text-brand-orange"
+                            : "text-zinc-400 group-hover:text-zinc-600"
+                        )}
+                      />
+                      <span>{item.label}</span>
+                    </div>
+                  </Link>
+                )
+              })
+            ) : effectiveRole === "parent" ? (
+              /* PARENT NAVIGATION ONLY */
+              PARENT_SIDEBAR_ITEMS.map((item) => {
                 const Icon = item.icon
                 const active = item.isActive ? item.isActive(pathname) : pathname.startsWith(item.href)
 
@@ -389,6 +427,8 @@ export function Sidebar() {
               ? "/student/profile"
               : effectiveRole === "instructor"
               ? "/teacher/profile"
+              : effectiveRole === "parent"
+              ? "/parent/profile"
               : "/settings"
           }
           className={cn(
