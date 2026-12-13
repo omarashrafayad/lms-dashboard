@@ -80,10 +80,10 @@ export const SIDEBAR_ITEMS: SidebarItem[] = [
     item: {
       id: "overview",
       label: "Overview",
-      href: "/",
+      href: "/overview",
       icon: LayoutGrid,
       anyPermissions: ["billing.dashboard.view", "identity.dashboard.view"],
-      isActive: (p) => p === "/" || p === "/overview",
+      isActive: (p) => p === "/overview",
     },
   },
 

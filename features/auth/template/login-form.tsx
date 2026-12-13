@@ -3,7 +3,7 @@
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { useForm } from "react-hook-form";
-import {loginFormData,loginSchema,} from "@/features/auth/schemas/auth.schema";
+import { loginFormData, loginSchema, } from "@/features/auth/schemas/auth.schema";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { Loader2 } from "lucide-react";
@@ -44,7 +44,7 @@ export default function LoginForm() {
                         useAuthStore.getState().setToken(res.data.accessToken);
                     }
                 }
-                router.push("/");
+                router.push("/overview");
             } else {
                 toast.error(res?.error || "Login failed. Please try again.");
             }

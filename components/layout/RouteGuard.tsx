@@ -116,9 +116,9 @@ export function RouteGuard({ children }: { children: React.ReactNode }) {
               <span>Go Back</span>
             </button>
 
-            {can({ anyPermissions: ["billing.dashboard.view", "identity.dashboard.view"] }) && pathname !== "/" && (
+            {can({ anyPermissions: ["billing.dashboard.view", "identity.dashboard.view"] }) && pathname !== "/overview" && (
               <Link
-                href="/"
+                href="/overview"
                 className="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-brand-orange text-white text-xs font-semibold hover:bg-brand-orange/90 transition-colors shadow-sm cursor-pointer"
               >
                 <Home className="size-3.5" />
