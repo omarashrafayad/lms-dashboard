@@ -17,34 +17,66 @@ import {
   User,
   CheckCircle2,
   AlertCircle,
+  Loader2,
+  RefreshCw,
 } from "lucide-react"
-import {
-  MOCK_EXAM_RESULTS,
-  MOCK_PARENT_CHILDREN,
-  MOCK_UPCOMING_EXAMS,
-} from "../data/mockParentData"
+import { useParentFinance, useParentHome } from "../hooks/useParentPortal"
 import { useParentPortalStore } from "../stores/useParentPortalStore"
 import { ParentChildSelector } from "./ParentChildSelector"
 
+function formatDateTime(iso?: string | null) {
+  if (!iso) return { date: "TBD", time: "—" }
+  try {
+    const d = new Date(iso)
+    return {
+      date: d.toLocaleDateString("en-US", {
+        month: "short",
+        day: "numeric",
+        year: "numeric",
+      }),
+      time: d.toLocaleTimeString("en-US", {
+        hour: "2-digit",
+        minute: "2-digit",
+      }),
+    }
+  } catch {
+    return { date: iso, time: "—" }
+  }
+}
+
 export function ParentOverviewContent() {
   const selectedChildId = useParentPortalStore((s) => s.selectedChildId)
-  const profile = useParentPortalStore((s) => s.profile)
-  const invoices = useParentPortalStore((s) => s.invoices)
+  const setSelectedChildId = useParentPortalStore((s) => s.setSelectedChildId)
 
-  const selectedChild =
-    MOCK_PARENT_CHILDREN.find((c) => c.id === selectedChildId) ||
-    MOCK_PARENT_CHILDREN[0]
+  const {
+    data: home,
+    isLoading,
+    isError,
+    refetch,
+    isFetching,
+  } = useParentHome({
+    studentId: selectedChildId ?? undefined,
+    previewSize: 5,
+  })
 
-  const childUpcomingExams = MOCK_UPCOMING_EXAMS.filter(
-    (e) => e.childId === selectedChild.id
-  )
-  const childRecentResults = MOCK_EXAM_RESULTS.filter(
-    (r) => r.childId === selectedChild.id
-  ).slice(0, 3)
+  const activeStudentId =
+    selectedChildId ||
+    home?.selectedStudentId ||
+    home?.children?.[0]?.studentId ||
+    undefined
 
-  const remainingBalance = invoices
-    .filter((i) => i.status !== "Paid")
-    .reduce((sum, inv) => sum + inv.amount, 0)
+  const { data: finance } = useParentFinance({
+    studentId: activeStudentId,
+  })
+
+  // Sync default selected child from backend response
+  React.useEffect(() => {
+    if (!selectedChildId && home) {
+      const fallbackId =
+        home.selectedStudentId || home.children?.[0]?.studentId || null
+      if (fallbackId) setSelectedChildId(fallbackId)
+    }
+  }, [selectedChildId, home, setSelectedChildId])
 
   const getGreeting = () => {
     const h = new Date().getHours()
@@ -53,28 +85,94 @@ export function ParentOverviewContent() {
     return "Good Evening"
   }
 
+  if (isLoading) {
+    return (
+      <div className="flex flex-col gap-6">
+        <div className="h-44 rounded-3xl bg-zinc-200/70 animate-pulse" />
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {Array.from({ length: 4 }).map((_, i) => (
+            <div
+              key={i}
+              className="h-28 rounded-3xl bg-zinc-200/70 animate-pulse"
+            />
+          ))}
+        </div>
+        <div className="p-12 rounded-3xl bg-white border border-zinc-200/80 flex items-center justify-center gap-2 text-xs font-semibold text-zinc-500">
+          <Loader2 className="size-5 animate-spin text-brand-orange" />
+          <span>Loading parent dashboard...</span>
+        </div>
+      </div>
+    )
+  }
+
+  if (isError || !home) {
+    return (
+      <div className="p-12 rounded-3xl bg-white border border-rose-200 text-center flex flex-col items-center gap-3 shadow-2xs">
+        <AlertCircle className="size-10 text-rose-500" />
+        <h3 className="text-base font-bold text-zinc-900">
+          Unable to load parent overview
+        </h3>
+        <p className="text-xs text-zinc-500 max-w-md">
+          We could not retrieve your family dashboard data from the server.
+          Please check your connection and try again.
+        </p>
+        <button
+          type="button"
+          onClick={() => refetch()}
+          className="px-5 py-2.5 rounded-xl bg-brand-orange hover:brightness-105 text-white font-bold text-xs cursor-pointer"
+        >
+          Retry
+        </button>
+      </div>
+    )
+  }
+
+  const parent = home.parent
+  const childrenList = home.children ?? []
+  const selectedChild =
+    childrenList.find((c) => c.studentId === activeStudentId) ||
+    childrenList[0] ||
+    null
+
+  const summary = home.academicSummary
+  const upcomingExams = home.upcomingExams ?? []
+  const currency = finance?.summary?.currency || "EGP"
+  const remainingBalance = finance?.summary?.remainingAmount ?? 0
+  const openInvoicesCount =
+    finance?.invoices?.filter(
+      (i) => (i.status || "").toLowerCase() !== "paid"
+    ).length ?? 0
+
+  const overallAvgDisplay =
+    summary?.overallAveragePercent !== null &&
+    summary?.overallAveragePercent !== undefined
+      ? `${Number(summary.overallAveragePercent).toFixed(1)}%`
+      : "—"
+
   const statCards = [
     {
       label: "Overall Average",
-      value: `${selectedChild.overallAverage}%`,
-      supporting: `${selectedChild.classRank} in ${selectedChild.grade}`,
+      value: overallAvgDisplay,
+      supporting: summary?.performanceLabel || "Academic standing",
       icon: Award,
       href: "/parent/performance",
       accent: "bg-emerald-50 text-emerald-600 border-emerald-200/60",
     },
     {
       label: "Enrolled Subjects",
-      value: selectedChild.subjectCount,
-      supporting: `${selectedChild.attendanceRate}% attendance rate`,
+      value: summary?.subjectsCount ?? 0,
+      supporting: `${summary?.completedExamsCount ?? 0} completed exam(s)`,
       icon: BookOpen,
-      href: `/parent/children/${selectedChild.id}`,
+      href: selectedChild
+        ? `/parent/children/${selectedChild.studentId}`
+        : "/parent/children",
       accent: "bg-amber-50 text-brand-orange border-amber-200/60",
     },
     {
       label: "Upcoming Exams",
-      value: childUpcomingExams.length,
-      supporting: childUpcomingExams[0]
-        ? `Next: ${childUpcomingExams[0].subjectName} (${childUpcomingExams[0].date})`
+      value: home.totalUpcomingExamsCount ?? upcomingExams.length,
+      supporting: upcomingExams[0]
+        ? `Next: ${upcomingExams[0].subjectName || upcomingExams[0].title}`
         : "No exams scheduled",
       icon: Calendar,
       href: "/parent/exams",
@@ -82,11 +180,11 @@ export function ParentOverviewContent() {
     },
     {
       label: "Remaining Balance",
-      value: `${remainingBalance.toLocaleString()} EGP`,
+      value: `${Number(remainingBalance).toLocaleString()} ${currency}`,
       supporting:
         remainingBalance > 0
-          ? `${invoices.filter((i) => i.status !== "Paid").length} open invoice(s)`
-          : "All fees settled",
+          ? `${openInvoicesCount} open invoice(s)`
+          : finance?.summary?.paymentStatus || "All fees settled",
       icon: CreditCard,
       href: "/parent/finance",
       accent:
@@ -102,23 +200,23 @@ export function ParentOverviewContent() {
       description: "View child profiles, subjects & class details",
       href: "/parent/children",
       icon: Users,
-      badge: `${MOCK_PARENT_CHILDREN.length} Profiles`,
+      badge: `${childrenList.length} Profiles`,
       color: "bg-amber-50 text-brand-orange border-amber-200/60",
     },
-    // {
-    //   title: "Academic Performance",
-    //   description: "Subject grade bars & monthly progress trends",
-    //   href: "/parent/performance",
-    //   icon: BarChart3,
-    //   badge: `${selectedChild.overallAverage}% Avg`,
-    //   color: "bg-emerald-50 text-emerald-600 border-emerald-200/60",
-    // },
+    {
+      title: "Academic Performance",
+      description: "Subject grade bars & exam performance trends",
+      href: "/parent/performance",
+      icon: BarChart3,
+      badge: overallAvgDisplay !== "—" ? `${overallAvgDisplay} Avg` : "Insights",
+      color: "bg-emerald-50 text-emerald-600 border-emerald-200/60",
+    },
     {
       title: "Exams & Results",
       description: "Upcoming exam schedules & detailed scorecards",
       href: "/parent/exams",
       icon: FileCheck,
-      badge: `${childUpcomingExams.length} Upcoming`,
+      badge: `${home.totalUpcomingExamsCount ?? 0} Upcoming`,
       color: "bg-blue-50 text-blue-600 border-blue-200/60",
     },
     {
@@ -141,10 +239,10 @@ export function ParentOverviewContent() {
         <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="flex items-center gap-5">
             <div className="size-18 rounded-2xl overflow-hidden bg-zinc-800 border-2 border-brand-orange shadow-md shrink-0 flex items-center justify-center">
-              {profile.avatar ? (
+              {parent?.profilePhotoUrl ? (
                 <img
-                  src={profile.avatar}
-                  alt={profile.fullName}
+                  src={parent.profilePhotoUrl}
+                  alt={parent.fullName || "Parent"}
                   className="size-full object-cover"
                 />
               ) : (
@@ -158,31 +256,50 @@ export function ParentOverviewContent() {
                   <Sparkles className="size-4" />
                   <span>{getGreeting()}</span>
                 </span>
-                <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-white/10 text-zinc-200 border border-white/10">
-                  {selectedChild.academicYear}
-                </span>
+                {summary?.performanceLabel && (
+                  <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-white/10 text-zinc-200 border border-white/10">
+                    {summary.performanceLabel}
+                  </span>
+                )}
               </div>
               <h1 className="text-2xl md:text-3xl font-extrabold tracking-tight">
-                Welcome back, {profile.fullName}!
+                Welcome back, {parent?.firstName || parent?.fullName || "Parent"}!
               </h1>
-              <p className="text-xs text-zinc-300 max-w-xl">
-                Currently viewing academic progress for{" "}
-                <span className="font-bold text-amber-300">
-                  {selectedChild.fullName}
-                </span>{" "}
-                ({selectedChild.grade} • {selectedChild.educationSystem}).
-              </p>
+              {selectedChild ? (
+                <p className="text-xs text-zinc-300 max-w-xl">
+                  Currently viewing academic progress for{" "}
+                  <span className="font-bold text-amber-300">
+                    {selectedChild.fullName}
+                  </span>{" "}
+                  {selectedChild.grade || selectedChild.educationSystem
+                    ? `(${[selectedChild.grade, selectedChild.educationSystem]
+                        .filter(Boolean)
+                        .join(" • ")})`
+                    : ""}
+                  .
+                </p>
+              ) : (
+                <p className="text-xs text-zinc-300 max-w-xl">
+                  Monitor your children&apos;s academic progress, exam schedules,
+                  and tuition invoices from one place.
+                </p>
+              )}
             </div>
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
-            <Link
-              href={`/parent/children/${selectedChild.id}`}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand-orange hover:brightness-105 text-white font-bold text-xs shadow-md transition-all"
-            >
-              <Users className="size-4" />
-              <span>View {selectedChild.firstName}&apos;s Profile</span>
-            </Link>
+            {selectedChild && (
+              <Link
+                href={`/parent/children/${selectedChild.studentId}`}
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand-orange hover:brightness-105 text-white font-bold text-xs shadow-md transition-all"
+              >
+                <Users className="size-4" />
+                <span>
+                  View {(selectedChild.fullName || "Child").split(" ")[0]}&apos;s
+                  Profile
+                </span>
+              </Link>
+            )}
             <Link
               href="/parent/finance"
               className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white font-bold text-xs border border-white/10 transition-all"
@@ -190,12 +307,23 @@ export function ParentOverviewContent() {
               <CreditCard className="size-4" />
               <span>Finance</span>
             </Link>
+            <button
+              type="button"
+              onClick={() => refetch()}
+              disabled={isFetching}
+              className="p-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white border border-white/10 transition-all cursor-pointer"
+              title="Refresh dashboard"
+            >
+              <RefreshCw
+                className={`size-4 ${isFetching ? "animate-spin" : ""}`}
+              />
+            </button>
           </div>
         </div>
       </section>
 
       {/* 2. Children Context Selector */}
-      <ParentChildSelector />
+      <ParentChildSelector childrenList={childrenList} />
 
       {/* 3. Academic Summary Cards */}
       <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
@@ -234,7 +362,7 @@ export function ParentOverviewContent() {
         })}
       </section>
 
-      {/* 4. Two-Column Section: Upcoming Exams + Recent Results & Subject Snapshot */}
+      {/* 4. Two-Column Section: Upcoming Exams + Latest Academic Snapshot */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Upcoming Exams Section */}
         <section className="p-6 rounded-3xl bg-white border border-zinc-200/80 shadow-2xs flex flex-col gap-4">
@@ -248,7 +376,8 @@ export function ParentOverviewContent() {
                   Upcoming Exams
                 </h2>
                 <p className="text-[11px] text-zinc-500">
-                  Scheduled exams for {selectedChild.firstName}
+                  Scheduled exams for{" "}
+                  {(selectedChild?.fullName || "selected child").split(" ")[0]}
                 </p>
               </div>
             </div>
@@ -261,58 +390,61 @@ export function ParentOverviewContent() {
             </Link>
           </div>
 
-          {childUpcomingExams.length > 0 ? (
+          {upcomingExams.length > 0 ? (
             <div className="flex flex-col gap-3">
-              {childUpcomingExams.map((exam) => (
-                <Link
-                  key={exam.id}
-                  href="/parent/exams"
-                  className="p-4 rounded-2xl bg-zinc-50 border border-zinc-200/70 hover:border-brand-orange transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-3 group"
-                >
-                  <div className="flex flex-col gap-1 min-w-0">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <span
-                        className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
-                          exam.status === "Tomorrow" || exam.status === "Today"
-                            ? "bg-rose-100 text-rose-700"
-                            : "bg-amber-100 text-amber-900"
-                        }`}
-                      >
-                        {exam.status}
-                      </span>
-                      <span className="text-[11px] font-semibold text-zinc-500">
-                        {exam.subjectName}
-                      </span>
+              {upcomingExams.map((exam) => {
+                const start = formatDateTime(exam.startsAt)
+                const subjectLabel =
+                  exam.subjectName ||
+                  exam.subjects?.join(", ") ||
+                  "General Subject"
+                return (
+                  <Link
+                    key={exam.id}
+                    href="/parent/exams"
+                    className="p-4 rounded-2xl bg-zinc-50 border border-zinc-200/70 hover:border-brand-orange transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-3 group"
+                  >
+                    <div className="flex flex-col gap-1 min-w-0">
+                      <div className="flex flex-wrap items-center gap-2">
+                        {exam.examType && (
+                          <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-900">
+                            {exam.examType}
+                          </span>
+                        )}
+                        <span className="text-[11px] font-semibold text-zinc-500 truncate">
+                          {subjectLabel}
+                        </span>
+                      </div>
+                      <h4 className="text-sm font-extrabold text-zinc-900 truncate group-hover:text-brand-orange transition-colors">
+                        {exam.title || "Scheduled Exam"}
+                      </h4>
+                      <div className="flex flex-wrap items-center gap-3 text-[11px] text-zinc-500">
+                        <span className="flex items-center gap-1">
+                          <Calendar className="size-3 text-zinc-400" />
+                          {start.date}
+                        </span>
+                        <span className="flex items-center gap-1">
+                          <Clock className="size-3 text-zinc-400" />
+                          {start.time} • {exam.durationMinutes} mins
+                        </span>
+                      </div>
                     </div>
-                    <h4 className="text-sm font-extrabold text-zinc-900 truncate group-hover:text-brand-orange transition-colors">
-                      {exam.examName}
-                    </h4>
-                    <div className="flex flex-wrap items-center gap-3 text-[11px] text-zinc-500">
-                      <span className="flex items-center gap-1">
-                        <Calendar className="size-3 text-zinc-400" />
-                        {exam.date}
-                      </span>
-                      <span className="flex items-center gap-1">
-                        <Clock className="size-3 text-zinc-400" />
-                        {exam.time} • {exam.durationMinutes} mins
-                      </span>
-                    </div>
-                  </div>
 
-                  <span className="px-3 py-1.5 rounded-xl bg-white border border-zinc-200 text-zinc-700 text-[11px] font-bold shrink-0 self-start sm:self-center">
-                    {exam.totalMarks} Marks
-                  </span>
-                </Link>
-              ))}
+                    <span className="px-3 py-1.5 rounded-xl bg-white border border-zinc-200 text-zinc-700 text-[11px] font-bold shrink-0 self-start sm:self-center">
+                      {exam.totalPoints} pts
+                    </span>
+                  </Link>
+                )
+              })}
             </div>
           ) : (
             <div className="p-8 rounded-2xl bg-zinc-50 border border-dashed border-zinc-200 text-center text-xs text-zinc-500">
-              No upcoming exams scheduled for {selectedChild.firstName}.
+              No upcoming exams scheduled right now.
             </div>
           )}
         </section>
 
-        {/* Recent Exam Results */}
+        {/* Academic Performance & Latest Result Snapshot */}
         <section className="p-6 rounded-3xl bg-white border border-zinc-200/80 shadow-2xs flex flex-col gap-4">
           <div className="flex items-center justify-between gap-3">
             <div className="flex items-center gap-2.5">
@@ -321,10 +453,10 @@ export function ParentOverviewContent() {
               </span>
               <div>
                 <h2 className="text-base font-extrabold text-zinc-900">
-                  Recent Exam Results
+                  Academic Snapshot
                 </h2>
                 <p className="text-[11px] text-zinc-500">
-                  Latest graded assessments for {selectedChild.firstName}
+                  Latest graded exam &amp; performance standing
                 </p>
               </div>
             </div>
@@ -337,63 +469,60 @@ export function ParentOverviewContent() {
             </Link>
           </div>
 
-          {childRecentResults.length > 0 ? (
-            <div className="flex flex-col gap-3">
-              {childRecentResults.map((result) => (
-                <Link
-                  key={result.id}
-                  href={`/parent/exams/${result.id}`}
-                  className="p-4 rounded-2xl bg-zinc-50 border border-zinc-200/70 hover:border-brand-orange transition-all flex items-center justify-between gap-3 group"
-                >
-                  <div className="flex flex-col gap-1 min-w-0">
-                    <div className="flex items-center gap-2">
-                      <span className="text-[11px] font-bold text-brand-orange">
-                        {result.subjectName}
-                      </span>
-                      <span className="text-zinc-300">•</span>
-                      <span className="text-[11px] text-zinc-500">
-                        {result.date}
-                      </span>
-                    </div>
-                    <h4 className="text-sm font-extrabold text-zinc-900 truncate group-hover:text-brand-orange transition-colors">
-                      {result.examName}
-                    </h4>
-                    <span className="text-[11px] text-zinc-500">
-                      {result.teacherName}
-                    </span>
+          <div className="flex flex-col gap-3 flex-1">
+            {summary?.latestResultExamTitle ? (
+              <Link
+                href="/parent/exams"
+                className="p-5 rounded-2xl bg-[#FFF9F2] border border-amber-200/70 hover:border-brand-orange transition-all flex items-center justify-between gap-4 group"
+              >
+                <div className="flex flex-col gap-1 min-w-0">
+                  <span className="text-[10px] font-extrabold uppercase tracking-wider text-brand-orange">
+                    Latest Completed Exam
+                  </span>
+                  <h4 className="text-sm font-extrabold text-zinc-900 truncate group-hover:text-brand-orange transition-colors">
+                    {summary.latestResultExamTitle}
+                  </h4>
+                  <span className="text-xs text-zinc-500">
+                    {summary.completedExamsCount} total completed exam(s)
+                  </span>
+                </div>
+                <div className="flex items-center gap-2.5 shrink-0">
+                  <span className="text-2xl font-extrabold text-zinc-900">
+                    {summary.latestResultPercent !== null &&
+                    summary.latestResultPercent !== undefined
+                      ? `${Number(summary.latestResultPercent).toFixed(0)}%`
+                      : "—"}
+                  </span>
+                  <div className="size-9 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center">
+                    <CheckCircle2 className="size-4" />
                   </div>
+                </div>
+              </Link>
+            ) : (
+              <div className="p-6 rounded-2xl bg-zinc-50 border border-dashed border-zinc-200 text-center text-xs text-zinc-500">
+                No completed exam results recorded yet.
+              </div>
+            )}
 
-                  <div className="flex items-center gap-3 shrink-0">
-                    <div className="text-right">
-                      <span className="text-base font-extrabold text-zinc-900 block">
-                        {result.percentage}%
-                      </span>
-                      <span className="text-[11px] font-semibold text-zinc-500">
-                        {result.obtainedGrade}/{result.totalGrade}
-                      </span>
-                    </div>
-                    <div
-                      className={`size-9 rounded-xl flex items-center justify-center ${
-                        result.percentage >= 85
-                          ? "bg-emerald-100 text-emerald-700"
-                          : "bg-amber-100 text-amber-700"
-                      }`}
-                    >
-                      {result.percentage >= 85 ? (
-                        <CheckCircle2 className="size-4" />
-                      ) : (
-                        <AlertCircle className="size-4" />
-                      )}
-                    </div>
-                  </div>
-                </Link>
-              ))}
+            <div className="grid grid-cols-2 gap-3 mt-auto">
+              <div className="p-4 rounded-2xl bg-zinc-50 border border-zinc-200/70">
+                <span className="text-[11px] font-semibold text-zinc-500 block">
+                  Performance Tier
+                </span>
+                <span className="text-base font-extrabold text-zinc-900 mt-0.5 block">
+                  {summary?.performanceLabel || summary?.performanceTier || "—"}
+                </span>
+              </div>
+              <div className="p-4 rounded-2xl bg-zinc-50 border border-zinc-200/70">
+                <span className="text-[11px] font-semibold text-zinc-500 block">
+                  Subjects Tracked
+                </span>
+                <span className="text-base font-extrabold text-zinc-900 mt-0.5 block">
+                  {summary?.subjectsCount ?? 0} Subjects
+                </span>
+              </div>
             </div>
-          ) : (
-            <div className="p-8 rounded-2xl bg-zinc-50 border border-dashed border-zinc-200 text-center text-xs text-zinc-500">
-              No exam results recorded yet.
-            </div>
-          )}
+          </div>
         </section>
       </div>
 

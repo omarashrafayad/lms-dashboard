@@ -5,46 +5,78 @@ import Link from "next/link"
 import {
   Users,
   GraduationCap,
-  BookOpen,
-  Award,
   BarChart3,
   FileCheck,
   ArrowRight,
   Search,
-  Calendar,
   CheckCircle2,
+  User,
+  Loader2,
+  AlertCircle,
+  Mail,
+  Calendar,
 } from "lucide-react"
-import {
-  MOCK_PARENT_CHILDREN,
-  MOCK_UPCOMING_EXAMS,
-} from "../data/mockParentData"
+import { useParentChildren } from "../hooks/useParentPortal"
 import { useParentPortalStore } from "../stores/useParentPortalStore"
 
 export function ParentChildrenView() {
   const [search, setSearch] = React.useState("")
   const setSelectedChildId = useParentPortalStore((s) => s.setSelectedChildId)
+  const { data: children = [], isLoading, isError, refetch } = useParentChildren()
 
   const filteredChildren = React.useMemo(() => {
     const q = search.trim().toLowerCase()
-    if (!q) return MOCK_PARENT_CHILDREN
-    return MOCK_PARENT_CHILDREN.filter(
+    if (!q) return children
+    return children.filter(
       (c) =>
-        c.fullName.toLowerCase().includes(q) ||
-        c.grade.toLowerCase().includes(q) ||
-        c.studentId.toLowerCase().includes(q) ||
-        c.educationStage.toLowerCase().includes(q)
+        (c.fullName || "").toLowerCase().includes(q) ||
+        (c.grade || "").toLowerCase().includes(q) ||
+        (c.studentCode || "").toLowerCase().includes(q) ||
+        (c.academicStage || "").toLowerCase().includes(q)
     )
-  }, [search])
+  }, [children, search])
 
-  const familyAverage = (
-    MOCK_PARENT_CHILDREN.reduce((acc, c) => acc + c.overallAverage, 0) /
-    MOCK_PARENT_CHILDREN.length
-  ).toFixed(1)
+  const activeCount = children.filter((c) => c.isActive).length
+  const uniqueSystems = new Set(
+    children.map((c) => c.educationSystem).filter(Boolean)
+  ).size
 
-  const totalSubjects = MOCK_PARENT_CHILDREN.reduce(
-    (acc, c) => acc + c.subjectCount,
-    0
-  )
+  if (isLoading) {
+    return (
+      <div className="flex flex-col gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          {Array.from({ length: 3 }).map((_, i) => (
+            <div
+              key={i}
+              className="h-24 rounded-3xl bg-zinc-200/70 animate-pulse"
+            />
+          ))}
+        </div>
+        <div className="p-12 rounded-3xl bg-white border border-zinc-200/80 flex items-center justify-center gap-2 text-xs font-semibold text-zinc-500">
+          <Loader2 className="size-5 animate-spin text-brand-orange" />
+          <span>Loading children profiles...</span>
+        </div>
+      </div>
+    )
+  }
+
+  if (isError) {
+    return (
+      <div className="p-12 rounded-3xl bg-white border border-rose-200 text-center flex flex-col items-center gap-3 shadow-2xs">
+        <AlertCircle className="size-10 text-rose-500" />
+        <h3 className="text-base font-bold text-zinc-900">
+          Unable to load children list
+        </h3>
+        <button
+          type="button"
+          onClick={() => refetch()}
+          className="px-5 py-2.5 rounded-xl bg-brand-orange text-white font-bold text-xs cursor-pointer"
+        >
+          Retry
+        </button>
+      </div>
+    )
+  }
 
   return (
     <div className="flex flex-col gap-7">
@@ -56,7 +88,7 @@ export function ParentChildrenView() {
               Enrolled Children
             </span>
             <span className="text-2xl font-extrabold text-zinc-900">
-              {MOCK_PARENT_CHILDREN.length}
+              {children.length}
             </span>
           </div>
           <div className="size-11 rounded-2xl bg-amber-50 text-brand-orange border border-amber-200/60 flex items-center justify-center">
@@ -67,28 +99,28 @@ export function ParentChildrenView() {
         <div className="p-5 rounded-3xl bg-white border border-zinc-200/80 shadow-2xs flex items-center justify-between">
           <div className="flex flex-col gap-1">
             <span className="text-xs font-semibold text-zinc-500">
-              Family Average Score
+              Active Accounts
             </span>
             <span className="text-2xl font-extrabold text-zinc-900">
-              {familyAverage}%
+              {activeCount}
             </span>
           </div>
           <div className="size-11 rounded-2xl bg-emerald-50 text-emerald-600 border border-emerald-200/60 flex items-center justify-center">
-            <Award className="size-5" />
+            <CheckCircle2 className="size-5" />
           </div>
         </div>
 
         <div className="p-5 rounded-3xl bg-white border border-zinc-200/80 shadow-2xs flex items-center justify-between">
           <div className="flex flex-col gap-1">
             <span className="text-xs font-semibold text-zinc-500">
-              Total Enrolled Subjects
+              Education Systems
             </span>
             <span className="text-2xl font-extrabold text-zinc-900">
-              {totalSubjects}
+              {uniqueSystems}
             </span>
           </div>
           <div className="size-11 rounded-2xl bg-blue-50 text-blue-600 border border-blue-200/60 flex items-center justify-center">
-            <BookOpen className="size-5" />
+            <GraduationCap className="size-5" />
           </div>
         </div>
       </section>
@@ -100,7 +132,8 @@ export function ParentChildrenView() {
             Children Profiles
           </h2>
           <p className="text-xs text-zinc-500">
-            Select a child to inspect their full academic profile, subjects, and grades
+            Select a child to inspect their full academic profile, subjects, and
+            grades
           </p>
         </div>
 
@@ -110,148 +143,147 @@ export function ParentChildrenView() {
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search by name, grade, or ID..."
+            placeholder="Search by name, grade, or code..."
             className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white border border-zinc-200/90 text-xs font-medium text-zinc-900 placeholder:text-zinc-400 focus:outline-none focus:border-brand-orange focus:ring-2 focus:ring-brand-orange/15 transition-all"
           />
         </div>
       </div>
 
       {/* Children Cards Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6">
-        {filteredChildren.map((child) => {
-          const upcomingCount = MOCK_UPCOMING_EXAMS.filter(
-            (e) => e.childId === child.id
-          ).length
-
-          return (
-            <div
-              key={child.id}
-              className="rounded-3xl bg-white border border-zinc-200/80 hover:border-brand-orange shadow-2xs hover:shadow-md transition-all overflow-hidden flex flex-col justify-between"
-            >
-              {/* Card Header */}
-              <div className="p-6 flex flex-col gap-5">
-                <div className="flex items-start gap-4">
-                  <div className="size-16 rounded-2xl overflow-hidden border-2 border-brand-orange/70 shrink-0 bg-zinc-100">
-                    <img
-                      src={child.profilePhotoUrl}
-                      alt={child.fullName}
-                      className="size-full object-cover"
-                    />
+      {filteredChildren.length > 0 ? (
+        <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6">
+          {filteredChildren.map((child) => {
+            const displayName = child.fullName || child.userName || "Student"
+            return (
+              <div
+                key={child.studentId}
+                className="rounded-3xl bg-white border border-zinc-200/80 hover:border-brand-orange shadow-2xs hover:shadow-md transition-all overflow-hidden flex flex-col justify-between"
+              >
+                {/* Card Header */}
+                <div className="p-6 flex flex-col gap-5">
+                  <div className="flex items-start gap-4">
+                    <div className="size-16 rounded-2xl overflow-hidden border-2 border-brand-orange/70 shrink-0 bg-zinc-100 flex items-center justify-center">
+                      {child.profilePhotoUrl ? (
+                        <img
+                          src={child.profilePhotoUrl}
+                          alt={displayName}
+                          className="size-full object-cover"
+                        />
+                      ) : (
+                        <User className="size-7 text-zinc-400" />
+                      )}
+                    </div>
+                    <div className="flex flex-col gap-1 min-w-0 flex-1">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-50 text-amber-800 border border-amber-200/60 truncate">
+                          {child.academicStage || "Student"}
+                        </span>
+                        {child.studentCode && (
+                          <span className="text-[11px] font-semibold text-zinc-400 shrink-0">
+                            {child.studentCode}
+                          </span>
+                        )}
+                      </div>
+                      <h3 className="text-base font-extrabold text-zinc-900 truncate mt-0.5">
+                        {displayName}
+                      </h3>
+                      <p className="text-xs text-zinc-500 truncate">
+                        {child.grade || "Enrolled Grade"}
+                      </p>
+                    </div>
                   </div>
-                  <div className="flex flex-col gap-1 min-w-0 flex-1">
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-50 text-amber-800 border border-amber-200/60">
-                        {child.educationStage}
+
+                  {/* Education System & Status */}
+                  <div className="grid grid-cols-2 gap-3 p-3.5 rounded-2xl bg-zinc-50 border border-zinc-100">
+                    <div className="flex flex-col gap-0.5">
+                      <span className="text-[10px] font-semibold text-zinc-400 uppercase tracking-wider">
+                        System
                       </span>
-                      <span className="text-[11px] font-semibold text-zinc-400">
-                        {child.studentId}
+                      <span className="text-xs font-bold text-zinc-800 truncate">
+                        {child.educationSystem || "—"}
                       </span>
                     </div>
-                    <h3 className="text-base font-extrabold text-zinc-900 truncate mt-0.5">
-                      {child.fullName}
-                    </h3>
-                    <p className="text-xs text-zinc-500 truncate">
-                      {child.grade}
-                    </p>
+                    <div className="flex flex-col gap-0.5">
+                      <span className="text-[10px] font-semibold text-zinc-400 uppercase tracking-wider">
+                        Status
+                      </span>
+                      <span
+                        className={`text-xs font-bold flex items-center gap-1 ${
+                          child.isActive ? "text-emerald-700" : "text-zinc-500"
+                        }`}
+                      >
+                        <CheckCircle2 className="size-3.5" />
+                        {child.isActive ? "Active" : "Inactive"}
+                      </span>
+                    </div>
+                  </div>
+
+                  {/* Contact / DOB info */}
+                  <div className="flex flex-col gap-1.5 text-[11px] text-zinc-500">
+                    {child.email && (
+                      <span className="flex items-center gap-1.5 truncate">
+                        <Mail className="size-3.5 text-zinc-400 shrink-0" />
+                        <span className="truncate">{child.email}</span>
+                      </span>
+                    )}
+                    {child.dateOfBirth && (
+                      <span className="flex items-center gap-1.5">
+                        <Calendar className="size-3.5 text-zinc-400 shrink-0" />
+                        <span>
+                          DOB:{" "}
+                          {new Date(child.dateOfBirth).toLocaleDateString(
+                            "en-US",
+                            {
+                              year: "numeric",
+                              month: "short",
+                              day: "numeric",
+                            }
+                          )}
+                        </span>
+                      </span>
+                    )}
                   </div>
                 </div>
 
-                {/* Education System & Rank */}
-                <div className="grid grid-cols-2 gap-3 p-3.5 rounded-2xl bg-zinc-50 border border-zinc-100">
-                  <div className="flex flex-col gap-0.5">
-                    <span className="text-[10px] font-semibold text-zinc-400 uppercase tracking-wider">
-                      System
-                    </span>
-                    <span className="text-xs font-bold text-zinc-800 truncate">
-                      {child.educationSystem}
-                    </span>
+                {/* Card Footer Actions */}
+                <div className="px-6 py-4 bg-zinc-50/80 border-t border-zinc-100 flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-2">
+                    <Link
+                      href="/parent/performance"
+                      onClick={() => setSelectedChildId(child.studentId)}
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white border border-zinc-200 hover:border-brand-orange text-zinc-700 text-[11px] font-bold transition-colors"
+                    >
+                      <BarChart3 className="size-3.5 text-brand-orange" />
+                      <span>Performance</span>
+                    </Link>
+                    <Link
+                      href="/parent/exams"
+                      onClick={() => setSelectedChildId(child.studentId)}
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white border border-zinc-200 hover:border-brand-orange text-zinc-700 text-[11px] font-bold transition-colors"
+                    >
+                      <FileCheck className="size-3.5 text-brand-orange" />
+                      <span>Exams</span>
+                    </Link>
                   </div>
-                  <div className="flex flex-col gap-0.5">
-                    <span className="text-[10px] font-semibold text-zinc-400 uppercase tracking-wider">
-                      Standing
-                    </span>
-                    <span className="text-xs font-bold text-emerald-700 flex items-center gap-1">
-                      <CheckCircle2 className="size-3.5" />
-                      {child.classRank}
-                    </span>
-                  </div>
-                </div>
 
-                {/* Overall Average Progress Bar */}
-                <div className="flex flex-col gap-2">
-                  <div className="flex items-center justify-between text-xs">
-                    <span className="font-semibold text-zinc-600">
-                      Overall Academic Average
-                    </span>
-                    <span className="font-extrabold text-zinc-900">
-                      {child.overallAverage}%
-                    </span>
-                  </div>
-                  <div className="w-full h-2.5 rounded-full bg-zinc-100 overflow-hidden">
-                    <div
-                      className={`h-full rounded-full transition-all ${
-                        child.overallAverage >= 90
-                          ? "bg-emerald-500"
-                          : child.overallAverage >= 80
-                          ? "bg-brand-orange"
-                          : "bg-rose-500"
-                      }`}
-                      style={{ width: `${child.overallAverage}%` }}
-                    />
-                  </div>
-                </div>
-
-                {/* Quick Metrics */}
-                <div className="flex items-center justify-between text-[11px] font-semibold text-zinc-500 pt-1">
-                  <span className="flex items-center gap-1.5">
-                    <BookOpen className="size-3.5 text-brand-orange" />
-                    {child.subjectCount} Subjects
-                  </span>
-                  <span className="flex items-center gap-1.5">
-                    <Calendar className="size-3.5 text-brand-orange" />
-                    {upcomingCount} Upcoming Exams
-                  </span>
-                  <span className="flex items-center gap-1.5">
-                    <GraduationCap className="size-3.5 text-emerald-600" />
-                    {child.attendanceRate}% Attend.
-                  </span>
-                </div>
-              </div>
-
-              {/* Card Footer Actions */}
-              <div className="px-6 py-4 bg-zinc-50/80 border-t border-zinc-100 flex items-center justify-between gap-2">
-                <div className="flex items-center gap-2">
                   <Link
-                    href="/parent/performance"
-                    onClick={() => setSelectedChildId(child.id)}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white border border-zinc-200 hover:border-brand-orange text-zinc-700 text-[11px] font-bold transition-colors"
+                    href={`/parent/children/${child.studentId}`}
+                    onClick={() => setSelectedChildId(child.studentId)}
+                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-zinc-900 hover:bg-brand-orange text-white text-[11px] font-bold transition-colors"
                   >
-                    <BarChart3 className="size-3.5 text-brand-orange" />
-                    <span>Performance</span>
-                  </Link>
-                  <Link
-                    href="/parent/exams"
-                    onClick={() => setSelectedChildId(child.id)}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white border border-zinc-200 hover:border-brand-orange text-zinc-700 text-[11px] font-bold transition-colors"
-                  >
-                    <FileCheck className="size-3.5 text-brand-orange" />
-                    <span>Exams</span>
+                    <span>Details</span>
+                    <ArrowRight className="size-3.5" />
                   </Link>
                 </div>
-
-                <Link
-                  href={`/parent/children/${child.id}`}
-                  onClick={() => setSelectedChildId(child.id)}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-zinc-900 hover:bg-brand-orange text-white text-[11px] font-bold transition-colors"
-                >
-                  <span>Details</span>
-                  <ArrowRight className="size-3.5" />
-                </Link>
               </div>
-            </div>
-          )
-        })}
-      </div>
+            )
+          })}
+        </div>
+      ) : (
+        <div className="p-12 rounded-3xl bg-white border border-dashed border-zinc-200 text-center text-xs text-zinc-500">
+          No linked children found.
+        </div>
+      )}
     </div>
   )
 }

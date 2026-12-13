@@ -6,45 +6,92 @@ import {
   ArrowLeft,
   Printer,
   CheckCircle2,
-  CreditCard,
   Calendar,
   User,
   Receipt,
-  ShieldCheck,
+  Loader2,
+  AlertCircle,
 } from "lucide-react"
-import { toast } from "sonner"
-import { useParentPortalStore } from "../stores/useParentPortalStore"
-import { ParentPayment } from "../types/parentPortal.types"
+import { useParentFinance, useParentMe } from "../hooks/useParentPortal"
 
 interface ParentInvoiceDetailViewProps {
   invoiceId: string
 }
 
+function formatDate(iso?: string | null) {
+  if (!iso) return "—"
+  try {
+    return new Date(iso).toLocaleDateString("en-US", {
+      month: "short",
+      day: "numeric",
+      year: "numeric",
+    })
+  } catch {
+    return iso
+  }
+}
+
 export function ParentInvoiceDetailView({
   invoiceId,
 }: ParentInvoiceDetailViewProps) {
-  const invoices = useParentPortalStore((s) => s.invoices)
-  const profile = useParentPortalStore((s) => s.profile)
-  const payInvoice = useParentPortalStore((s) => s.payInvoice)
+  const { data: finance, isLoading, isError, refetch } = useParentFinance()
+  const { data: me } = useParentMe()
 
-  const [selectedMethod, setSelectedMethod] =
-    React.useState<ParentPayment["method"]>("Credit Card")
-  const [isPaying, setIsPaying] = React.useState(false)
+  if (isLoading) {
+    return (
+      <div className="p-14 rounded-3xl bg-white border border-zinc-200/80 flex items-center justify-center gap-2 text-xs font-semibold text-zinc-500">
+        <Loader2 className="size-5 animate-spin text-brand-orange" />
+        <span>Loading invoice details...</span>
+      </div>
+    )
+  }
 
+  if (isError) {
+    return (
+      <div className="p-12 rounded-3xl bg-white border border-rose-200 text-center flex flex-col items-center gap-3 shadow-2xs">
+        <AlertCircle className="size-10 text-rose-500" />
+        <h3 className="text-base font-bold text-zinc-900">
+          Unable to load invoice
+        </h3>
+        <button
+          type="button"
+          onClick={() => refetch()}
+          className="px-5 py-2.5 rounded-xl bg-brand-orange text-white font-bold text-xs cursor-pointer"
+        >
+          Retry
+        </button>
+      </div>
+    )
+  }
+
+  const invoices = finance?.invoices ?? []
   const invoice = invoices.find((inv) => inv.id === invoiceId) || invoices[0]
 
-  const subtotal = invoice.items.reduce((sum, item) => sum + item.amount, 0)
-
-  const handlePayNow = () => {
-    setIsPaying(true)
-    setTimeout(() => {
-      payInvoice(invoice.id, selectedMethod)
-      setIsPaying(false)
-      toast.success(
-        `Invoice ${invoice.invoiceNumber} paid successfully via ${selectedMethod}!`
-      )
-    }, 600)
+  if (!invoice) {
+    return (
+      <div className="p-12 rounded-3xl bg-white border border-zinc-200/80 text-center flex flex-col items-center gap-3">
+        <Receipt className="size-10 text-zinc-300" />
+        <h3 className="text-base font-bold text-zinc-900">Invoice not found</h3>
+        <Link
+          href="/parent/finance"
+          className="px-4 py-2 rounded-xl bg-zinc-900 text-white text-xs font-bold"
+        >
+          Back to Finance
+        </Link>
+      </div>
+    )
   }
+
+  const currency = invoice.currency || finance?.summary?.currency || "EGP"
+  const subtotal = invoice.amount + (invoice.discountAmount || 0)
+  const isPaid =
+    (invoice.status || "").toLowerCase().includes("paid") &&
+    !(invoice.status || "").toLowerCase().includes("unpaid") &&
+    !(invoice.status || "").toLowerCase().includes("partial")
+
+  const relatedPayment = (finance?.payments ?? []).find(
+    (p) => p.invoiceNumber && p.invoiceNumber === invoice.invoiceNumber
+  )
 
   return (
     <div className="flex flex-col gap-7">
@@ -55,7 +102,7 @@ export function ParentInvoiceDetailView({
           className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white border border-zinc-200/80 hover:border-brand-orange text-xs font-bold text-zinc-700 transition-colors"
         >
           <ArrowLeft className="size-4" />
-          <span>Back to Finance & Invoices</span>
+          <span>Back to Finance &amp; Invoices</span>
         </Link>
 
         <button
@@ -82,25 +129,25 @@ export function ParentInvoiceDetailView({
               </span>
             </div>
             <h1 className="text-2xl md:text-3xl font-extrabold tracking-tight">
-              {invoice.invoiceNumber}
+              {invoice.invoiceNumber || invoice.id}
             </h1>
-            <p className="text-xs text-zinc-300">{invoice.notes}</p>
+            <p className="text-xs text-zinc-300">
+              {invoice.itemDescription || "Student Subscription / Tuition Fee"}
+            </p>
           </div>
 
           <div className="flex flex-col items-start md:items-end gap-2">
             <span
               className={`px-3 py-1 rounded-full text-xs font-bold border ${
-                invoice.status === "Paid"
+                isPaid
                   ? "bg-emerald-500/20 text-emerald-300 border-emerald-400/30"
-                  : invoice.status === "Pending"
-                  ? "bg-amber-500/20 text-amber-300 border-amber-400/30"
-                  : "bg-rose-500/20 text-rose-300 border-rose-400/30"
+                  : "bg-amber-500/20 text-amber-300 border-amber-400/30"
               }`}
             >
-              {invoice.status}
+              {invoice.status || "Pending"}
             </span>
             <span className="text-3xl font-extrabold text-amber-300">
-              {invoice.amount.toLocaleString()} EGP
+              {Number(invoice.amount).toLocaleString()} {currency}
             </span>
           </div>
         </div>
@@ -114,10 +161,14 @@ export function ParentInvoiceDetailView({
               </span>
               <span className="text-sm font-extrabold text-zinc-900 flex items-center gap-1.5">
                 <User className="size-3.5 text-brand-orange" />
-                {profile.fullName}
+                {me?.fullName || "Parent Account"}
               </span>
-              <span className="text-xs text-zinc-500">{profile.email}</span>
-              <span className="text-xs text-zinc-500">{profile.phone}</span>
+              {me?.email && (
+                <span className="text-xs text-zinc-500">{me.email}</span>
+              )}
+              {me?.phoneNumber && (
+                <span className="text-xs text-zinc-500">{me.phoneNumber}</span>
+              )}
             </div>
 
             <div className="flex flex-col gap-1">
@@ -125,10 +176,7 @@ export function ParentInvoiceDetailView({
                 Student Beneficiary
               </span>
               <span className="text-sm font-extrabold text-zinc-900">
-                {invoice.childName}
-              </span>
-              <span className="text-xs text-zinc-500">
-                Academic Year 2025 / 2026
+                {invoice.studentName || "Enrolled Student"}
               </span>
             </div>
 
@@ -138,22 +186,24 @@ export function ParentInvoiceDetailView({
               </span>
               <span className="text-xs text-zinc-600 flex items-center gap-1.5">
                 <Calendar className="size-3.5 text-zinc-400" />
-                Issued: <strong className="text-zinc-900">{invoice.issueDate}</strong>
+                Issued:{" "}
+                <strong className="text-zinc-900">
+                  {formatDate(invoice.issuedAt)}
+                </strong>
               </span>
-              <span className="text-xs text-zinc-600 flex items-center gap-1.5">
-                <Calendar className="size-3.5 text-zinc-400" />
-                Due Date: <strong className="text-zinc-900">{invoice.dueDate}</strong>
-              </span>
-              {invoice.paidDate && (
-                <span className="text-xs text-emerald-700 font-semibold flex items-center gap-1.5">
-                  <CheckCircle2 className="size-3.5" />
-                  Paid on {invoice.paidDate}
+              {invoice.dueAt && (
+                <span className="text-xs text-zinc-600 flex items-center gap-1.5">
+                  <Calendar className="size-3.5 text-zinc-400" />
+                  Due Date:{" "}
+                  <strong className="text-zinc-900">
+                    {formatDate(invoice.dueAt)}
+                  </strong>
                 </span>
               )}
             </div>
           </div>
 
-          {/* Line Items Table */}
+          {/* Item Table */}
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
@@ -164,19 +214,17 @@ export function ParentInvoiceDetailView({
                 </tr>
               </thead>
               <tbody className="divide-y divide-zinc-100 text-sm">
-                {invoice.items.map((item, idx) => (
-                  <tr key={idx}>
-                    <td className="py-4 pr-4 font-bold text-zinc-900">
-                      {item.description}
-                    </td>
-                    <td className="py-4 px-4 text-xs text-zinc-500">
-                      {item.childName}
-                    </td>
-                    <td className="py-4 pl-4 text-right font-extrabold text-zinc-900">
-                      {item.amount.toLocaleString()} EGP
-                    </td>
-                  </tr>
-                ))}
+                <tr>
+                  <td className="py-4 pr-4 font-bold text-zinc-900">
+                    {invoice.itemDescription || "Academic Subscription Fee"}
+                  </td>
+                  <td className="py-4 px-4 text-xs text-zinc-500">
+                    {invoice.studentName || "—"}
+                  </td>
+                  <td className="py-4 pl-4 text-right font-extrabold text-zinc-900">
+                    {Number(subtotal).toLocaleString()} {currency}
+                  </td>
+                </tr>
               </tbody>
             </table>
           </div>
@@ -187,84 +235,53 @@ export function ParentInvoiceDetailView({
               <div className="flex items-center justify-between text-zinc-600">
                 <span>Subtotal</span>
                 <span className="font-bold text-zinc-900">
-                  {subtotal.toLocaleString()} EGP
+                  {Number(subtotal).toLocaleString()} {currency}
                 </span>
               </div>
-              {invoice.discount > 0 && (
+              {invoice.discountAmount > 0 && (
                 <div className="flex items-center justify-between text-emerald-700">
-                  <span>Sibling / Promo Discount</span>
+                  <span>Discount</span>
                   <span className="font-bold">
-                    -{invoice.discount.toLocaleString()} EGP
+                    -{Number(invoice.discountAmount).toLocaleString()}{" "}
+                    {currency}
                   </span>
                 </div>
               )}
               <div className="h-px bg-zinc-200 my-1" />
               <div className="flex items-center justify-between text-base font-extrabold text-zinc-900">
-                <span>Total Due</span>
-                <span>{invoice.amount.toLocaleString()} EGP</span>
+                <span>Total</span>
+                <span>
+                  {Number(invoice.amount).toLocaleString()} {currency}
+                </span>
               </div>
             </div>
           </div>
 
-          {/* Payment Action or Paid Receipt Info */}
-          {invoice.status === "Paid" ? (
+          {/* Paid Receipt Info */}
+          {isPaid && (
             <div className="p-5 rounded-2xl bg-emerald-50 border border-emerald-200/70 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div className="flex items-center gap-3">
                 <CheckCircle2 className="size-6 text-emerald-600 shrink-0" />
                 <div>
                   <h3 className="text-sm font-extrabold text-emerald-900">
-                    Payment Verified & Settled
+                    Payment Verified &amp; Settled
                   </h3>
-                  <p className="text-xs text-emerald-700">
-                    Paid via {invoice.paymentMethod} • Reference:{" "}
-                    <strong>{invoice.paymentReference}</strong>
-                  </p>
+                  {relatedPayment && (
+                    <p className="text-xs text-emerald-700">
+                      Paid via{" "}
+                      {relatedPayment.methodDisplay || relatedPayment.method}
+                      {relatedPayment.reference
+                        ? ` • Reference: ${relatedPayment.reference}`
+                        : ""}
+                    </p>
+                  )}
                 </div>
               </div>
-              <span className="text-xs font-bold text-emerald-800">
-                {invoice.paidDate}
-              </span>
-            </div>
-          ) : (
-            <div className="p-6 rounded-2xl bg-[#FFF9F2] border border-amber-200/80 flex flex-col md:flex-row md:items-center justify-between gap-5">
-              <div className="flex flex-col gap-2">
-                <h3 className="text-sm font-extrabold text-zinc-900 flex items-center gap-2">
-                  <ShieldCheck className="size-4 text-brand-orange" />
-                  <span>Settle This Invoice Online</span>
-                </h3>
-                <div className="flex flex-wrap items-center gap-2">
-                  {(
-                    ["Credit Card", "InstaPay", "Fawry", "Bank Transfer"] as const
-                  ).map((method) => (
-                    <button
-                      key={method}
-                      type="button"
-                      onClick={() => setSelectedMethod(method)}
-                      className={`px-3 py-1.5 rounded-xl text-xs font-bold border transition-all cursor-pointer ${
-                        selectedMethod === method
-                          ? "bg-zinc-900 text-white border-zinc-900"
-                          : "bg-white text-zinc-600 border-zinc-200 hover:border-brand-orange"
-                      }`}
-                    >
-                      {method}
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              <button
-                type="button"
-                onClick={handlePayNow}
-                disabled={isPaying}
-                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-brand-orange hover:brightness-105 text-white font-bold text-xs shadow-md transition-all cursor-pointer disabled:opacity-60 shrink-0"
-              >
-                <CreditCard className="size-4" />
-                <span>
-                  {isPaying
-                    ? "Processing Payment..."
-                    : `Pay ${invoice.amount.toLocaleString()} EGP`}
+              {relatedPayment?.paidAt && (
+                <span className="text-xs font-bold text-emerald-800">
+                  {formatDate(relatedPayment.paidAt)}
                 </span>
-              </button>
+              )}
             </div>
           )}
         </div>
