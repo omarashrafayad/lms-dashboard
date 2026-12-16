@@ -13,33 +13,78 @@ import {
 } from "../motion/gsapConfig"
 import { MagneticWrap } from "../motion/MagneticWrap"
 import { LandingFooter } from "./LandingFooter"
+import type { LandingConfig, LandingFaq } from "../types/landing.types"
+import { resolveLandingHref } from "../utils/landingHelpers"
 
-const FAQS = [
+const DEFAULT_FAQS = [
   {
+    id: "faq-1",
     q: "How does automatic role routing work after login?",
     a: "Once you sign in with your credentials, the platform detects your role (Student, Instructor, Parent, or Admin) and redirects you straight into your dedicated portal with role-appropriate navigation and security.",
   },
   {
+    id: "faq-2",
     q: "Can a parent monitor more than one child from the same account?",
     a: "Yes. The Parent Portal includes a built-in child context switcher allowing guardians to move between children in one click to inspect subject grades, monthly performance trends, upcoming exams, and tuition invoices.",
   },
   {
+    id: "faq-3",
     q: "Do live classes require external video software?",
     a: "No external downloads are needed. Live interactive tutoring and group classes run directly inside the browser using LiveKit WebRTC with audio, video, screen sharing, and live chat.",
   },
   {
+    id: "faq-4",
     q: "How are admin staff permissions managed?",
     a: "Administrators can create custom roles with granular Role-Based Access Control (RBAC) permissions—controlling visibility for users, curriculum, exams, subscriptions, coupons, and reports.",
   },
 ]
 
-export function LandingFaqAndFooter() {
+interface LandingFaqAndFooterProps {
+  config?: LandingConfig | null
+  faqs?: LandingFaq[] | null
+}
+
+export function LandingFaqAndFooter({
+  config,
+  faqs,
+}: LandingFaqAndFooterProps = {}) {
   const wrapperRef = React.useRef<HTMLDivElement>(null)
   const faqHeadingRef = React.useRef<HTMLHeadingElement>(null)
   const answerRefs = React.useRef<(HTMLDivElement | null)[]>([])
   const [openIdx, setOpenIdx] = React.useState<number | null>(0)
 
-  // Scroll-driven FAQ, Scrubbed CTA Curtain, and Closing Footer Transition
+  const faqsList = React.useMemo(() => {
+    const active = (faqs ?? [])
+      .filter((f) => f.isActive !== false)
+      .sort((a, b) => (a.order ?? 0) - (b.order ?? 0))
+
+    if (active.length === 0) return DEFAULT_FAQS
+
+    return active.map((item, idx) => ({
+      id: item.id || `faq-${idx}`,
+      q: item.question,
+      a: item.answer,
+    }))
+  }, [faqs])
+
+  const faqBadge = config?.faqBadge?.trim() || "Frequently Asked Questions"
+  const faqTitle = config?.faqTitle?.trim() || "Got Questions? We Have Answers."
+
+  const bottomCtaBadge =
+    config?.bottomCtaBadge?.trim() || "Ready to Get Started?"
+  const bottomCtaTitle =
+    config?.bottomCtaTitle?.trim() ||
+    "Step Into Your Unified Learning Portal Today"
+  const bottomCtaSubtitle =
+    config?.bottomCtaSubtitle?.trim() ||
+    "Access courses, live classrooms, exam analytics, and parent progress tracking from one refined workspace."
+  const bottomCtaButtonText =
+    config?.bottomCtaButtonText?.trim() || "Sign In Now"
+  const bottomCtaButtonUrl = resolveLandingHref(
+    config?.bottomCtaButtonUrl,
+    "/login"
+  )
+
   useGSAP(
     () => {
       registerGsapPlugins()
@@ -54,7 +99,6 @@ export function LandingFaqAndFooter() {
           })
         }
 
-        // FAQ heading + staggered alternating reveal (bulletproof onEnter)
         ScrollTrigger.create({
           trigger: ".faq-section",
           start: "top 88%",
@@ -95,7 +139,6 @@ export function LandingFaqAndFooter() {
           })
         })
 
-        // Scrubbed CTA Banner Curtain Scale-In + Internal Orb Parallax
         gsap.fromTo(
           ".cta-banner-shell",
           {
@@ -139,7 +182,6 @@ export function LandingFaqAndFooter() {
           },
         })
 
-        // Smooth Footer Closing Reveal
         ScrollTrigger.create({
           trigger: ".landing-footer",
           start: "top 96%",
@@ -170,7 +212,6 @@ export function LandingFaqAndFooter() {
     { scope: wrapperRef }
   )
 
-  // Smooth GSAP Accordion Height Transitions
   useGSAP(
     () => {
       answerRefs.current.forEach((el, idx) => {
@@ -198,22 +239,22 @@ export function LandingFaqAndFooter() {
         <div className="max-w-4xl mx-auto px-6 flex flex-col gap-12">
           <div className="text-center flex flex-col items-center gap-3">
             <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#FFF4DE] text-[#B45309] border border-[#FFB543]/50 text-xs font-bold">
-              Frequently Asked Questions
+              {faqBadge}
             </span>
             <h2
               ref={faqHeadingRef}
               className="text-3xl sm:text-4xl font-extrabold text-[#243B53] tracking-tight"
             >
-              Got Questions? We Have Answers.
+              {faqTitle}
             </h2>
           </div>
 
           <div className="flex flex-col gap-3.5">
-            {FAQS.map((item, idx) => {
+            {faqsList.map((item, idx) => {
               const isOpen = openIdx === idx
               return (
                 <div
-                  key={item.q}
+                  key={item.id}
                   className={`faq-row rounded-2xl border bg-white overflow-hidden transition-colors ${
                     isOpen
                       ? "border-[#FFB543] shadow-md shadow-[#FFB543]/12"
@@ -274,24 +315,23 @@ export function LandingFaqAndFooter() {
             <div className="relative z-10 flex flex-col gap-3 max-w-2xl">
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FFB543]/20 text-[#FFB543] border border-[#FFB543]/35 text-xs font-bold self-start">
                 <Sparkles className="size-3.5" />
-                <span>Ready to Get Started?</span>
+                <span>{bottomCtaBadge}</span>
               </span>
               <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
-                Step Into Your Unified Learning Portal Today
+                {bottomCtaTitle}
               </h2>
               <p className="text-sm text-[#D9E2EC] leading-relaxed">
-                Access courses, live classrooms, exam analytics, and parent
-                progress tracking from one refined workspace.
+                {bottomCtaSubtitle}
               </p>
             </div>
 
             <div className="relative z-10 flex flex-wrap items-center gap-3 shrink-0">
               <MagneticWrap strength={0.24}>
                 <Link
-                  href="/login"
+                  href={bottomCtaButtonUrl}
                   className="group inline-flex items-center gap-2 px-7 py-4 rounded-2xl bg-gradient-to-r from-[#FFB543] to-[#F59E0B] hover:brightness-105 text-white font-extrabold text-sm shadow-lg shadow-[#FFB543]/30 transition-all"
                 >
-                  <span>Sign In Now</span>
+                  <span>{bottomCtaButtonText}</span>
                   <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
                 </Link>
               </MagneticWrap>
@@ -301,7 +341,7 @@ export function LandingFaqAndFooter() {
       </section>
 
       {/* Upgraded Multi-Column Footer with Social Links & App Store / Google Play */}
-      <LandingFooter />
+      <LandingFooter config={config} />
     </div>
   )
 }

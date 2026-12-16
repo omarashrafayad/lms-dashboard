@@ -20,12 +20,13 @@ import {
   EASE,
 } from "../motion/gsapConfig"
 import { MagneticWrap } from "../motion/MagneticWrap"
-
-type PortalKey = "student" | "teacher" | "parent" | "admin"
+import type { LandingConfig, LandingPortal } from "../types/landing.types"
+import { getLandingIcon, resolveLandingHref } from "../utils/landingHelpers"
 
 interface PortalShowcaseData {
-  key: PortalKey
+  key: string
   label: string
+  tabSubtitle: string
   badge: string
   title: string
   description: string
@@ -34,8 +35,11 @@ interface PortalShowcaseData {
   tintBorder: string
   badgeClass: string
   highlights: string[]
+  ctaText: string
+  ctaUrl: string
   previewTitle: string
   previewSubtitle: string
+  previewBadge: string
   metrics: { label: string; value: string; accent: string }[]
   listItems: {
     title: string
@@ -45,26 +49,70 @@ interface PortalShowcaseData {
   }[]
 }
 
-const PORTALS: PortalShowcaseData[] = [
+const PORTAL_THEMES = [
+  {
+    tintBg: "from-[#FFF8EA] to-[#FFEFD0]/70",
+    tintBorder: "border-[#FFB543]/50",
+    badgeClass: "bg-[#FFB543]/25 text-[#B45309]",
+  },
+  {
+    tintBg: "from-[#F0F4F8] to-[#FFF7E6]/70",
+    tintBorder: "border-[#243B53]/20",
+    badgeClass: "bg-[#243B53] text-[#FFB543]",
+  },
+  {
+    tintBg: "from-[#FFF8EA] to-[#E6F7F5]/60",
+    tintBorder: "border-[#FFB543]/45",
+    badgeClass: "bg-[#CCFBF1] text-[#0F766E]",
+  },
+  {
+    tintBg: "from-[#EBF1F6] to-[#FFF7E6]/75",
+    tintBorder: "border-[#243B53]/25",
+    badgeClass: "bg-[#243B53] text-white",
+  },
+]
+
+function mapMetricAccent(color?: string | null): string {
+  const normalized = (color ?? "").toLowerCase()
+  if (normalized === "amber" || normalized === "orange") return "text-[#D97706]"
+  if (normalized === "emerald" || normalized === "teal" || normalized === "green")
+    return "text-[#0D9488]"
+  return "text-[#243B53]"
+}
+
+function mapStatusClass(tone?: string | null): string {
+  const normalized = (tone ?? "").toLowerCase()
+  if (normalized === "amber" || normalized === "orange") {
+    return "bg-[#FFF4DE] text-[#B45309] border-[#FFB543]/40"
+  }
+  if (normalized === "emerald" || normalized === "teal" || normalized === "green") {
+    return "bg-[#CCFBF1] text-[#0F766E] border-[#0D9488]/30"
+  }
+  return "bg-[#EBF1F6] text-[#243B53] border-[#243B53]/20"
+}
+
+const DEFAULT_PORTALS: PortalShowcaseData[] = [
   {
     key: "student",
     label: "Student Portal",
+    tabSubtitle: "Learning Experience",
     badge: "Learning Experience",
     title: "Everything Students Need to Excel Every Term",
     description:
       "A focused learning hub giving students structured access to courses, subject units, video lessons, downloadable PDFs, timed exams, and live 1-on-1 teacher bookings.",
     icon: GraduationCap,
-    tintBg: "from-[#FFF8EA] to-[#FFEFD0]/70",
-    tintBorder: "border-[#FFB543]/50",
-    badgeClass: "bg-[#FFB543]/25 text-[#B45309]",
+    ...PORTAL_THEMES[0],
     highlights: [
       "Structured Subjects → Units → Chapters → Lessons navigation",
       "Built-in video player, PDF study guides & interactive quizzes",
       "Timed online exams with instant result analytics & certificates",
       "Direct teacher discovery, live classroom access & subscriptions",
     ],
+    ctaText: "Sign In as Student",
+    ctaUrl: "/login?role=student",
     previewTitle: "Student Learning Hub",
     previewSubtitle: "Grade 11 • Scientific Track",
+    previewBadge: "Live Preview",
     metrics: [
       { label: "Active Courses", value: "6", accent: "text-[#D97706]" },
       { label: "Avg. Score", value: "91.5%", accent: "text-[#0D9488]" },
@@ -75,41 +123,43 @@ const PORTALS: PortalShowcaseData[] = [
         title: "Calculus & Derivatives — Lesson 4",
         meta: "Mathematics • 32 min HD video + PDF",
         status: "In Progress",
-        statusClass: "bg-[#FFF4DE] text-[#B45309] border-[#FFB543]/40",
+        statusClass: mapStatusClass("amber"),
       },
       {
         title: "Electromagnetism Midterm Exam",
         meta: "Physics • 60 mins • 40 Marks",
         status: "Upcoming",
-        statusClass: "bg-[#EBF1F6] text-[#243B53] border-[#243B53]/20",
+        statusClass: mapStatusClass("slate"),
       },
       {
         title: "Organic Chemistry Quiz Result",
         meta: "Dr. Mona Abdelrahman • 36/40",
         status: "90% Passed",
-        statusClass: "bg-[#CCFBF1] text-[#0F766E] border-[#0D9488]/30",
+        statusClass: mapStatusClass("emerald"),
       },
     ],
   },
   {
-    key: "teacher",
+    key: "instructor",
     label: "Instructor Portal",
+    tabSubtitle: "Teaching & Live Classes",
     badge: "Teaching & Live Classes",
     title: "Teach Live, Manage Sessions & Track Earnings Effortlessly",
     description:
       "Built for modern educators to launch HD LiveKit classrooms in one click, manage student schedules, publish lessons and exams, and monitor transparent payouts.",
     icon: Video,
-    tintBg: "from-[#F0F4F8] to-[#FFF7E6]/70",
-    tintBorder: "border-[#243B53]/20",
-    badgeClass: "bg-[#243B53] text-[#FFB543]",
+    ...PORTAL_THEMES[1],
     highlights: [
       "One-click LiveKit interactive rooms for group & 1-on-1 tutoring",
       "Complete session calendar, availability slots & booking requests",
       "Exam & assignment creation with fast student grading workflows",
       "Real-time earnings dashboard, transaction receipts & dues tracking",
     ],
+    ctaText: "Sign In as Instructor",
+    ctaUrl: "/login?role=instructor",
     previewTitle: "Instructor Workspace",
     previewSubtitle: "Dr. Tarek El-Sayed • Mathematics",
+    previewBadge: "Live Preview",
     metrics: [
       { label: "Upcoming Sessions", value: "8", accent: "text-[#243B53]" },
       { label: "Completed Classes", value: "42", accent: "text-[#0D9488]" },
@@ -120,41 +170,43 @@ const PORTALS: PortalShowcaseData[] = [
         title: "Live Revision: Trigonometry Proofs",
         meta: "LiveKit Room • 24 Students Joined",
         status: "LIVE NOW",
-        statusClass: "bg-[#CCFBF1] text-[#0F766E] border-[#0D9488]/30",
+        statusClass: mapStatusClass("emerald"),
       },
       {
         title: "1-on-1 Tutoring — Ahmed Mansour",
         meta: "Today • 04:30 PM • 60 mins",
         status: "Scheduled",
-        statusClass: "bg-[#EBF1F6] text-[#243B53] border-[#243B53]/20",
+        statusClass: mapStatusClass("slate"),
       },
       {
         title: "Session Payout #TXN-9041",
         meta: "Algebra Intensive • Settled",
         status: "+850 EGP",
-        statusClass: "bg-[#FFF4DE] text-[#B45309] border-[#FFB543]/40",
+        statusClass: mapStatusClass("amber"),
       },
     ],
   },
   {
     key: "parent",
     label: "Parent Portal",
+    tabSubtitle: "Family Oversight",
     badge: "Family Oversight",
     title: "Stay Connected to Every Child's Progress & Billing",
     description:
       "Give guardians complete peace of mind with a multi-child switcher, subject grade bars, monthly performance trends, exam scorecards, and transparent online invoices.",
     icon: Users,
-    tintBg: "from-[#FFF8EA] to-[#E6F7F5]/60",
-    tintBorder: "border-[#FFB543]/45",
-    badgeClass: "bg-[#CCFBF1] text-[#0F766E]",
+    ...PORTAL_THEMES[2],
     highlights: [
       "Instant horizontal switcher across all enrolled children",
       "Visual monthly performance trajectories & subject grade bars",
       "Upcoming exam schedules & detailed results with teacher remarks",
       "Tuition summary, payment history & printable invoice settlement",
     ],
+    ctaText: "Sign In as Parent",
+    ctaUrl: "/login?role=parent",
     previewTitle: "Family Overview",
     previewSubtitle: "3 Enrolled Children • 2025/2026",
+    previewBadge: "Live Preview",
     metrics: [
       { label: "Family Avg.", value: "89.8%", accent: "text-[#0D9488]" },
       { label: "Upcoming Exams", value: "6", accent: "text-[#D97706]" },
@@ -165,41 +217,43 @@ const PORTALS: PortalShowcaseData[] = [
         title: "Ahmed Mansour — Grade 11",
         meta: "6 Subjects • Top 5% Standing",
         status: "91.5% Avg",
-        statusClass: "bg-[#CCFBF1] text-[#0F766E] border-[#0D9488]/30",
+        statusClass: mapStatusClass("emerald"),
       },
       {
         title: "Salma Mansour — Grade 9 IGCSE",
         meta: "5 Subjects • 99% Attendance",
         status: "94.8% Avg",
-        statusClass: "bg-[#CCFBF1] text-[#0F766E] border-[#0D9488]/30",
+        statusClass: mapStatusClass("emerald"),
       },
       {
         title: "Invoice #INV-2026-0042",
         meta: "Term 2 Package • Due Dec 20",
         status: "4,500 EGP",
-        statusClass: "bg-[#FFF4DE] text-[#B45309] border-[#FFB543]/40",
+        statusClass: mapStatusClass("amber"),
       },
     ],
   },
   {
     key: "admin",
     label: "Admin Workspace",
+    tabSubtitle: "Enterprise Control",
     badge: "Enterprise Control",
     title: "Full Institutional Governance with Granular RBAC",
     description:
       "Orchestrate your entire academy from one command center: manage users, academic stages, curriculum hierarchies, pricing plans, coupons, banners, and staff permissions.",
     icon: ShieldCheck,
-    tintBg: "from-[#EBF1F6] to-[#FFF7E6]/75",
-    tintBorder: "border-[#243B53]/25",
-    badgeClass: "bg-[#243B53] text-white",
+    ...PORTAL_THEMES[3],
     highlights: [
       "Granular Role-Based Access Control (RBAC) across every route & action",
       "Complete Reference Data (Stages, Systems, Grades, Terms, Levels)",
       "Subscription plans, transaction logs, promo coupons & teacher dues",
       "Banners, targeted push notifications & full platform analytics",
     ],
+    ctaText: "Sign In as Admin",
+    ctaUrl: "/login?role=admin",
     previewTitle: "Admin Command Center",
     previewSubtitle: "Super Admin • Full RBAC Access",
+    previewBadge: "Live Preview",
     metrics: [
       { label: "Total Users", value: "13,420", accent: "text-[#243B53]" },
       { label: "Active Plans", value: "3,840", accent: "text-[#0D9488]" },
@@ -210,35 +264,103 @@ const PORTALS: PortalShowcaseData[] = [
         title: "Curriculum & Content Library",
         meta: "Subjects, Units, Chapters, Videos & PDFs",
         status: "Managed",
-        statusClass: "bg-[#EBF1F6] text-[#243B53] border-[#243B53]/20",
+        statusClass: mapStatusClass("slate"),
       },
       {
         title: "Subscriptions & Promo Coupons",
         meta: "Flexible tiers + sibling & seasonal codes",
         status: "Active",
-        statusClass: "bg-[#CCFBF1] text-[#0F766E] border-[#0D9488]/30",
+        statusClass: mapStatusClass("emerald"),
       },
       {
         title: "Roles & Permission Matrix",
         meta: "Custom permissions for staff & managers",
         status: "Protected",
-        statusClass: "bg-[#FFF4DE] text-[#B45309] border-[#FFB543]/40",
+        statusClass: mapStatusClass("amber"),
       },
     ],
   },
 ]
 
-export function LandingPortalsShowcase() {
+interface LandingPortalsShowcaseProps {
+  config?: LandingConfig | null
+  portals?: LandingPortal[] | null
+}
+
+export function LandingPortalsShowcase({
+  config,
+  portals,
+}: LandingPortalsShowcaseProps = {}) {
   const sectionRef = React.useRef<HTMLElement>(null)
   const headingRef = React.useRef<HTMLHeadingElement>(null)
   const stageRef = React.useRef<HTMLDivElement>(null)
-  const prevKeyRef = React.useRef<PortalKey>("student")
-  const [activeKey, setActiveKey] = React.useState<PortalKey>("student")
 
-  const activePortal = PORTALS.find((p) => p.key === activeKey) || PORTALS[0]
+  const portalsList = React.useMemo<PortalShowcaseData[]>(() => {
+    const active = (portals ?? [])
+      .filter((p) => p.isActive !== false)
+      .sort((a, b) => (a.order ?? 0) - (b.order ?? 0))
+
+    if (active.length === 0) return DEFAULT_PORTALS
+
+    return active.map((p, idx) => {
+      const theme = PORTAL_THEMES[idx % PORTAL_THEMES.length]
+      return {
+        key: p.key || p.id || `portal-${idx}`,
+        label: p.tabTitle,
+        tabSubtitle: p.tabSubtitle || p.badgeText,
+        badge: p.badgeText || p.tabSubtitle,
+        title: p.headline,
+        description: p.description,
+        icon: getLandingIcon(p.icon, GraduationCap),
+        ...theme,
+        highlights: (p.bullets ?? []).filter(Boolean),
+        ctaText:
+          p.ctaText?.trim() ||
+          `Sign In as ${p.tabTitle.replace(" Portal", "").replace(" Workspace", "")}`,
+        ctaUrl: resolveLandingHref(p.ctaUrl, "/login"),
+        previewTitle: p.previewTitle,
+        previewSubtitle: p.previewSubtitle,
+        previewBadge: p.previewBadge?.trim() || "Live Preview",
+        metrics: (p.previewMetrics ?? []).map((m) => ({
+          label: m.label,
+          value: m.value,
+          accent: mapMetricAccent(m.color),
+        })),
+        listItems: (p.previewItems ?? []).map((row) => ({
+          title: row.title,
+          meta: row.subtitle,
+          status: row.statusText,
+          statusClass: mapStatusClass(row.statusTone),
+        })),
+      }
+    })
+  }, [portals])
+
+  const [activeKey, setActiveKey] = React.useState<string>(
+    portalsList[0]?.key || "student"
+  )
+  const prevKeyRef = React.useRef<string>(portalsList[0]?.key || "student")
+
+  React.useEffect(() => {
+    if (!portalsList.some((p) => p.key === activeKey) && portalsList[0]) {
+      setActiveKey(portalsList[0].key)
+      prevKeyRef.current = portalsList[0].key
+    }
+  }, [activeKey, portalsList])
+
+  const activePortal =
+    portalsList.find((p) => p.key === activeKey) || portalsList[0]
   const ActiveIcon = activePortal.icon
 
-  // Bulletproof Scroll-Triggered Section Entrance (never stuck invisible)
+  const sectionBadge =
+    config?.portalsBadge?.trim() || "4 Tailored Workspaces"
+  const sectionTitle =
+    config?.portalsTitle?.trim() ||
+    "Purpose-Built Portals for Every Role in Your School"
+  const sectionSubtitle =
+    config?.portalsSubtitle?.trim() ||
+    "Every user logs into a structured workspace engineered around their exact daily workflow—balancing warmth, clarity, and authority."
+
   useGSAP(
     () => {
       registerGsapPlugins()
@@ -315,7 +437,6 @@ export function LandingPortalsShowcase() {
     { scope: sectionRef }
   )
 
-  // GSAP Interactive Portal Tab Switch Choreography (safe under React 19 StrictMode)
   useGSAP(
     () => {
       if (prevKeyRef.current === activeKey) return
@@ -332,7 +453,13 @@ export function LandingPortalsShowcase() {
       tl.fromTo(
         ".portal-info-stagger",
         { x: -20, opacity: 0 },
-        { x: 0, opacity: 1, duration: 0.48, stagger: 0.05, clearProps: "transform" }
+        {
+          x: 0,
+          opacity: 1,
+          duration: 0.48,
+          stagger: 0.05,
+          clearProps: "transform",
+        }
       )
         .fromTo(
           ".portal-preview-card",
@@ -386,25 +513,24 @@ export function LandingPortalsShowcase() {
         <div className="flex flex-col gap-3 max-w-2xl">
           <span className="portals-kicker inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#FFF4DE] text-[#B45309] border border-[#FFB543]/50 text-xs font-bold self-start">
             <BookOpen className="size-3.5 text-[#F59E0B]" />
-            <span>4 Tailored Workspaces</span>
+            <span>{sectionBadge}</span>
           </span>
           <h2
             ref={headingRef}
             className="text-3xl sm:text-4xl font-extrabold text-[#243B53] tracking-tight"
           >
-            Purpose-Built Portals for Every Role in Your School
+            {sectionTitle}
           </h2>
           <p className="portals-lead text-sm sm:text-base text-[#486581] leading-relaxed">
-            Every user logs into a structured workspace engineered around their
-            exact daily workflow—balancing warmth, clarity, and authority.
+            {sectionSubtitle}
           </p>
         </div>
 
-        {/* 4 Interactive Portal Tabs: Student, Instructor, Parent, Admin */}
+        {/* Interactive Portal Tabs */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
-          {PORTALS.map((portal) => {
+          {portalsList.map((portal) => {
             const Icon = portal.icon
-            const isSelected = portal.key === activeKey
+            const isSelected = portal.key === activePortal.key
             return (
               <button
                 key={portal.key}
@@ -438,7 +564,7 @@ export function LandingPortalsShowcase() {
                       isSelected ? "text-[#BCCCDC]" : "text-[#627D98]"
                     }`}
                   >
-                    {portal.badge}
+                    {portal.tabSubtitle}
                   </span>
                 </div>
               </button>
@@ -481,15 +607,10 @@ export function LandingPortalsShowcase() {
             <div className="portal-info-stagger pt-2">
               <MagneticWrap strength={0.2}>
                 <Link
-                  href="/login"
+                  href={activePortal.ctaUrl}
                   className="group inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-[#FFB543] to-[#F59E0B] hover:brightness-105 text-white font-bold text-xs shadow-md shadow-[#FFB543]/30 transition-all"
                 >
-                  <span>
-                    Sign In as{" "}
-                    {activePortal.label
-                      .replace(" Portal", "")
-                      .replace(" Workspace", "")}
-                  </span>
+                  <span>{activePortal.ctaText}</span>
                   <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
                 </Link>
               </MagneticWrap>
@@ -513,34 +634,36 @@ export function LandingPortalsShowcase() {
                 <span
                   className={`px-2.5 py-1 rounded-full text-[10px] font-bold ${activePortal.badgeClass}`}
                 >
-                  Live Preview
+                  {activePortal.previewBadge}
                 </span>
               </div>
 
               {/* Metrics */}
-              <div className="grid grid-cols-3 gap-3">
-                {activePortal.metrics.map((m) => (
-                  <div
-                    key={m.label}
-                    className="portal-metric-tile p-3.5 rounded-2xl bg-white/95 border border-white shadow-xs"
-                  >
-                    <span
-                      className={`text-base sm:text-lg font-extrabold block ${m.accent}`}
+              {activePortal.metrics.length > 0 && (
+                <div className="grid grid-cols-3 gap-3">
+                  {activePortal.metrics.map((m) => (
+                    <div
+                      key={`${m.label}-${m.value}`}
+                      className="portal-metric-tile p-3.5 rounded-2xl bg-white/95 border border-white shadow-xs"
                     >
-                      {m.value}
-                    </span>
-                    <span className="text-[10px] font-semibold text-[#627D98]">
-                      {m.label}
-                    </span>
-                  </div>
-                ))}
-              </div>
+                      <span
+                        className={`text-base sm:text-lg font-extrabold block ${m.accent}`}
+                      >
+                        {m.value}
+                      </span>
+                      <span className="text-[10px] font-semibold text-[#627D98]">
+                        {m.label}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              )}
 
               {/* Interactive List */}
               <div className="flex flex-col gap-2.5">
                 {activePortal.listItems.map((row) => (
                   <div
-                    key={row.title}
+                    key={`${row.title}-${row.status}`}
                     className="portal-row-item p-3.5 rounded-2xl bg-white/95 border border-white shadow-xs flex items-center justify-between gap-3"
                   >
                     <div className="min-w-0">

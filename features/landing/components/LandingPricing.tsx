@@ -12,13 +12,32 @@ import {
   EASE,
 } from "../motion/gsapConfig"
 import { MagneticWrap } from "../motion/MagneticWrap"
+import type {
+  LandingConfig,
+  LandingPricingPlan,
+} from "../types/landing.types"
 
-const PLANS = [
+interface NormalizedPlan {
+  id: string
+  name: string
+  tagline: string
+  gradeLabel?: string
+  monthlyPrice: number
+  yearlyPrice: number
+  isAnnualTotal: boolean
+  featured: boolean
+  badge?: string
+  features: string[]
+}
+
+const DEFAULT_PLANS: NormalizedPlan[] = [
   {
+    id: "starter",
     name: "Student Starter",
     tagline: "Perfect for individual learners mastering core subjects.",
     monthlyPrice: 450,
     yearlyPrice: 360,
+    isAnnualTotal: false,
     featured: false,
     features: [
       "Full access to grade curriculum & videos",
@@ -28,10 +47,12 @@ const PLANS = [
     ],
   },
   {
+    id: "family",
     name: "Family & Live Bundle",
     tagline: "Complete multi-child oversight plus live tutoring sessions.",
     monthlyPrice: 950,
     yearlyPrice: 760,
+    isAnnualTotal: false,
     featured: true,
     badge: "Most Popular",
     features: [
@@ -43,10 +64,12 @@ const PLANS = [
     ],
   },
   {
+    id: "academy",
     name: "Academy Enterprise",
     tagline: "For schools & centers scaling instructors and staff roles.",
     monthlyPrice: 2400,
     yearlyPrice: 1920,
+    isAnnualTotal: false,
     featured: false,
     features: [
       "Unlimited students, instructors & guardians",
@@ -58,14 +81,81 @@ const PLANS = [
   },
 ]
 
-export function LandingPricing() {
+interface LandingPricingProps {
+  config?: LandingConfig | null
+  plans?: LandingPricingPlan[] | null
+}
+
+export function LandingPricing({ config, plans }: LandingPricingProps = {}) {
   const sectionRef = React.useRef<HTMLElement>(null)
   const headingRef = React.useRef<HTMLHeadingElement>(null)
   const priceRefs = React.useRef<(HTMLSpanElement | null)[]>([])
-  const prevPricesRef = React.useRef<number[]>(PLANS.map((p) => p.yearlyPrice))
   const [billing, setBilling] = React.useState<"monthly" | "yearly">("yearly")
 
-  // Scroll-triggered asymmetric 3-card choreography
+  const plansList = React.useMemo<NormalizedPlan[]>(() => {
+    const active = (plans ?? [])
+      .filter((p) => p.isActive !== false)
+      .sort((a, b) => (a.order ?? 0) - (b.order ?? 0))
+
+    if (active.length === 0) return DEFAULT_PLANS
+
+    return active.map((plan) => {
+      const apiFeatures = (plan.features ?? [])
+        .filter((f) => f.isIncluded !== false && Boolean(f.label?.trim()))
+        .sort((a, b) => (a.order ?? 0) - (b.order ?? 0))
+        .map((f) => f.label.trim())
+
+      const fallbackFeatures: string[] = []
+      if (plan.gradeLabel?.trim()) fallbackFeatures.push(plan.gradeLabel.trim())
+      if (typeof plan.liveSessionsPerMonth === "number" && plan.liveSessionsPerMonth > 0) {
+        fallbackFeatures.push(
+          `${plan.liveSessionsPerMonth} Group Live Sessions / mo`
+        )
+      }
+      if (plan.examAccess?.trim()) {
+        fallbackFeatures.push(`Exam Access: ${plan.examAccess.trim()}`)
+      }
+      if (plan.supportLevel?.trim()) {
+        fallbackFeatures.push(`${plan.supportLevel.trim()} Support`)
+      }
+
+      const badge = plan.badgeLabel?.trim() || undefined
+      const featured = Boolean(
+        badge && badge.toLowerCase().includes("popular")
+      )
+
+      return {
+        id: plan.id,
+        name: plan.name,
+        tagline:
+          plan.tagline?.trim() ||
+          plan.gradeLabel?.trim() ||
+          "Complete academic plan with live sessions and exams.",
+        gradeLabel: plan.gradeLabel?.trim() || undefined,
+        monthlyPrice: plan.monthlyPrice,
+        yearlyPrice: plan.annualPrice,
+        isAnnualTotal: plan.annualPrice > plan.monthlyPrice,
+        featured,
+        badge,
+        features: apiFeatures.length > 0 ? apiFeatures : fallbackFeatures,
+      }
+    })
+  }, [plans])
+
+  const prevPricesRef = React.useRef<number[]>(
+    plansList.map((p) => p.yearlyPrice)
+  )
+
+  const badgeText = config?.plansBadge?.trim() || "Flexible Subscriptions"
+  const titleText =
+    config?.plansTitle?.trim() ||
+    "Simple Plans Built for Students, Families & Academies"
+  const subtitleText =
+    config?.plansSubtitle?.trim() ||
+    "Transparent pricing with built-in coupon codes and online invoice management."
+  const discountLabel = config?.plansYearlyDiscountLabel?.trim() || "-20%"
+
+  // Scroll-triggered entrance choreography
   useGSAP(
     () => {
       registerGsapPlugins()
@@ -99,45 +189,22 @@ export function LandingPricing() {
                 "-=0.45"
               )
               .fromTo(
-                ".pricing-card-center",
+                ".pricing-card-item",
                 {
-                  clipPath: "inset(14% 0% 0% 0% round 32px)",
-                  y: 34,
+                  clipPath: "inset(10% 0% 0% 0% round 32px)",
+                  y: 30,
                   opacity: 0,
                 },
                 {
                   clipPath: "inset(0% 0% 0% 0% round 32px)",
                   y: 0,
                   opacity: 1,
-                  duration: 0.85,
+                  duration: 0.78,
+                  stagger: 0.09,
                   ease: EASE.curtain,
                   clearProps: "clipPath,transform",
                 },
                 "-=0.35"
-              )
-              .fromTo(
-                ".pricing-card-left",
-                { x: -38, y: 20, opacity: 0 },
-                {
-                  x: 0,
-                  y: 0,
-                  opacity: 1,
-                  duration: 0.78,
-                  clearProps: "transform",
-                },
-                "-=0.6"
-              )
-              .fromTo(
-                ".pricing-card-right",
-                { x: 38, y: 20, opacity: 0 },
-                {
-                  x: 0,
-                  y: 0,
-                  opacity: 1,
-                  duration: 0.78,
-                  clearProps: "transform",
-                },
-                "-=0.68"
               )
           },
         })
@@ -155,12 +222,12 @@ export function LandingPricing() {
   // GSAP Smooth Numeric Price Morphing on Billing Toggle
   useGSAP(
     () => {
-      PLANS.forEach((plan, idx) => {
+      plansList.forEach((plan, idx) => {
         const el = priceRefs.current[idx]
         if (!el) return
         const target =
           billing === "yearly" ? plan.yearlyPrice : plan.monthlyPrice
-        const startVal = prevPricesRef.current[idx]
+        const startVal = prevPricesRef.current[idx] ?? target
         if (startVal === target) return
 
         const proxy = { val: startVal }
@@ -175,7 +242,7 @@ export function LandingPricing() {
         prevPricesRef.current[idx] = target
       })
     },
-    { dependencies: [billing] }
+    { dependencies: [billing, plansList] }
   )
 
   return (
@@ -190,17 +257,16 @@ export function LandingPricing() {
           <div className="flex flex-col gap-3 max-w-xl">
             <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#FFF4DE] text-[#B45309] border border-[#FFB543]/50 text-xs font-bold self-start">
               <Sparkles className="size-3.5 text-[#F59E0B]" />
-              <span>Flexible Subscriptions</span>
+              <span>{badgeText}</span>
             </span>
             <h2
               ref={headingRef}
               className="text-3xl sm:text-4xl font-extrabold text-[#243B53] tracking-tight"
             >
-              Simple Plans Built for Students, Families &amp; Academies
+              {titleText}
             </h2>
             <p className="text-sm text-[#486581] leading-relaxed">
-              Transparent pricing with built-in coupon codes and online invoice
-              management.
+              {subtitleText}
             </p>
           </div>
 
@@ -233,38 +299,43 @@ export function LandingPricing() {
                     : "bg-[#CCFBF1] text-[#0F766E]"
                 }`}
               >
-                -20%
+                {discountLabel}
               </span>
             </button>
           </div>
         </div>
 
         {/* Plans Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
-          {PLANS.map((plan, idx) => {
-            const cardClass =
-              idx === 0
-                ? "pricing-card-left"
-                : idx === 1
-                ? "pricing-card-center"
-                : "pricing-card-right"
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
+          {plansList.map((plan, idx) => {
+            const currentUnit =
+              billing === "yearly" && plan.isAnnualTotal
+                ? "EGP / year"
+                : "EGP / month"
 
             return (
               <div
-                key={plan.name}
-                className={`${cardClass} h-full p-7 rounded-[2rem] border flex flex-col justify-between gap-7 transition-shadow duration-300 hover:shadow-xl hover:shadow-[#243B53]/[0.08] ${
+                key={plan.id}
+                className={`pricing-card-item h-full p-7 rounded-[2rem] border flex flex-col justify-between gap-7 transition-shadow duration-300 hover:shadow-xl hover:shadow-[#243B53]/[0.08] ${
                   plan.featured
                     ? "bg-gradient-to-b from-[#FFF6E0] via-[#FFF0CC]/85 to-white text-[#243B53] border-2 border-[#FFB543] shadow-xl shadow-[#FFB543]/20"
                     : "bg-[#F7F9FC] text-[#243B53] border-[#243B53]/12 hover:border-[#FFB543] hover:bg-white shadow-2xs"
                 }`}
               >
                 <div className="flex flex-col gap-5">
-                  <div className="flex items-center justify-between gap-2">
-                    <h3 className="text-lg font-extrabold text-[#243B53]">
-                      {plan.name}
-                    </h3>
+                  <div className="flex items-start justify-between gap-2">
+                    <div className="flex flex-col gap-1 min-w-0">
+                      <h3 className="text-lg font-extrabold text-[#243B53]">
+                        {plan.name}
+                      </h3>
+                      {plan.gradeLabel && (
+                        <span className="text-[11px] font-bold text-[#627D98]">
+                          {plan.gradeLabel}
+                        </span>
+                      )}
+                    </div>
                     {plan.badge && (
-                      <span className="px-3 py-1 rounded-full bg-[#243B53] text-[#FFB543] text-[10px] font-extrabold uppercase tracking-wider shadow-xs">
+                      <span className="px-3 py-1 rounded-full bg-[#243B53] text-[#FFB543] text-[10px] font-extrabold uppercase tracking-wider shadow-xs shrink-0">
                         {plan.badge}
                       </span>
                     )}
@@ -281,10 +352,13 @@ export function LandingPricing() {
                       }}
                       className="text-4xl font-extrabold tracking-tight tabular-nums text-[#243B53]"
                     >
-                      {plan.yearlyPrice.toLocaleString("en-US")}
+                      {(billing === "yearly"
+                        ? plan.yearlyPrice
+                        : plan.monthlyPrice
+                      ).toLocaleString("en-US")}
                     </span>
                     <span className="text-xs font-bold text-[#D97706]">
-                      EGP / month
+                      {currentUnit}
                     </span>
                   </div>
 

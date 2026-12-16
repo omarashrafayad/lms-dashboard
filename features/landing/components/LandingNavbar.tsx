@@ -11,6 +11,11 @@ import {
   EASE,
 } from "../motion/gsapConfig"
 import { MagneticWrap } from "../motion/MagneticWrap"
+import type { LandingConfig } from "../types/landing.types"
+
+interface LandingNavbarProps {
+  config?: LandingConfig | null
+}
 
 const NAV_LINKS = [
   { label: "Portals", href: "/#portals" },
@@ -21,7 +26,8 @@ const NAV_LINKS = [
   { label: "FAQ", href: "/#faq" },
 ]
 
-export function LandingNavbar() {
+export function LandingNavbar({ config }: LandingNavbarProps = {}) {
+  const signInLabel = config?.signInText?.trim() || "Sign In"
   const headerRef = React.useRef<HTMLElement>(null)
   const drawerRef = React.useRef<HTMLDivElement>(null)
   const [scrolled, setScrolled] = React.useState(false)
@@ -154,7 +160,7 @@ export function LandingNavbar() {
               href="/login"
               className="nav-cta px-4 py-2.5 rounded-xl text-xs font-bold text-[#243B53] hover:bg-[#243B53]/8 transition-colors whitespace-nowrap"
             >
-              Sign In
+              {signInLabel}
             </Link>
           </MagneticWrap>
           <MagneticWrap strength={0.24}>
@@ -202,7 +208,7 @@ export function LandingNavbar() {
               onClick={() => setMobileOpen(false)}
               className="flex items-center justify-center px-4 py-3 rounded-xl bg-[#F0F4F8] text-[#243B53] font-bold text-xs"
             >
-              Sign In
+              {signInLabel}
             </Link>
             <Link
               href="/login"

@@ -9,45 +9,94 @@ import {
   registerGsapPlugins,
   EASE,
 } from "../motion/gsapConfig"
+import type {
+  LandingConfig,
+  LandingWorkflowStep,
+} from "../types/landing.types"
+import { getLandingIcon } from "../utils/landingHelpers"
 
-const STEPS = [
+const STEP_ACCENTS = [
+  "bg-[#FFB543]/20 text-[#D97706] border-[#FFB543]/45",
+  "bg-[#243B53] text-[#FFB543] border-[#243B53]",
+  "bg-[#FFB543]/20 text-[#D97706] border-[#FFB543]/45",
+  "bg-[#CCFBF1] text-[#0D9488] border-[#0D9488]/30",
+]
+
+const DEFAULT_STEPS = [
   {
+    id: "st1",
     step: "01",
     title: "Sign In & Auto-Route by Role",
     description:
       "Students, instructors, parents, and admins sign in once and are automatically routed to their tailored portal workspace.",
     icon: UserCheck,
-    accent: "bg-[#FFB543]/20 text-[#D97706] border-[#FFB543]/45",
+    accent: STEP_ACCENTS[0],
   },
   {
+    id: "st2",
     step: "02",
     title: "Access Structured Curricula",
     description:
       "Browse subjects, chapters, HD video lessons, and PDFs tailored to your academic stage, education system, and grade.",
     icon: BookOpen,
-    accent: "bg-[#243B53] text-[#FFB543] border-[#243B53]",
+    accent: STEP_ACCENTS[1],
   },
   {
+    id: "st3",
     step: "03",
     title: "Join Live Classes & Exams",
     description:
       "Enter LiveKit classrooms with one click, complete timed quizzes and exams, and receive immediate automated feedback.",
     icon: Radio,
-    accent: "bg-[#FFB543]/20 text-[#D97706] border-[#FFB543]/45",
+    accent: STEP_ACCENTS[2],
   },
   {
+    id: "st4",
     step: "04",
     title: "Track Growth & Settle Invoices",
     description:
       "Parents and admins monitor monthly trends, subject grade bars, and transparent billing invoices in real time.",
     icon: BarChart3,
-    accent: "bg-[#CCFBF1] text-[#0D9488] border-[#0D9488]/30",
+    accent: STEP_ACCENTS[3],
   },
 ]
 
-export function LandingHowItWorks() {
+interface LandingHowItWorksProps {
+  config?: LandingConfig | null
+  steps?: LandingWorkflowStep[] | null
+}
+
+export function LandingHowItWorks({
+  config,
+  steps,
+}: LandingHowItWorksProps = {}) {
   const sectionRef = React.useRef<HTMLElement>(null)
   const headingRef = React.useRef<HTMLHeadingElement>(null)
+
+  const stepsList = React.useMemo(() => {
+    const active = (steps ?? [])
+      .filter((s) => s.isActive !== false)
+      .sort((a, b) => (a.order ?? 0) - (b.order ?? 0))
+
+    if (active.length === 0) return DEFAULT_STEPS
+
+    return active.map((item, idx) => ({
+      id: item.id || `step-${idx}`,
+      step: item.stepNumber || String(idx + 1).padStart(2, "0"),
+      title: item.title,
+      description: item.description,
+      icon: getLandingIcon(item.icon, Compass),
+      accent: STEP_ACCENTS[idx % STEP_ACCENTS.length],
+    }))
+  }, [steps])
+
+  const badgeText = config?.workflowBadge?.trim() || "Seamless Workflow"
+  const titleText =
+    config?.workflowTitle?.trim() ||
+    "From Sign-In to Mastery in Four Simple Steps"
+  const subtitleText =
+    config?.workflowSubtitle?.trim() ||
+    "Designed so learners focus on studying, teachers focus on teaching, and parents always stay informed."
 
   useGSAP(
     () => {
@@ -76,7 +125,6 @@ export function LandingHowItWorks() {
           },
         })
 
-        // Scrubbed horizontal connecting line + sequential step illumination
         const stepsTl = gsap.timeline({
           scrollTrigger: {
             trigger: ".steps-stage",
@@ -139,17 +187,16 @@ export function LandingHowItWorks() {
         <div className="flex flex-col gap-3 max-w-2xl">
           <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#243B53] text-white text-xs font-bold self-start shadow-xs">
             <Compass className="size-3.5 text-[#FFB543]" />
-            <span>Seamless Workflow</span>
+            <span>{badgeText}</span>
           </span>
           <h2
             ref={headingRef}
             className="text-3xl sm:text-4xl font-extrabold text-[#243B53] tracking-tight"
           >
-            From Sign-In to Mastery in Four Simple Steps
+            {titleText}
           </h2>
           <p className="text-sm sm:text-base text-[#486581] leading-relaxed">
-            Designed so learners focus on studying, teachers focus on teaching,
-            and parents always stay informed.
+            {subtitleText}
           </p>
         </div>
 
@@ -160,22 +207,27 @@ export function LandingHowItWorks() {
             <div className="h-1 w-full rounded-full bg-[#243B53]/12 overflow-hidden">
               <div className="steps-progress-line h-full w-full origin-left bg-gradient-to-r from-[#FFB543] via-[#243B53] to-[#0D9488]" />
             </div>
-            <div className="grid grid-cols-4 absolute inset-x-10 top-1/2 -translate-y-1/2">
-              {STEPS.map((item) => (
-                <div key={item.step} className="flex justify-center">
+            <div
+              className="grid absolute inset-x-10 top-1/2 -translate-y-1/2"
+              style={{
+                gridTemplateColumns: `repeat(${Math.max(1, stepsList.length)}, minmax(0, 1fr))`,
+              }}
+            >
+              {stepsList.map((item) => (
+                <div key={item.id} className="flex justify-center">
                   <span className="step-node-dot size-4 rounded-full bg-white border-[3px] border-[#FFB543] shadow-sm" />
                 </div>
               ))}
             </div>
           </div>
 
-          {/* 4 Step Cards */}
+          {/* Step Cards */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
-            {STEPS.map((item) => {
+            {stepsList.map((item) => {
               const Icon = item.icon
               return (
                 <div
-                  key={item.step}
+                  key={item.id}
                   className="step-card-item h-full p-6 rounded-3xl bg-white border border-[#243B53]/12 hover:border-[#FFB543] shadow-sm hover:shadow-xl hover:shadow-[#243B53]/[0.07] transition-shadow flex flex-col justify-between gap-6 group"
                 >
                   <div className="flex items-center justify-between">

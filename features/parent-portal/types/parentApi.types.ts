@@ -180,8 +180,16 @@ export interface ParentFinanceResponse {
   invoices?: ParentInvoiceItemDto[] | null
 }
 
-// 8. POST /api/v1/users/change-password
+// 8. PUT /api/v1/mobile/parent/me
+export interface ParentUpdateProfilePayload {
+  fullName?: string | null
+  email?: string | null
+  phoneNumber?: string | null
+}
+
+// 9. POST /api/v1/mobile/parent/me/change-password
 export interface ParentChangePasswordPayload {
   currentPassword: string
   newPassword: string
+  confirmNewPassword: string
 }

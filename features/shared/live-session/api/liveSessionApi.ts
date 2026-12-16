@@ -4,6 +4,9 @@ import {
   JoinLiveSessionResponse,
   LeaveLiveSessionResponse,
   LiveSessionLifecycleResponse,
+  SessionRatingResponse,
+  SessionRatingsSummaryResponse,
+  SubmitSessionRatingRequest,
 } from "../types/liveSession.types"
 
 const API_BASE_URL = "https://lmssiteapi.runasp.net/api/v1"
@@ -42,6 +45,31 @@ export async function endLiveSession(
 ): Promise<LiveSessionLifecycleResponse> {
   const res = await clientAxios.post(`/curriculum/live-sessions/${sessionId}/end`)
   return unwrap<LiveSessionLifecycleResponse>(res)
+}
+
+export async function getLiveSessionDetail(
+  sessionId: string
+): Promise<LiveSessionLifecycleResponse> {
+  const res = await clientAxios.get(`/curriculum/live-sessions/${sessionId}`)
+  return unwrap<LiveSessionLifecycleResponse>(res)
+}
+
+export async function getLiveSessionRatings(
+  sessionId: string
+): Promise<SessionRatingsSummaryResponse> {
+  const res = await clientAxios.get(`/curriculum/live-sessions/${sessionId}/ratings`)
+  return unwrap<SessionRatingsSummaryResponse>(res)
+}
+
+export async function submitLiveSessionRating(
+  sessionId: string,
+  payload: SubmitSessionRatingRequest
+): Promise<SessionRatingResponse> {
+  const res = await clientAxios.post(
+    `/curriculum/live-sessions/${sessionId}/ratings`,
+    payload
+  )
+  return unwrap<SessionRatingResponse>(res)
 }
 
 /**

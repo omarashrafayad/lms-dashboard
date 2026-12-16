@@ -1,6 +1,6 @@
 "use client"
 
-import { useQuery } from "@tanstack/react-query"
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 import {
   getTeacherHome,
   getTeacherMobileSessions,
@@ -8,8 +8,13 @@ import {
   getTeacherFinanceTransactions,
   getTeacherTransactionDetail,
   getTeacherMe,
+  getMyTeacherTimeSlots,
+  addMyTeacherTimeSlots,
 } from "../api/teacherPortalApi"
-import { TeacherPaginationParams } from "../types/teacherApi.types"
+import {
+  AddTeacherTimeSlotsPayload,
+  TeacherPaginationParams,
+} from "../types/teacherApi.types"
 
 export const useTeacherHome = () => {
   return useQuery({
@@ -18,14 +23,18 @@ export const useTeacherHome = () => {
   })
 }
 
-export const useTeacherMobileSessions = (params: TeacherPaginationParams = {}) => {
+export const useTeacherMobileSessions = (
+  params: TeacherPaginationParams = {}
+) => {
   return useQuery({
     queryKey: ["teacher-mobile-sessions", params],
     queryFn: () => getTeacherMobileSessions(params),
   })
 }
 
-export const useTeacherMobileFinance = (params: TeacherPaginationParams = {}) => {
+export const useTeacherMobileFinance = (
+  params: TeacherPaginationParams = {}
+) => {
   return useQuery({
     queryKey: ["teacher-mobile-finance", params],
     queryFn: () => getTeacherMobileFinance(params),
@@ -53,5 +62,25 @@ export const useTeacherMe = () => {
   return useQuery({
     queryKey: ["teacher-me"],
     queryFn: () => getTeacherMe(),
+  })
+}
+
+export const useTeacherTimeSlots = () => {
+  return useQuery({
+    queryKey: ["teacher-timeslots"],
+    queryFn: () => getMyTeacherTimeSlots(),
+  })
+}
+
+export const useAddTeacherTimeSlots = () => {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: (payload: AddTeacherTimeSlotsPayload) =>
+      addMyTeacherTimeSlots(payload),
+    onSuccess: (updated) => {
+      queryClient.setQueryData(["teacher-timeslots"], updated)
+      queryClient.invalidateQueries({ queryKey: ["teacher-timeslots"] })
+      queryClient.invalidateQueries({ queryKey: ["teacher-me"] })
+    },
   })
 }

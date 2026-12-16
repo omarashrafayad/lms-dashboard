@@ -55,7 +55,7 @@ function formatDate(dateStr?: string): string {
         day: "numeric",
       })
     }
-  } catch {}
+  } catch { }
   return "Recently"
 }
 
@@ -132,15 +132,15 @@ export function TeacherTable({ data, serverPagination, pageSize }: TeacherTableP
             teacher.isAvailable === false
               ? "Unavailable"
               : !teacher.isActive
-              ? "Offline"
-              : "Available"
+                ? "Offline"
+                : "Available"
 
           const config =
             status === "Available"
               ? { pill: "text-emerald-700 bg-emerald-50 border-emerald-200/70", dot: "bg-emerald-500" }
               : status === "Unavailable"
-              ? { pill: "text-rose-700 bg-rose-50 border-rose-200/70", dot: "bg-rose-500" }
-              : { pill: "text-zinc-600 bg-zinc-100 border-zinc-200", dot: "bg-zinc-400" }
+                ? { pill: "text-rose-700 bg-rose-50 border-rose-200/70", dot: "bg-rose-500" }
+                : { pill: "text-zinc-600 bg-zinc-100 border-zinc-200", dot: "bg-zinc-400" }
 
           return (
             <span

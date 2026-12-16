@@ -1,6 +1,6 @@
 "use client"
 
-import { useMutation, useQuery } from "@tanstack/react-query"
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 import {
   changeParentPassword,
   getParentChildDetails,
@@ -10,11 +10,13 @@ import {
   getParentFinance,
   getParentHome,
   getParentMe,
+  updateParentProfile,
 } from "../api/parentPortalApi"
 import {
   ParentChangePasswordPayload,
   ParentFinanceQueryParams,
   ParentHomeQueryParams,
+  ParentUpdateProfilePayload,
 } from "../types/parentApi.types"
 
 export const useParentHome = (params: ParentHomeQueryParams = {}) => {
@@ -69,6 +71,19 @@ export const useParentFinance = (params: ParentFinanceQueryParams = {}) => {
   return useQuery({
     queryKey: ["parent-finance", params.studentId ?? "all"],
     queryFn: () => getParentFinance(params),
+  })
+}
+
+export const useUpdateParentProfile = () => {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: (payload: ParentUpdateProfilePayload) =>
+      updateParentProfile(payload),
+    onSuccess: (updated) => {
+      queryClient.setQueryData(["parent-me"], updated)
+      queryClient.invalidateQueries({ queryKey: ["parent-me"] })
+      queryClient.invalidateQueries({ queryKey: ["parent-home"] })
+    },
   })
 }
 

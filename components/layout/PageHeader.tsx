@@ -66,7 +66,7 @@ export function PageHeader({
       useAuthStore.getState().logout()
       queryClient.clear()
       setIsDropdownOpen(false)
-      router.push("/login")
+      router.push("/")
     } catch (error) {
       console.error("Logout failed:", error)
     } finally {

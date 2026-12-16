@@ -16,21 +16,38 @@ import {
   Loader2,
   AlertCircle,
   RefreshCw,
+  Pencil,
+  Save,
 } from "lucide-react"
 import { toast } from "sonner"
 import { cn } from "@/lib/utils"
+import { useParentMe } from "../hooks/useParentPortal"
 import {
-  useChangeParentPassword,
-  useParentMe,
-} from "../hooks/useParentPortal"
+  useChangeParentPasswordMutation,
+  useUpdateParentProfile,
+} from "../hooks/useParentProfileMutations"
 
 export function ParentProfileView() {
   const { data: me, isLoading, isError, refetch, isFetching } = useParentMe()
-  const changePasswordMutation = useChangeParentPassword()
+  const updateProfileMutation = useUpdateParentProfile()
+  const changePasswordMutation = useChangeParentPasswordMutation()
 
-  const [activeTab, setActiveTab] = React.useState<"overview" | "password">(
-    "overview"
-  )
+  const [activeTab, setActiveTab] = React.useState<
+    "overview" | "edit" | "password"
+  >("overview")
+
+  // Edit Profile form state
+  const [fullName, setFullName] = React.useState("")
+  const [email, setEmail] = React.useState("")
+  const [phoneNumber, setPhoneNumber] = React.useState("")
+
+  // Sync form fields whenever server profile loads/updates
+  React.useEffect(() => {
+    if (!me) return
+    setFullName(me.fullName ?? "")
+    setEmail(me.email ?? "")
+    setPhoneNumber(me.phoneNumber ?? "")
+  }, [me])
 
   // Change Password form state
   const [currentPassword, setCurrentPassword] = React.useState("")
@@ -38,6 +55,36 @@ export function ParentProfileView() {
   const [confirmPassword, setConfirmPassword] = React.useState("")
   const [showCurrent, setShowCurrent] = React.useState(false)
   const [showNew, setShowNew] = React.useState(false)
+  const [showConfirm, setShowConfirm] = React.useState(false)
+
+  const handleUpdateProfile = async (e: React.FormEvent) => {
+    e.preventDefault()
+    if (!fullName.trim()) {
+      toast.error("Full name is required.")
+      return
+    }
+    if (!email.trim()) {
+      toast.error("Email address is required.")
+      return
+    }
+
+    try {
+      await updateProfileMutation.mutateAsync({
+        fullName: fullName.trim(),
+        email: email.trim(),
+        phoneNumber: phoneNumber.trim() || null,
+      })
+      toast.success("Profile updated successfully!")
+      setActiveTab("overview")
+    } catch (err: any) {
+      const msg =
+        err?.response?.data?.message ||
+        err?.response?.data?.title ||
+        err?.response?.data?.detail ||
+        "Failed to update profile. Please try again."
+      toast.error(msg)
+    }
+  }
 
   const handleChangePassword = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -58,6 +105,7 @@ export function ParentProfileView() {
       await changePasswordMutation.mutateAsync({
         currentPassword,
         newPassword,
+        confirmNewPassword: confirmPassword,
       })
       setCurrentPassword("")
       setNewPassword("")
@@ -68,6 +116,7 @@ export function ParentProfileView() {
       const msg =
         err?.response?.data?.message ||
         err?.response?.data?.title ||
+        err?.response?.data?.detail ||
         "Failed to change password. Please verify your current password."
       toast.error(msg)
     }
@@ -149,6 +198,14 @@ export function ParentProfileView() {
         <div className="relative z-10 flex flex-wrap items-center gap-2.5">
           <button
             type="button"
+            onClick={() => setActiveTab("edit")}
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white border border-white/10 font-bold text-xs shadow-sm transition-all cursor-pointer"
+          >
+            <Pencil className="size-3.5 text-brand-orange" />
+            <span>Edit Profile</span>
+          </button>
+          <button
+            type="button"
             onClick={() => setActiveTab("password")}
             className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-brand-orange hover:brightness-105 text-white font-bold text-xs shadow-sm transition-all cursor-pointer"
           >
@@ -170,9 +227,10 @@ export function ParentProfileView() {
       </section>
 
       {/* Navigation Tabs */}
-      <div className="inline-flex items-center p-1 rounded-2xl bg-white border border-zinc-200/80 shadow-2xs self-start">
+      <div className="inline-flex flex-wrap items-center p-1 rounded-2xl bg-white border border-zinc-200/80 shadow-2xs self-start">
         {[
           { id: "overview", label: "Personal Info", icon: User },
+          { id: "edit", label: "Edit Profile", icon: Pencil },
           { id: "password", label: "Change Password", icon: KeyRound },
         ].map((tab) => {
           const Icon = tab.icon
@@ -199,9 +257,19 @@ export function ParentProfileView() {
       {activeTab === "overview" && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
           <section className="lg:col-span-7 p-6 rounded-3xl bg-white border border-zinc-200/80 shadow-2xs flex flex-col gap-5">
-            <h2 className="text-base font-extrabold text-zinc-900">
-              Guardian Account Details
-            </h2>
+            <div className="flex items-center justify-between gap-2">
+              <h2 className="text-base font-extrabold text-zinc-900">
+                Guardian Account Details
+              </h2>
+              <button
+                type="button"
+                onClick={() => setActiveTab("edit")}
+                className="inline-flex items-center gap-1.5 text-xs font-bold text-brand-orange hover:underline cursor-pointer"
+              >
+                <Pencil className="size-3.5" />
+                <span>Edit</span>
+              </button>
+            </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {[
@@ -305,7 +373,104 @@ export function ParentProfileView() {
         </div>
       )}
 
-      {/* Tab 2: Change Password Form */}
+      {/* Tab 2: Edit Profile Form (PUT /api/v1/mobile/parent/me) */}
+      {activeTab === "edit" && (
+        <section className="max-w-xl p-6 md:p-8 rounded-3xl bg-white border border-zinc-200/80 shadow-2xs flex flex-col gap-6">
+          <div>
+            <h2 className="text-lg font-extrabold text-zinc-900">
+              Edit Profile Information
+            </h2>
+            <p className="text-xs text-zinc-500">
+              Update your name, email address, and phone number
+            </p>
+          </div>
+
+          <form onSubmit={handleUpdateProfile} className="flex flex-col gap-4">
+            <div className="flex flex-col gap-1.5">
+              <label className="text-xs font-bold text-zinc-700">
+                Full Name
+              </label>
+              <div className="relative">
+                <User className="size-4 text-zinc-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <input
+                  type="text"
+                  value={fullName}
+                  onChange={(e) => setFullName(e.target.value)}
+                  placeholder="Enter your full name"
+                  required
+                  className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-zinc-50 border border-zinc-200 text-sm text-zinc-900 focus:bg-white focus:outline-none focus:border-brand-orange focus:ring-2 focus:ring-brand-orange/15"
+                />
+              </div>
+            </div>
+
+            <div className="flex flex-col gap-1.5">
+              <label className="text-xs font-bold text-zinc-700">
+                Email Address
+              </label>
+              <div className="relative">
+                <Mail className="size-4 text-zinc-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <input
+                  type="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="Enter your email address"
+                  required
+                  className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-zinc-50 border border-zinc-200 text-sm text-zinc-900 focus:bg-white focus:outline-none focus:border-brand-orange focus:ring-2 focus:ring-brand-orange/15"
+                />
+              </div>
+            </div>
+
+            <div className="flex flex-col gap-1.5">
+              <label className="text-xs font-bold text-zinc-700">
+                Phone Number
+              </label>
+              <div className="relative">
+                <Phone className="size-4 text-zinc-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <input
+                  type="tel"
+                  value={phoneNumber}
+                  onChange={(e) => setPhoneNumber(e.target.value)}
+                  placeholder="Enter your phone number"
+                  className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-zinc-50 border border-zinc-200 text-sm text-zinc-900 focus:bg-white focus:outline-none focus:border-brand-orange focus:ring-2 focus:ring-brand-orange/15"
+                />
+              </div>
+            </div>
+
+            <div className="flex items-center justify-end gap-3 pt-4 border-t border-zinc-100">
+              <button
+                type="button"
+                onClick={() => {
+                  setFullName(me.fullName ?? "")
+                  setEmail(me.email ?? "")
+                  setPhoneNumber(me.phoneNumber ?? "")
+                  setActiveTab("overview")
+                }}
+                className="px-4 py-2.5 rounded-xl border border-zinc-200 text-xs font-bold text-zinc-600 hover:bg-zinc-50 cursor-pointer"
+              >
+                Cancel
+              </button>
+              <button
+                type="submit"
+                disabled={updateProfileMutation.isPending}
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand-orange hover:brightness-105 text-white text-xs font-bold shadow-sm cursor-pointer disabled:opacity-60"
+              >
+                {updateProfileMutation.isPending ? (
+                  <Loader2 className="size-4 animate-spin" />
+                ) : (
+                  <Save className="size-4" />
+                )}
+                <span>
+                  {updateProfileMutation.isPending
+                    ? "Saving..."
+                    : "Save Changes"}
+                </span>
+              </button>
+            </div>
+          </form>
+        </section>
+      )}
+
+      {/* Tab 3: Change Password Form (POST /api/v1/mobile/parent/me/change-password) */}
       {activeTab === "password" && (
         <section className="max-w-xl p-6 md:p-8 rounded-3xl bg-white border border-zinc-200/80 shadow-2xs flex flex-col gap-6">
           <div>
@@ -374,13 +539,26 @@ export function ParentProfileView() {
               <label className="text-xs font-bold text-zinc-700">
                 Confirm New Password
               </label>
-              <input
-                type="password"
-                value={confirmPassword}
-                onChange={(e) => setConfirmPassword(e.target.value)}
-                placeholder="Re-enter new password"
-                className="w-full px-4 py-2.5 rounded-xl bg-zinc-50 border border-zinc-200 text-sm text-zinc-900 focus:bg-white focus:outline-none focus:border-brand-orange focus:ring-2 focus:ring-brand-orange/15"
-              />
+              <div className="relative">
+                <input
+                  type={showConfirm ? "text" : "password"}
+                  value={confirmPassword}
+                  onChange={(e) => setConfirmPassword(e.target.value)}
+                  placeholder="Re-enter new password"
+                  className="w-full px-4 py-2.5 pr-10 rounded-xl bg-zinc-50 border border-zinc-200 text-sm text-zinc-900 focus:bg-white focus:outline-none focus:border-brand-orange focus:ring-2 focus:ring-brand-orange/15"
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowConfirm((v) => !v)}
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-zinc-700 cursor-pointer"
+                >
+                  {showConfirm ? (
+                    <EyeOff className="size-4" />
+                  ) : (
+                    <Eye className="size-4" />
+                  )}
+                </button>
+              </div>
             </div>
 
             {newPassword.length >= 6 && newPassword === confirmPassword && (

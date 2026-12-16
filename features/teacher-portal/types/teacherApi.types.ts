@@ -177,3 +177,28 @@ export interface TeacherMeResponse {
   audioPointsPerMinute: number
   videoPointsPerMinute: number
 }
+
+// 7. GET & POST /api/v1/teachers/me/timeslots
+export interface TeacherTimeSlotDto {
+  id: string
+  dayOfWeek: number
+  dayName?: string | null
+  startTime: string
+  endTime: string
+}
+
+export interface TeacherTimeSlotsResponse {
+  teacherId: string
+  teacherName?: string | null
+  timeSlots?: TeacherTimeSlotDto[] | null
+}
+
+export interface CreateTeacherTimeSlotItem {
+  dayOfWeek: number
+  startTime: string
+  endTime: string
+}
+
+export interface AddTeacherTimeSlotsPayload {
+  slots: CreateTeacherTimeSlotItem[]
+}

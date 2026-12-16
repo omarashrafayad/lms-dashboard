@@ -1,6 +1,7 @@
 "use client"
 
 import * as React from "react"
+import Link from "next/link"
 import {
   Video,
   FileCheck,
@@ -19,81 +20,44 @@ import {
   EASE,
   BREAKPOINTS,
 } from "../motion/gsapConfig"
+import type {
+  LandingCapability,
+  LandingConfig,
+} from "../types/landing.types"
+import { getLandingIcon, resolveLandingHref } from "../utils/landingHelpers"
 
-const FEATURES = [
+const FEATURE_THEMES = [
   {
-    index: "01",
-    title: "Live Interactive Classrooms",
-    description:
-      "Powered by LiveKit for crystal-clear HD video, screen sharing, real-time chat, and seamless 1-on-1 or group tutoring rooms directly inside the browser.",
-    icon: Video,
-    badge: "LiveKit WebRTC",
-    metric: "Low-Latency HD",
     cardBg: "from-[#FFF8EB] via-white to-white",
     borderStyle: "border-[#FFB543]/45 hover:border-[#F59E0B]",
     iconBox: "bg-[#FFB543]/20 text-[#D97706] border-[#FFB543]/45",
     badgeStyle: "bg-[#FFF4DE] text-[#B45309] border-[#FFB543]/40",
   },
   {
-    index: "02",
-    title: "Smart Exams & Auto-Grading",
-    description:
-      "Create timed exams and quizzes with question banks, instant score breakdowns, class average benchmarks, and personalized teacher feedback.",
-    icon: FileCheck,
-    badge: "Assessments",
-    metric: "Instant Analytics",
     cardBg: "from-[#F0F4F8] via-white to-white",
     borderStyle: "border-[#243B53]/18 hover:border-[#243B53]/50",
     iconBox: "bg-[#243B53] text-[#FFB543] border-[#243B53]",
     badgeStyle: "bg-[#EBF1F6] text-[#243B53] border-[#243B53]/15",
   },
   {
-    index: "03",
-    title: "Structured Curriculum Tree",
-    description:
-      "Organize education systems, academic stages, grades, subjects, units, chapters, videos, and PDFs in a clean, searchable hierarchy.",
-    icon: Layers,
-    badge: "Content Engine",
-    metric: "Multi-Track Ready",
     cardBg: "from-[#FFF8EB] via-white to-white",
     borderStyle: "border-[#FFB543]/45 hover:border-[#F59E0B]",
     iconBox: "bg-[#FFB543]/20 text-[#D97706] border-[#FFB543]/45",
     badgeStyle: "bg-[#FFF4DE] text-[#B45309] border-[#FFB543]/40",
   },
   {
-    index: "04",
-    title: "Subscriptions, Invoices & Coupons",
-    description:
-      "Flexible pricing plans, promo coupons, online invoice settlement for parents, and automated instructor dues & payout tracking.",
-    icon: CreditCard,
-    badge: "Billing Suite",
-    metric: "Full Transparency",
     cardBg: "from-[#F0FDFA] via-white to-white",
     borderStyle: "border-[#0D9488]/25 hover:border-[#0D9488]/60",
     iconBox: "bg-[#CCFBF1] text-[#0D9488] border-[#0D9488]/30",
     badgeStyle: "bg-[#CCFBF1]/70 text-[#0F766E] border-[#0D9488]/25",
   },
   {
-    index: "05",
-    title: "Granular RBAC Security",
-    description:
-      "Fine-grained permissions for staff and admins paired with automatic role routing for students, teachers, and parents.",
-    icon: ShieldCheck,
-    badge: "Enterprise Auth",
-    metric: "Route Guarded",
     cardBg: "from-[#F0F4F8] via-white to-white",
     borderStyle: "border-[#243B53]/18 hover:border-[#243B53]/50",
     iconBox: "bg-[#243B53] text-white border-[#243B53]",
     badgeStyle: "bg-[#EBF1F6] text-[#243B53] border-[#243B53]/15",
   },
   {
-    index: "06",
-    title: "Real-Time Notifications & News",
-    description:
-      "Keep everyone aligned with instant alerts for upcoming sessions, published grades, announcements, and payment reminders.",
-    icon: Bell,
-    badge: "Engagement",
-    metric: "Zero Missed Alerts",
     cardBg: "from-[#FFF8EB] via-white to-white",
     borderStyle: "border-[#FFB543]/45 hover:border-[#F59E0B]",
     iconBox: "bg-[#FFB543]/20 text-[#D97706] border-[#FFB543]/45",
@@ -101,7 +65,90 @@ const FEATURES = [
   },
 ]
 
-export function LandingFeaturesBento() {
+const DEFAULT_FEATURES = [
+  {
+    id: "f1",
+    index: "01",
+    title: "Live Interactive Classrooms",
+    description:
+      "Powered by LiveKit for crystal-clear HD video, screen sharing, real-time chat, and seamless 1-on-1 or group tutoring rooms directly inside the browser.",
+    icon: Video,
+    badge: "LiveKit WebRTC",
+    metric: "Low-Latency HD",
+    linkUrl: null as string | null,
+    ...FEATURE_THEMES[0],
+  },
+  {
+    id: "f2",
+    index: "02",
+    title: "Smart Exams & Auto-Grading",
+    description:
+      "Create timed exams and quizzes with question banks, instant score breakdowns, class average benchmarks, and personalized teacher feedback.",
+    icon: FileCheck,
+    badge: "Assessments",
+    metric: "Instant Analytics",
+    linkUrl: null as string | null,
+    ...FEATURE_THEMES[1],
+  },
+  {
+    id: "f3",
+    index: "03",
+    title: "Structured Curriculum Tree",
+    description:
+      "Organize education systems, academic stages, grades, subjects, units, chapters, videos, and PDFs in a clean, searchable hierarchy.",
+    icon: Layers,
+    badge: "Content Engine",
+    metric: "Multi-Track Ready",
+    linkUrl: null as string | null,
+    ...FEATURE_THEMES[2],
+  },
+  {
+    id: "f4",
+    index: "04",
+    title: "Subscriptions, Invoices & Coupons",
+    description:
+      "Flexible pricing plans, promo coupons, online invoice settlement for parents, and automated instructor dues & payout tracking.",
+    icon: CreditCard,
+    badge: "Billing Suite",
+    metric: "Full Transparency",
+    linkUrl: null as string | null,
+    ...FEATURE_THEMES[3],
+  },
+  {
+    id: "f5",
+    index: "05",
+    title: "Granular RBAC Security",
+    description:
+      "Fine-grained permissions for staff and admins paired with automatic role routing for students, teachers, and parents.",
+    icon: ShieldCheck,
+    badge: "Enterprise Auth",
+    metric: "Route Guarded",
+    linkUrl: null as string | null,
+    ...FEATURE_THEMES[4],
+  },
+  {
+    id: "f6",
+    index: "06",
+    title: "Real-Time Notifications & News",
+    description:
+      "Keep everyone aligned with instant alerts for upcoming sessions, published grades, announcements, and payment reminders.",
+    icon: Bell,
+    badge: "Engagement",
+    metric: "Zero Missed Alerts",
+    linkUrl: null as string | null,
+    ...FEATURE_THEMES[5],
+  },
+]
+
+interface LandingFeaturesBentoProps {
+  config?: LandingConfig | null
+  capabilities?: LandingCapability[] | null
+}
+
+export function LandingFeaturesBento({
+  config,
+  capabilities,
+}: LandingFeaturesBentoProps = {}) {
   const sectionRef = React.useRef<HTMLElement>(null)
   const headingRef = React.useRef<HTMLHeadingElement>(null)
   const pinWrapRef = React.useRef<HTMLDivElement>(null)
@@ -109,12 +156,41 @@ export function LandingFeaturesBento() {
   const progressBarRef = React.useRef<HTMLDivElement>(null)
   const indexLabelRef = React.useRef<HTMLSpanElement>(null)
 
+  const featuresList = React.useMemo(() => {
+    const active = (capabilities ?? [])
+      .filter((c) => c.isActive !== false)
+      .sort((a, b) => (a.order ?? 0) - (b.order ?? 0))
+
+    if (active.length === 0) return DEFAULT_FEATURES
+
+    return active.map((item, idx) => ({
+      id: item.id || `cap-${idx}`,
+      index: item.numberLabel || String(idx + 1).padStart(2, "0"),
+      title: item.title,
+      description: item.description,
+      icon: getLandingIcon(item.icon, Sparkles),
+      badge: item.categoryBadge,
+      metric: item.footerTag,
+      linkUrl: item.linkUrl ?? null,
+      ...FEATURE_THEMES[idx % FEATURE_THEMES.length],
+    }))
+  }, [capabilities])
+
+  const badgeText = config?.capabilitiesBadge?.trim() || "Platform Capabilities"
+  const titleText =
+    config?.capabilitiesTitle?.trim() ||
+    "Engineered to Run Your Entire Learning Operation"
+  const subtitleText =
+    config?.capabilitiesSubtitle?.trim() ||
+    "Every module works in harmony—scroll through our six core engines built for modern academies."
+
+  const totalPadded = String(featuresList.length).padStart(2, "0")
+
   useGSAP(
     () => {
       registerGsapPlugins()
       const mm = gsap.matchMedia()
 
-      // SplitText heading reveal on all screens (when motion allowed)
       mm.add("(prefers-reduced-motion: no-preference)", () => {
         let splitHeading: SplitText | null = null
         if (headingRef.current) {
@@ -142,7 +218,6 @@ export function LandingFeaturesBento() {
         }
       })
 
-      // DESKTOP: Pinned Horizontal Scrolling Gallery
       mm.add(
         `${BREAKPOINTS.desktop} and (prefers-reduced-motion: no-preference)`,
         () => {
@@ -170,16 +245,18 @@ export function LandingFeaturesBento() {
                 }
                 if (indexLabelRef.current) {
                   const activeNum = Math.min(
-                    FEATURES.length,
-                    Math.max(1, Math.round(self.progress * (FEATURES.length - 1)) + 1)
+                    featuresList.length,
+                    Math.max(
+                      1,
+                      Math.round(self.progress * (featuresList.length - 1)) + 1
+                    )
                   )
-                  indexLabelRef.current.textContent = `0${activeNum} / 0${FEATURES.length}`
+                  indexLabelRef.current.textContent = `${String(activeNum).padStart(2, "0")} / ${totalPadded}`
                 }
               },
             },
           })
 
-          // Subtle per-card icon depth shift synchronized to horizontal containerAnimation
           gsap.utils.toArray<HTMLElement>(".h-feature-icon").forEach((iconEl) => {
             gsap.fromTo(
               iconEl,
@@ -201,7 +278,6 @@ export function LandingFeaturesBento() {
         }
       )
 
-      // MOBILE / TABLET: Crisp Vertical Clip-Path Cascade
       mm.add(
         `${BREAKPOINTS.mobile} and (prefers-reduced-motion: no-preference)`,
         () => {
@@ -254,17 +330,16 @@ export function LandingFeaturesBento() {
           <div className="flex flex-col gap-3 max-w-2xl">
             <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#243B53] text-white text-xs font-bold self-start">
               <Sparkles className="size-3.5 text-[#FFB543]" />
-              <span>Platform Capabilities</span>
+              <span>{badgeText}</span>
             </span>
             <h2
               ref={headingRef}
               className="text-3xl sm:text-4xl font-extrabold text-[#243B53] tracking-tight"
             >
-              Engineered to Run Your Entire Learning Operation
+              {titleText}
             </h2>
             <p className="text-sm sm:text-base text-[#486581] leading-relaxed">
-              Every module works in harmony—scroll through our six core engines
-              built for modern academies.
+              {subtitleText}
             </p>
           </div>
 
@@ -275,7 +350,7 @@ export function LandingFeaturesBento() {
                 Scroll to Explore
               </span>
               <span ref={indexLabelRef} className="tabular-nums text-[#D97706]">
-                01 / 06
+                01 / {totalPadded}
               </span>
             </div>
             <div className="w-full h-1.5 rounded-full bg-[#EBF1F6] overflow-hidden">
@@ -293,15 +368,10 @@ export function LandingFeaturesBento() {
             ref={trackRef}
             className="grid grid-cols-1 md:grid-cols-2 lg:flex lg:flex-nowrap gap-5 lg:gap-6 lg:w-max lg:pr-8 will-change-transform pb-4"
           >
-            {FEATURES.map((feat) => {
+            {featuresList.map((feat) => {
               const Icon = feat.icon
-              return (
-                <div
-                  key={feat.title}
-                  onMouseEnter={handleCardEnter}
-                  onMouseLeave={handleCardLeave}
-                  className={`h-feature-card lg:w-[400px] xl:w-[430px] shrink-0 p-7 sm:p-8 rounded-[2rem] bg-gradient-to-br ${feat.cardBg} border ${feat.borderStyle} shadow-sm hover:shadow-xl hover:shadow-[#243B53]/[0.07] transition-shadow flex flex-col justify-between gap-7 group`}
-                >
+              const cardContent = (
+                <>
                   <div className="flex items-center justify-between gap-3">
                     <div
                       className={`h-feature-icon size-13 rounded-2xl border flex items-center justify-center ${feat.iconBox} will-change-transform`}
@@ -331,8 +401,28 @@ export function LandingFeaturesBento() {
 
                   <div className="pt-4 border-t border-[#243B53]/10 flex items-center justify-between text-xs font-bold text-[#243B53]">
                     <span className="text-[#0D9488]">{feat.metric}</span>
-                    <ArrowUpRight className="size-4 text-[#627D98] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#F59E0B]" />
+                    {feat.linkUrl ? (
+                      <Link
+                        href={resolveLandingHref(feat.linkUrl, "/login")}
+                        aria-label={`Learn more about ${feat.title}`}
+                      >
+                        <ArrowUpRight className="size-4 text-[#627D98] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#F59E0B]" />
+                      </Link>
+                    ) : (
+                      <ArrowUpRight className="size-4 text-[#627D98] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#F59E0B]" />
+                    )}
                   </div>
+                </>
+              )
+
+              return (
+                <div
+                  key={feat.id}
+                  onMouseEnter={handleCardEnter}
+                  onMouseLeave={handleCardLeave}
+                  className={`h-feature-card lg:w-[400px] xl:w-[430px] shrink-0 p-7 sm:p-8 rounded-[2rem] bg-gradient-to-br ${feat.cardBg} border ${feat.borderStyle} shadow-sm hover:shadow-xl hover:shadow-[#243B53]/[0.07] transition-shadow flex flex-col justify-between gap-7 group`}
+                >
+                  {cardContent}
                 </div>
               )
             })}

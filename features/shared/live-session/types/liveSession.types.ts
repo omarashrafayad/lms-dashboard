@@ -114,3 +114,37 @@ export interface ActiveClassroomPoll {
   /** Map of voterIdentity -> chosen optionIndex */
   votes: Record<string, number>
 }
+
+export interface RateableParticipant {
+  userId: string
+  name?: string | null
+  role?: string | null
+}
+
+export interface SessionRatingResponse {
+  id: string
+  sessionId: string
+  raterId: string
+  raterName?: string | null
+  raterRole?: string | null
+  rateeId: string
+  rateeName?: string | null
+  rateeRole?: string | null
+  score: number
+  comment?: string | null
+  createdAt: string
+}
+
+export interface SessionRatingsSummaryResponse {
+  sessionId: string
+  sessionStatus?: string | null
+  canRate: boolean
+  pendingTargets?: RateableParticipant[] | null
+  ratings?: SessionRatingResponse[] | null
+}
+
+export interface SubmitSessionRatingRequest {
+  score: number
+  comment?: string | null
+  targetUserId?: string | null
+}

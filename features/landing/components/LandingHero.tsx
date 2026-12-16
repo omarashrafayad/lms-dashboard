@@ -19,74 +19,86 @@ import {
   EASE,
 } from "../motion/gsapConfig"
 import { MagneticWrap } from "../motion/MagneticWrap"
+import type { LandingConfig, LandingStat } from "../types/landing.types"
+import { parseStatValue } from "../utils/landingHelpers"
 
-const HERO_SLIDES = [
+interface HeroSlideItem {
+  src: string
+  fallbackSrc: string
+  alt: string
+  tag: string
+  caption: string
+}
+
+const DEFAULT_HERO_SLIDES: HeroSlideItem[] = [
   {
     src: "/landing-hero.jpg",
+    fallbackSrc: "/landing-hero.jpg",
     alt: "Students and instructor collaborating on Innovation LMS",
     tag: "Connected Learning",
     caption: "Real-Time Classes, Smart Exams & Family Tracking",
   },
   {
     src: "/landing-hero-2.jpg",
+    fallbackSrc: "/landing-hero-2.jpg",
     alt: "Instructor leading a LiveKit interactive classroom session",
     tag: "Instructor Portal",
     caption: "One-Click HD LiveKit Classrooms & Session Scheduling",
   },
   {
     src: "/landing-hero-3.jpg",
+    fallbackSrc: "/landing-hero-3.jpg",
     alt: "Parent and student reviewing academic progress together",
     tag: "Parent Portal",
     caption: "Multi-Child Grade Analytics & Transparent Billing",
   },
   {
     src: "/landing-hero-4.jpg",
+    fallbackSrc: "/landing-hero-4.jpg",
     alt: "Student studying structured lessons and smart exams",
     tag: "Student Portal",
     caption: "Structured Curricula, HD Videos & Auto-Graded Exams",
   },
 ]
 
-const STATS = [
+const DEFAULT_HERO_BULLETS = [
+  "HD Live Classrooms",
+  "Instant Parent Reports",
+  "Enterprise RBAC",
+]
+
+const STAT_PALETTES = [
   {
-    label: "Active Students",
-    target: 12500,
-    suffix: "+",
-    decimals: 0,
-    initialDisplay: "12,500+",
     valueColor: "text-[#F59E0B]",
     borderAccent: "border-[#FFB543]/40",
   },
   {
-    label: "Live Classes Weekly",
-    target: 450,
-    suffix: "+",
-    decimals: 0,
-    initialDisplay: "450+",
     valueColor: "text-[#243B53]",
     borderAccent: "border-[#243B53]/20",
   },
   {
-    label: "Dedicated Portals",
-    target: 4,
-    suffix: " Roles",
-    decimals: 0,
-    initialDisplay: "4 Roles",
     valueColor: "text-[#F59E0B]",
     borderAccent: "border-[#FFB543]/40",
   },
   {
-    label: "Platform Reliability",
-    target: 99.9,
-    suffix: "%",
-    decimals: 1,
-    initialDisplay: "99.9%",
     valueColor: "text-[#0D9488]",
     borderAccent: "border-[#0D9488]/30",
   },
 ]
 
-export function LandingHero() {
+const DEFAULT_STATS: LandingStat[] = [
+  { id: "s1", value: "12,500+", label: "Active Students", order: 1, isActive: true },
+  { id: "s2", value: "450+", label: "Live Classes Weekly", order: 2, isActive: true },
+  { id: "s3", value: "4 Roles", label: "Dedicated Portals", order: 3, isActive: true },
+  { id: "s4", value: "99.9%", label: "Platform Reliability", order: 4, isActive: true },
+]
+
+interface LandingHeroProps {
+  config?: LandingConfig | null
+  stats?: LandingStat[] | null
+}
+
+export function LandingHero({ config, stats }: LandingHeroProps = {}) {
   const sectionRef = React.useRef<HTMLElement>(null)
   const headingRef = React.useRef<HTMLHeadingElement>(null)
   const counterRefs = React.useRef<(HTMLSpanElement | null)[]>([])
@@ -96,19 +108,89 @@ export function LandingHero() {
   const prevSlideRef = React.useRef<number>(0)
   const [activeSlide, setActiveSlide] = React.useState(0)
 
+  const heroBullets = React.useMemo(() => {
+    const list = (config?.heroBullets ?? []).filter(
+      (b): b is string => Boolean(b && b.trim())
+    )
+    return list.length > 0 ? list : DEFAULT_HERO_BULLETS
+  }, [config?.heroBullets])
+
+  const heroSlides = React.useMemo<HeroSlideItem[]>(() => {
+    const rawUrls = Array.isArray(config?.heroImageUrl)
+      ? config.heroImageUrl
+      : typeof config?.heroImageUrl === "string" && config.heroImageUrl.trim()
+      ? [config.heroImageUrl.trim()]
+      : []
+
+    const cleanUrls = rawUrls
+      .map((u) => (typeof u === "string" ? u.trim() : ""))
+      .filter(Boolean)
+
+    if (cleanUrls.length === 0) return DEFAULT_HERO_SLIDES
+
+    return cleanUrls.map((url, idx) => {
+      const template = DEFAULT_HERO_SLIDES[idx % DEFAULT_HERO_SLIDES.length]
+      return {
+        src: url,
+        fallbackSrc: template.fallbackSrc,
+        alt: template.alt,
+        tag: template.tag,
+        caption: template.caption,
+      }
+    })
+  }, [config?.heroImageUrl])
+
+  const normalizedStats = React.useMemo(() => {
+    const active = (stats ?? [])
+      .filter((s) => s.isActive !== false)
+      .sort((a, b) => (a.order ?? 0) - (b.order ?? 0))
+    const source = active.length > 0 ? active : DEFAULT_STATS
+
+    return source.map((item, idx) => {
+      const parsed = parseStatValue(item.value)
+      const palette = STAT_PALETTES[idx % STAT_PALETTES.length]
+      return {
+        key: `${item.id}-${item.label}-${idx}`,
+        label: item.label,
+        prefix: parsed.prefix,
+        target: parsed.target,
+        suffix: parsed.suffix,
+        decimals: parsed.decimals,
+        initialDisplay: parsed.display,
+        valueColor: palette.valueColor,
+        borderAccent: palette.borderAccent,
+      }
+    })
+  }, [stats])
+
+  const topPillText =
+    config?.heroCardTopPill?.trim() || "LiveKit Interactive Classes"
+  const floatingBadgeTitle =
+    config?.heroCardFloatingBadgeTitle?.trim() || "4 Synced Portals"
+  const floatingBadgeSubtitle =
+    config?.heroCardFloatingBadgeSubtitle?.trim() ||
+    "Student • Teacher • Parent • Admin"
+  const bottomCtaText =
+    config?.heroCardBottomCtaText?.trim() || "Start Now"
+  const bottomMetricValue =
+    config?.heroCardBottomMetricValue?.trim() || "94.8% Avg. Mastery"
+  const bottomMetricLabel =
+    config?.heroCardBottomMetricLabel?.trim() || "Auto-graded exam insights"
+
   // Auto-advance 1 image every 3 seconds (3000ms)
   React.useEffect(() => {
+    if (heroSlides.length <= 1) return
     const prefersReduced = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches
     if (prefersReduced) return
 
     const interval = window.setInterval(() => {
-      setActiveSlide((prev) => (prev + 1) % HERO_SLIDES.length)
-    }, 4000)
+      setActiveSlide((prev) => (prev + 1) % heroSlides.length)
+    }, 3000)
 
     return () => window.clearInterval(interval)
-  }, [])
+  }, [heroSlides.length])
 
   // GSAP Slide Transition whenever activeSlide changes
   useGSAP(
@@ -122,7 +204,6 @@ export function LandingHero() {
       const incomingImg = slideImgRefs.current[activeSlide]
       const outgoingWrap = slideRefs.current[prevIdx]
 
-      // Layer ordering: outgoing sits just underneath incoming
       slideRefs.current.forEach((el, i) => {
         if (!el) return
         if (i === activeSlide) {
@@ -204,7 +285,6 @@ export function LandingHero() {
           })
         }
 
-        // Master Hero Entrance Choreography Timeline
         const heroTl = gsap.timeline({
           defaults: { ease: EASE.editorial },
           delay: 0.08,
@@ -279,7 +359,6 @@ export function LandingHero() {
             "-=0.55"
           )
 
-        // Multi-Layer Scroll-Scrubbed Parallax Depth
         gsap.to(".hero-slides-parallax", {
           yPercent: 7,
           ease: "none",
@@ -337,7 +416,6 @@ export function LandingHero() {
           },
         })
 
-        // Scroll-Triggered Stat Cards & Animated Counters
         gsap.from(".hero-stat-card", {
           y: 28,
           opacity: 0,
@@ -346,16 +424,16 @@ export function LandingHero() {
           ease: EASE.editorial,
           scrollTrigger: {
             trigger: ".hero-stats-grid",
-            start: "top 90%",
+            start: "top 92%",
             once: true,
             onEnter: () => {
-              STATS.forEach((stat, idx) => {
+              normalizedStats.forEach((stat, idx) => {
                 const el = counterRefs.current[idx]
-                if (!el) return
+                if (!el || stat.target === null) return
                 const proxy = { val: 0 }
                 gsap.to(proxy, {
                   val: stat.target,
-                  duration: 1.6,
+                  duration: 1.4,
                   delay: idx * 0.08,
                   ease: "power2.out",
                   onUpdate: () => {
@@ -363,7 +441,7 @@ export function LandingHero() {
                       stat.decimals > 0
                         ? proxy.val.toFixed(stat.decimals)
                         : Math.round(proxy.val).toLocaleString("en-US")
-                    el.textContent = `${formatted}${stat.suffix}`
+                    el.textContent = `${stat.prefix}${formatted}${stat.suffix}`
                   },
                 })
               })
@@ -381,7 +459,14 @@ export function LandingHero() {
     { scope: sectionRef }
   )
 
-  const currentSlide = HERO_SLIDES[activeSlide]
+  const safeSlideIndex = activeSlide % heroSlides.length
+  const currentSlide = heroSlides[safeSlideIndex]
+  const totalPadded = String(heroSlides.length).padStart(2, "0")
+  const activePadded = String(safeSlideIndex + 1).padStart(2, "0")
+  const slideLabel =
+    heroSlides.length === 1 && config?.heroCardBottomLabel?.trim()
+      ? config.heroCardBottomLabel.trim()
+      : `${currentSlide.tag} • ${activePadded} / ${totalPadded}`
 
   return (
     <section
@@ -449,32 +534,29 @@ export function LandingHero() {
               </div>
             </div>
 
-            {/* 10% Teal Accent Checkmarks */}
+            {/* 10% Teal Accent Checkmarks (Dynamic heroBullets) */}
             <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-2 text-xs font-semibold text-[#334E68]">
-              <span className="hero-trust-item flex items-center gap-1.5">
-                <CheckCircle2 className="size-4 text-[#0D9488]" />
-                HD Live Classrooms
-              </span>
-              <span className="hero-trust-item flex items-center gap-1.5">
-                <CheckCircle2 className="size-4 text-[#0D9488]" />
-                Instant Parent Reports
-              </span>
-              <span className="hero-trust-item flex items-center gap-1.5">
-                <CheckCircle2 className="size-4 text-[#0D9488]" />
-                Enterprise RBAC
-              </span>
+              {heroBullets.map((bullet) => (
+                <span
+                  key={bullet}
+                  className="hero-trust-item flex items-center gap-1.5"
+                >
+                  <CheckCircle2 className="size-4 text-[#0D9488]" />
+                  {bullet}
+                </span>
+              ))}
             </div>
           </div>
 
-          {/* Right Column: 4-Image Animated Showcase (1 image every 1 second) */}
+          {/* Right Column: Dynamic Animated Showcase (3s interval) */}
           <div className="lg:col-span-6 relative">
             <div className="hero-image-curtain relative rounded-[2.25rem] p-2.5 bg-white border-2 border-[#FFB543]/50 shadow-2xl shadow-[#243B53]/12 will-change-transform">
               <div className="relative overflow-hidden rounded-[1.75rem] aspect-[4/3] bg-[#FFF4DE]">
-                {/* Stacked 4-Image GSAP Clip-Path Stage */}
+                {/* Stacked GSAP Clip-Path Stage */}
                 <div className="hero-slides-parallax absolute inset-0 will-change-transform">
-                  {HERO_SLIDES.map((slide, idx) => (
+                  {heroSlides.map((slide, idx) => (
                     <div
-                      key={slide.src}
+                      key={`${slide.src}-${idx}`}
                       ref={(el) => {
                         slideRefs.current[idx] = el
                       }}
@@ -490,6 +572,12 @@ export function LandingHero() {
                         }}
                         src={slide.src}
                         alt={slide.alt}
+                        onError={(e) => {
+                          const target = e.currentTarget
+                          if (target.dataset.fallbackApplied) return
+                          target.dataset.fallbackApplied = "true"
+                          target.src = slide.fallbackSrc
+                        }}
                         className="w-full h-full object-cover will-change-transform"
                       />
                     </div>
@@ -504,32 +592,34 @@ export function LandingHero() {
                   <span className="size-2 rounded-full bg-[#0D9488] animate-pulse" />
                   <Radio className="size-3.5 text-[#F59E0B]" />
                   <span className="text-[11px] font-extrabold text-[#243B53]">
-                    LiveKit Interactive Classes
+                    {topPillText}
                   </span>
                 </div>
 
-                {/* Slide Progress Indicators (4 Photos) */}
-                <div className="absolute top-4 right-4 z-30 flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-white/90 backdrop-blur-md border border-[#243B53]/10 shadow-sm">
-                  {HERO_SLIDES.map((s, idx) => (
-                    <button
-                      key={s.src}
-                      type="button"
-                      onClick={() => setActiveSlide(idx)}
-                      aria-label={`Show slide ${idx + 1}: ${s.tag}`}
-                      className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
-                        idx === activeSlide
-                          ? "w-6 bg-gradient-to-r from-[#FFB543] to-[#F59E0B]"
-                          : "w-1.5 bg-[#243B53]/25 hover:bg-[#243B53]/50"
-                      }`}
-                    />
-                  ))}
-                </div>
+                {/* Slide Progress Indicators */}
+                {heroSlides.length > 1 && (
+                  <div className="absolute top-4 right-4 z-30 flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-white/90 backdrop-blur-md border border-[#243B53]/10 shadow-sm">
+                    {heroSlides.map((s, idx) => (
+                      <button
+                        key={`${s.src}-dot-${idx}`}
+                        type="button"
+                        onClick={() => setActiveSlide(idx)}
+                        aria-label={`Show slide ${idx + 1}: ${s.tag}`}
+                        className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
+                          idx === safeSlideIndex
+                            ? "w-6 bg-gradient-to-r from-[#FFB543] to-[#F59E0B]"
+                            : "w-1.5 bg-[#243B53]/25 hover:bg-[#243B53]/50"
+                        }`}
+                      />
+                    ))}
+                  </div>
+                )}
 
                 {/* Bottom Dynamic Caption Overlay on Image */}
                 <div className="hero-overlay-pill absolute inset-x-4 bottom-4 z-30 p-4 rounded-2xl bg-white/92 backdrop-blur-md border border-[#FFB543]/40 shadow-lg flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div ref={captionRef} className="min-w-0">
                     <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#D97706] block">
-                      {currentSlide.tag} • 0{activeSlide + 1} / 04
+                      {slideLabel}
                     </span>
                     <p className="text-sm font-extrabold text-[#243B53] truncate">
                       {currentSlide.caption}
@@ -539,7 +629,7 @@ export function LandingHero() {
                     href="/login"
                     className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-gradient-to-r from-[#FFB543] to-[#F59E0B] text-white text-xs font-extrabold shrink-0 shadow-sm hover:brightness-105 transition-all"
                   >
-                    <span>Start Now</span>
+                    <span>{bottomCtaText}</span>
                     <ArrowRight className="size-3.5" />
                   </Link>
                 </div>
@@ -553,10 +643,10 @@ export function LandingHero() {
               </span>
               <div>
                 <span className="text-xs font-extrabold block leading-tight">
-                  4 Synced Portals
+                  {floatingBadgeTitle}
                 </span>
                 <span className="text-[10px] text-[#BCCCDC]">
-                  Student • Teacher • Parent • Admin
+                  {floatingBadgeSubtitle}
                 </span>
               </div>
             </div>
@@ -568,10 +658,10 @@ export function LandingHero() {
               </span>
               <div>
                 <span className="text-xs font-extrabold block leading-tight">
-                  94.8% Avg. Mastery
+                  {bottomMetricValue}
                 </span>
                 <span className="text-[10px] text-[#486581]">
-                  Auto-graded exam insights
+                  {bottomMetricLabel}
                 </span>
               </div>
             </div>
@@ -580,9 +670,9 @@ export function LandingHero() {
 
         {/* Scroll-Triggered Animated Counter Strip */}
         <div className="hero-stats-grid mt-16 grid grid-cols-2 md:grid-cols-4 gap-4">
-          {STATS.map((stat, idx) => (
+          {normalizedStats.map((stat, idx) => (
             <div
-              key={stat.label}
+              key={stat.key}
               className={`hero-stat-card p-5 rounded-2xl bg-white/95 border ${stat.borderAccent} shadow-xs flex flex-col gap-1`}
             >
               <span

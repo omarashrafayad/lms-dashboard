@@ -10,8 +10,8 @@ import {
   ArrowRight,
   PlayCircle,
   Sparkles,
+  Globe,
 } from "lucide-react"
-import { PUBLIC_COURSES } from "../data/publicCatalogData"
 import {
   gsap,
   ScrollTrigger,
@@ -21,11 +21,36 @@ import {
   EASE,
 } from "../motion/gsapConfig"
 import { MagneticWrap } from "../motion/MagneticWrap"
+import type { LandingConfig, LandingCourse } from "../types/landing.types"
+import { mapApiCoursesToView } from "../utils/landingHelpers"
 
-export function LandingCoursesSection() {
+interface LandingCoursesSectionProps {
+  config?: LandingConfig | null
+  courses?: LandingCourse[] | null
+}
+
+export function LandingCoursesSection({
+  config,
+  courses,
+}: LandingCoursesSectionProps = {}) {
   const sectionRef = React.useRef<HTMLElement>(null)
   const headingRef = React.useRef<HTMLHeadingElement>(null)
-  const featuredCourses = PUBLIC_COURSES.slice(0, 3)
+
+  const coursesList = React.useMemo(
+    () => mapApiCoursesToView(courses),
+    [courses]
+  )
+  const featuredCourses = coursesList.slice(0, 3)
+
+  const badgeText =
+    config?.coursesBadge?.trim() || "Featured Curriculum Courses"
+  const titleText =
+    config?.coursesTitle?.trim() ||
+    "Structured Courses Aligned to Your Grade & Track"
+  const subtitleText =
+    config?.coursesSubtitle?.trim() ||
+    "Each course combines HD lesson recordings, downloadable PDF study packs, and timed chapter quizzes synced to your student and parent portals."
+  const ctaText = config?.coursesCtaText?.trim() || "Browse All Courses"
 
   useGSAP(
     () => {
@@ -88,18 +113,16 @@ export function LandingCoursesSection() {
           <div className="flex flex-col gap-3 max-w-2xl">
             <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#243B53] text-white text-xs font-bold self-start">
               <Sparkles className="size-3.5 text-[#FFB543]" />
-              <span>Featured Curriculum Courses</span>
+              <span>{badgeText}</span>
             </span>
             <h2
               ref={headingRef}
               className="text-3xl sm:text-4xl font-extrabold text-[#243B53] tracking-tight"
             >
-              Structured Courses Aligned to Your Grade &amp; Track
+              {titleText}
             </h2>
             <p className="text-sm sm:text-base text-[#486581] leading-relaxed">
-              Each course combines HD lesson recordings, downloadable PDF study
-              packs, and timed chapter quizzes synced to your student and parent
-              portals.
+              {subtitleText}
             </p>
           </div>
 
@@ -109,7 +132,9 @@ export function LandingCoursesSection() {
               className="group inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-[#243B53] hover:bg-[#1D3145] text-white font-bold text-xs shadow-md shadow-[#243B53]/15 transition-all self-start md:self-auto"
             >
               <BookOpen className="size-4 text-[#FFB543]" />
-              <span>Browse All Courses ({PUBLIC_COURSES.length})</span>
+              <span>
+                {ctaText} ({coursesList.length})
+              </span>
               <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
             </Link>
           </MagneticWrap>
@@ -129,6 +154,12 @@ export function LandingCoursesSection() {
                   <img
                     src={course.thumbnail}
                     alt={course.title}
+                    onError={(e) => {
+                      const target = e.currentTarget
+                      if (target.dataset.fallbackApplied) return
+                      target.dataset.fallbackApplied = "true"
+                      target.src = "/landing-hero-4.jpg"
+                    }}
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#243B53]/55 via-transparent to-transparent" />
@@ -144,8 +175,17 @@ export function LandingCoursesSection() {
 
                   <div className="absolute bottom-3 left-3.5 right-3.5 flex items-center justify-between text-white text-[11px] font-bold">
                     <span className="flex items-center gap-1">
-                      <PlayCircle className="size-3.5 text-[#FFB543]" />
-                      {course.lessonsCount} Lessons
+                      {course.isFromApi ? (
+                        <>
+                          <Globe className="size-3.5 text-[#FFB543]" />
+                          {course.instructionLanguage}
+                        </>
+                      ) : (
+                        <>
+                          <PlayCircle className="size-3.5 text-[#FFB543]" />
+                          {course.lessonsCount} Lessons
+                        </>
+                      )}
                     </span>
                     <span className="flex items-center gap-1">
                       <Clock className="size-3.5 text-[#FFB543]" />
@@ -158,10 +198,16 @@ export function LandingCoursesSection() {
                 <div className="p-6 flex flex-col gap-3">
                   <div className="flex items-center justify-between gap-2 text-[11px] font-semibold text-[#627D98]">
                     <span className="truncate">{course.grade}</span>
-                    <span className="inline-flex items-center gap-1 font-extrabold text-[#243B53] shrink-0">
-                      <Star className="size-3.5 fill-[#FFB543] text-[#FFB543]" />
-                      {course.rating.toFixed(1)}
-                    </span>
+                    {course.isFromApi ? (
+                      <span className="px-2 py-0.5 rounded-full bg-[#F0F4F8] text-[#243B53] text-[10px] font-bold shrink-0">
+                        {course.status}
+                      </span>
+                    ) : (
+                      <span className="inline-flex items-center gap-1 font-extrabold text-[#243B53] shrink-0">
+                        <Star className="size-3.5 fill-[#FFB543] text-[#FFB543]" />
+                        {course.rating.toFixed(1)}
+                      </span>
+                    )}
                   </div>
 
                   <h3 className="text-lg font-extrabold text-[#243B53] group-hover:text-[#D97706] transition-colors leading-snug">
@@ -172,32 +218,40 @@ export function LandingCoursesSection() {
                     {course.shortDescription}
                   </p>
 
-                  <div className="flex items-center justify-between text-[11px] text-[#627D98] pt-1">
-                    <span className="font-bold text-[#334E68] truncate">
-                      By {course.instructorName}
-                    </span>
-                    <span className="flex items-center gap-1 shrink-0">
-                      <Users className="size-3.5 text-[#0D9488]" />
-                      {course.studentsEnrolled.toLocaleString()}
-                    </span>
-                  </div>
+                  {!course.isFromApi && (
+                    <div className="flex items-center justify-between text-[11px] text-[#627D98] pt-1">
+                      <span className="font-bold text-[#334E68] truncate">
+                        By {course.instructorName}
+                      </span>
+                      <span className="flex items-center gap-1 shrink-0">
+                        <Users className="size-3.5 text-[#0D9488]" />
+                        {course.studentsEnrolled.toLocaleString()}
+                      </span>
+                    </div>
+                  )}
                 </div>
               </div>
 
               {/* Card Footer */}
               <div className="px-6 py-4 bg-white/80 border-t border-[#243B53]/10 flex items-center justify-between gap-3">
-                <div className="flex items-baseline gap-2">
-                  <span className="text-lg font-extrabold text-[#243B53]">
-                    {course.priceEgp.toLocaleString()} EGP
+                {course.isFromApi ? (
+                  <span className="text-xs font-bold text-[#334E68] truncate">
+                    By {course.instructorName}
                   </span>
-                  {course.originalPriceEgp && (
-                    <span className="text-xs font-semibold text-[#829AB1] line-through">
-                      {course.originalPriceEgp.toLocaleString()}
+                ) : (
+                  <div className="flex items-baseline gap-2">
+                    <span className="text-lg font-extrabold text-[#243B53]">
+                      {course.priceEgp.toLocaleString()} EGP
                     </span>
-                  )}
-                </div>
+                    {course.originalPriceEgp && (
+                      <span className="text-xs font-semibold text-[#829AB1] line-through">
+                        {course.originalPriceEgp.toLocaleString()}
+                      </span>
+                    )}
+                  </div>
+                )}
 
-                <span className="inline-flex items-center gap-1 text-xs font-extrabold text-[#D97706] group-hover:translate-x-0.5 transition-transform">
+                <span className="inline-flex items-center gap-1 text-xs font-extrabold text-[#D97706] group-hover:translate-x-0.5 transition-transform shrink-0">
                   <span>Course Details</span>
                   <ArrowRight className="size-3.5" />
                 </span>

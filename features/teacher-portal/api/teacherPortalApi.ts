@@ -7,6 +7,8 @@ import {
   TeacherFinanceTransactionsResponse,
   TeacherTransactionDetailResponse,
   TeacherMeResponse,
+  TeacherTimeSlotsResponse,
+  AddTeacherTimeSlotsPayload,
 } from "../types/teacherApi.types"
 
 const unwrap = <T>(res: { data: any }): T => {
@@ -73,4 +75,19 @@ export const getTeacherTransactionDetail = async (
 export const getTeacherMe = async (): Promise<TeacherMeResponse> => {
   const res = await clientAxios.get("/teachers/me")
   return unwrap<TeacherMeResponse>(res)
+}
+
+// 7. GET /api/v1/teachers/me/timeslots
+export const getMyTeacherTimeSlots =
+  async (): Promise<TeacherTimeSlotsResponse> => {
+    const res = await clientAxios.get("/teachers/me/timeslots")
+    return unwrap<TeacherTimeSlotsResponse>(res)
+  }
+
+// 8. POST /api/v1/teachers/me/timeslots
+export const addMyTeacherTimeSlots = async (
+  payload: AddTeacherTimeSlotsPayload
+): Promise<TeacherTimeSlotsResponse> => {
+  const res = await clientAxios.post("/teachers/me/timeslots", payload)
+  return unwrap<TeacherTimeSlotsResponse>(res)
 }

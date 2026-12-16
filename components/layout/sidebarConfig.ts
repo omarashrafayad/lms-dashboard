@@ -25,6 +25,7 @@ import {
   CheckCircle2,
   Users,
   Newspaper,
+  Globe,
 } from "lucide-react"
 import { AppPermission, CheckPermissionOptions } from "@/lib/rbac/permissions"
 
@@ -418,6 +419,18 @@ export const SIDEBAR_ITEMS: SidebarItem[] = [
     },
   },
 
+  // Landing Page CMS
+  {
+    type: "single",
+    item: {
+      id: "landing-cms",
+      label: "Landing Page CMS",
+      href: "/landing-cms",
+      icon: Globe,
+      isActive: (p) => p.startsWith("/landing-cms"),
+    },
+  },
+
   // Banners
   {
     type: "single",
@@ -658,6 +671,13 @@ export const TEACHER_SIDEBAR_ITEMS: NavSingleItem[] = [
     href: "/teacher/sessions",
     icon: Video,
     isActive: (p) => p.startsWith("/teacher/sessions"),
+  },
+  {
+    id: "teacher-timeslots",
+    label: "My Timeslots",
+    href: "/teacher/timeslots",
+    icon: Calendar,
+    isActive: (p) => p.startsWith("/teacher/timeslots"),
   },
   {
     id: "teacher-earnings",

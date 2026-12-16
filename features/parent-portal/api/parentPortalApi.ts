@@ -10,6 +10,7 @@ import {
   ParentHomeQueryParams,
   ParentHomeResponse,
   ParentMeResponse,
+  ParentUpdateProfilePayload,
 } from "../types/parentApi.types"
 
 const unwrap = <T>(res: { data: any }): T => {
@@ -85,9 +86,17 @@ export const getParentFinance = async (
   return unwrap<ParentFinanceResponse>(res)
 }
 
-// 8. POST /api/v1/users/change-password
+// 8. PUT /api/v1/mobile/parent/me
+export const updateParentProfile = async (
+  payload: ParentUpdateProfilePayload
+): Promise<ParentMeResponse> => {
+  const res = await clientAxios.put("/mobile/parent/me", payload)
+  return unwrap<ParentMeResponse>(res)
+}
+
+// 9. POST /api/v1/mobile/parent/me/change-password
 export const changeParentPassword = async (
   payload: ParentChangePasswordPayload
 ): Promise<void> => {
-  await clientAxios.post("/users/change-password", payload)
+  await clientAxios.post("/mobile/parent/me/change-password", payload)
 }

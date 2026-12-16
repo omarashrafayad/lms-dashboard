@@ -12,80 +12,115 @@ import {
   Users,
   Award,
   Bell,
+  Sparkles,
 } from "lucide-react"
 import {
   gsap,
   useGSAP,
   registerGsapPlugins,
 } from "../motion/gsapConfig"
+import type { LandingTickerItem } from "../types/landing.types"
+import { getLandingIcon } from "../utils/landingHelpers"
 
-const ECOSYSTEM_ITEMS = [
+const ACCENT_CYCLE = [
+  "text-[#F59E0B] bg-[#FFF4DE]",
+  "text-[#0D9488] bg-[#CCFBF1]/70",
+  "text-[#243B53] bg-[#EBF1F6]",
+]
+
+const DEFAULT_ECOSYSTEM_ITEMS = [
   {
     label: "LiveKit HD Classrooms",
     category: "Live Video",
     icon: Video,
-    accent: "text-[#F59E0B] bg-[#FFF4DE]",
+    accent: ACCENT_CYCLE[0],
   },
   {
     label: "Multi-Child Parent Portal",
     category: "Family",
     icon: Users,
-    accent: "text-[#0D9488] bg-[#CCFBF1]/70",
+    accent: ACCENT_CYCLE[1],
   },
   {
     label: "Auto-Graded Smart Exams",
     category: "Assessment",
     icon: FileCheck,
-    accent: "text-[#243B53] bg-[#EBF1F6]",
+    accent: ACCENT_CYCLE[2],
   },
   {
     label: "Structured Curriculum Tree",
     category: "Content",
     icon: BookOpen,
-    accent: "text-[#F59E0B] bg-[#FFF4DE]",
+    accent: ACCENT_CYCLE[0],
   },
   {
     label: "Granular RBAC Security",
     category: "Governance",
     icon: ShieldCheck,
-    accent: "text-[#243B53] bg-[#EBF1F6]",
+    accent: ACCENT_CYCLE[2],
   },
   {
     label: "Online Invoices & Coupons",
     category: "Billing",
     icon: CreditCard,
-    accent: "text-[#0D9488] bg-[#CCFBF1]/70",
+    accent: ACCENT_CYCLE[1],
   },
   {
     label: "Real-Time Grade Analytics",
     category: "Insights",
     icon: BarChart3,
-    accent: "text-[#F59E0B] bg-[#FFF4DE]",
+    accent: ACCENT_CYCLE[0],
   },
   {
     label: "1-on-1 Instructor Booking",
     category: "Tutoring",
     icon: Award,
-    accent: "text-[#243B53] bg-[#EBF1F6]",
+    accent: ACCENT_CYCLE[2],
   },
   {
     label: "IGCSE & National Tracks",
     category: "Systems",
     icon: GraduationCap,
-    accent: "text-[#0D9488] bg-[#CCFBF1]/70",
+    accent: ACCENT_CYCLE[1],
   },
   {
     label: "Instant Smart Alerts",
     category: "Updates",
     icon: Bell,
-    accent: "text-[#F59E0B] bg-[#FFF4DE]",
+    accent: ACCENT_CYCLE[0],
   },
 ]
 
-export function LandingMarquee() {
+interface LandingMarqueeProps {
+  heading?: string | null
+  items?: LandingTickerItem[] | null
+}
+
+export function LandingMarquee({
+  heading,
+  items,
+}: LandingMarqueeProps = {}) {
   const sectionRef = React.useRef<HTMLElement>(null)
   const trackRef = React.useRef<HTMLDivElement>(null)
   const loopTweenRef = React.useRef<gsap.core.Tween | null>(null)
+
+  const tickerHeading =
+    heading?.trim() || "Built For Complete Academic Ecosystems"
+
+  const marqueeItems = React.useMemo(() => {
+    const active = (items ?? [])
+      .filter((i) => i.isActive !== false)
+      .sort((a, b) => (a.order ?? 0) - (b.order ?? 0))
+
+    if (active.length === 0) return DEFAULT_ECOSYSTEM_ITEMS
+
+    return active.map((item, idx) => ({
+      label: item.title,
+      category: item.subtitle,
+      icon: getLandingIcon(item.icon, Sparkles),
+      accent: ACCENT_CYCLE[idx % ACCENT_CYCLE.length],
+    }))
+  }, [items])
 
   useGSAP(
     () => {
@@ -96,13 +131,12 @@ export function LandingMarquee() {
         const track = trackRef.current
         if (!track) return
 
-        // Seamless infinite linear marquee across two identical half-groups (-50% exact wrap)
         loopTweenRef.current = gsap.fromTo(
           track,
           { xPercent: 0 },
           {
             xPercent: -50,
-            duration: 38,
+            duration: Math.max(24, marqueeItems.length * 4),
             ease: "none",
             repeat: -1,
           }
@@ -111,7 +145,7 @@ export function LandingMarquee() {
 
       return () => mm.revert()
     },
-    { scope: sectionRef }
+    { scope: sectionRef, dependencies: [marqueeItems.length] }
   )
 
   const handleMouseEnter = () => {
@@ -136,11 +170,11 @@ export function LandingMarquee() {
 
   const renderGroup = (prefix: string) => (
     <div className="flex items-center gap-4 pr-4 shrink-0">
-      {ECOSYSTEM_ITEMS.map((item, idx) => {
+      {marqueeItems.map((item, idx) => {
         const Icon = item.icon
         return (
           <div
-            key={`${prefix}-${idx}`}
+            key={`${prefix}-${idx}-${item.label}`}
             className="group inline-flex items-center gap-3 px-4 py-2.5 rounded-2xl bg-[#FAFBFD] hover:bg-white border border-[#243B53]/10 hover:border-[#FFB543]/70 shadow-2xs hover:shadow-md hover:shadow-[#243B53]/[0.05] transition-all duration-300 whitespace-nowrap"
           >
             <span
@@ -173,7 +207,7 @@ export function LandingMarquee() {
       <div className="max-w-7xl mx-auto px-6 mb-6 flex items-center justify-center gap-4">
         <span className="h-px w-12 sm:w-24 bg-gradient-to-r from-transparent to-[#FFB543]/60" />
         <span className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-[#243B53]/70 text-center">
-          Built For Complete Academic Ecosystems
+          {tickerHeading}
         </span>
         <span className="h-px w-12 sm:w-24 bg-gradient-to-l from-transparent to-[#FFB543]/60" />
       </div>

@@ -22,6 +22,7 @@ import {
   LiveSessionConnectionPhase,
 } from "../types/liveSession.types"
 import { LiveSessionRoom } from "./LiveSessionRoom"
+import { LiveSessionRatingCard } from "./LiveSessionRatingCard"
 
 interface LiveSessionEntryProps {
   sessionId: string
@@ -233,19 +234,30 @@ export function LiveSessionEntry({ sessionId }: LiveSessionEntryProps) {
   if (phase === "ended" || (exitSummary && exitSummary.outcome === "ended")) {
     return (
       <div className="min-h-screen bg-zinc-950 text-white flex items-center justify-center p-6">
-        <div className="w-full max-w-md rounded-3xl bg-zinc-900 border border-zinc-800 p-8 shadow-2xl text-center flex flex-col items-center gap-4">
-          <div className="size-16 rounded-2xl bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 flex items-center justify-center">
-            <CheckCircle2 className="size-8" />
+        <div className="w-full max-w-lg rounded-3xl bg-zinc-900 border border-zinc-800 p-7 sm:p-8 shadow-2xl text-center flex flex-col items-center gap-5">
+          <div className="size-14 rounded-2xl bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 flex items-center justify-center">
+            <CheckCircle2 className="size-7" />
           </div>
-          <h1 className="text-xl font-extrabold tracking-tight">Live Session Ended</h1>
-          <p className="text-xs text-zinc-400 leading-relaxed">
-            {resolvedTeacherRole
-              ? "You ended this live classroom session. Attendance and session completion status have been recorded."
-              : "The instructor has ended this live session. Thank you for attending!"}
-          </p>
+          <div className="flex flex-col gap-1.5">
+            <h1 className="text-xl font-extrabold tracking-tight">Live Session Ended</h1>
+            <p className="text-xs text-zinc-400 leading-relaxed">
+              {resolvedTeacherRole
+                ? "You ended this live classroom session. Attendance and session completion status have been recorded."
+                : "The instructor has ended this live session. Thank you for attending!"}
+            </p>
+          </div>
+
+          {/* Post-Session Rating for Teacher & Student */}
+          <LiveSessionRatingCard
+            sessionId={sessionId}
+            isTeacher={resolvedTeacherRole}
+            instructorNameHint={instructorHint}
+            sessionEnded={true}
+          />
+
           <Link
             href={resolvedTeacherRole ? "/teacher/sessions" : "/student/sessions"}
-            className="mt-2 w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-brand-orange hover:brightness-105 text-white font-bold text-xs shadow-md transition-all"
+            className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white font-bold text-xs border border-zinc-700 transition-all"
           >
             <ArrowLeft className="size-4" />
             <span>Back to Sessions</span>
@@ -259,18 +271,20 @@ export function LiveSessionEntry({ sessionId }: LiveSessionEntryProps) {
     const formattedDuration = formatDurationSeconds(exitSummary.durationSeconds)
     return (
       <div className="min-h-screen bg-zinc-950 text-white flex items-center justify-center p-6">
-        <div className="w-full max-w-md rounded-3xl bg-zinc-900 border border-zinc-800 p-8 shadow-2xl text-center flex flex-col items-center gap-4">
-          <div className="size-16 rounded-2xl bg-amber-500/15 text-brand-orange border border-amber-500/30 flex items-center justify-center">
-            <PhoneOff className="size-8" />
+        <div className="w-full max-w-lg rounded-3xl bg-zinc-900 border border-zinc-800 p-7 sm:p-8 shadow-2xl text-center flex flex-col items-center gap-4">
+          <div className="size-14 rounded-2xl bg-amber-500/15 text-brand-orange border border-amber-500/30 flex items-center justify-center">
+            <PhoneOff className="size-7" />
           </div>
-          <h1 className="text-xl font-extrabold tracking-tight">
-            {exitSummary.outcome === "left" ? "You Left the Session" : "Disconnected from Room"}
-          </h1>
-          <p className="text-xs text-zinc-400 leading-relaxed">
-            {exitSummary.outcome === "left"
-              ? "Your exit from the live classroom has been logged."
-              : "Your connection to the live room was closed."}
-          </p>
+          <div className="flex flex-col gap-1.5">
+            <h1 className="text-xl font-extrabold tracking-tight">
+              {exitSummary.outcome === "left" ? "You Left the Session" : "Disconnected from Room"}
+            </h1>
+            <p className="text-xs text-zinc-400 leading-relaxed">
+              {exitSummary.outcome === "left"
+                ? "Your exit from the live classroom has been logged."
+                : "Your connection to the live room was closed."}
+            </p>
+          </div>
 
           {formattedDuration && (
             <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-zinc-800 border border-zinc-700 text-xs font-bold text-zinc-200">
@@ -279,7 +293,15 @@ export function LiveSessionEntry({ sessionId }: LiveSessionEntryProps) {
             </div>
           )}
 
-          <div className="flex items-center gap-3 w-full pt-2">
+          {/* Post-Session Rating Card (unlocks when backend marks session rateable) */}
+          <LiveSessionRatingCard
+            sessionId={sessionId}
+            isTeacher={resolvedTeacherRole}
+            instructorNameHint={instructorHint}
+            sessionEnded={false}
+          />
+
+          <div className="flex items-center gap-3 w-full pt-1">
             <Link
               href={backHref}
               className="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-3 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white font-bold text-xs transition-colors"
