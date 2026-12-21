@@ -132,9 +132,7 @@ export function ParentChildSelector({
                   {child.grade || child.academicStage || "Student"}
                 </span>
                 <span className="text-[10px] text-zinc-400 truncate">
-                  {[child.educationSystem, child.studentCode]
-                    .filter(Boolean)
-                    .join(" • ") || "Enrolled Student"}
+                  {child.educationSystem || "Enrolled Student"}
                 </span>
               </div>
 

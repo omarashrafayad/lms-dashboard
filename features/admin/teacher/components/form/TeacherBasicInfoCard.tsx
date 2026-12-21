@@ -1,6 +1,7 @@
 "use client"
 
 import * as React from "react"
+import { Camera, UploadCloud, User, X } from "lucide-react"
 import { Control, FieldPath, FieldValues } from "react-hook-form"
 import { UniInput } from "@/components/shared/UniInput"
 import { UniSelect } from "@/components/shared/UniSelect"
@@ -12,6 +13,9 @@ export interface TeacherBasicInfoCardProps<TFieldValues extends FieldValues = an
   isEditMode?: boolean
   isActive: boolean
   onIsActiveChange: (val: boolean) => void
+  profilePictureFile?: File | null
+  onProfilePictureChange?: (file: File | null) => void
+  existingProfilePhotoUrl?: string | null
 }
 
 export function TeacherBasicInfoCard<TFieldValues extends FieldValues = any>({
@@ -19,8 +23,25 @@ export function TeacherBasicInfoCard<TFieldValues extends FieldValues = any>({
   isEditMode = false,
   isActive,
   onIsActiveChange,
+  profilePictureFile = null,
+  onProfilePictureChange,
+  existingProfilePhotoUrl = null,
 }: TeacherBasicInfoCardProps<TFieldValues>) {
   const { data: genders = [], isLoading: isLoadingGenders } = useGenders()
+  const profileInputRef = React.useRef<HTMLInputElement>(null)
+  const [previewUrl, setPreviewUrl] = React.useState<string | null>(null)
+
+  React.useEffect(() => {
+    if (!profilePictureFile) {
+      setPreviewUrl(null)
+      return
+    }
+    const objectUrl = URL.createObjectURL(profilePictureFile)
+    setPreviewUrl(objectUrl)
+    return () => URL.revokeObjectURL(objectUrl)
+  }, [profilePictureFile])
+
+  const displayedPhoto = previewUrl || existingProfilePhotoUrl
 
   const genderOptions = React.useMemo(() => {
     return genders.map((g) => ({
@@ -34,6 +55,68 @@ export function TeacherBasicInfoCard<TFieldValues extends FieldValues = any>({
       <h2 className="text-sm font-bold text-zinc-900 mb-5">
         Basic Information
       </h2>
+
+      {onProfilePictureChange && (
+        <div className="mb-6 p-4 rounded-2xl border border-zinc-200/80 bg-zinc-50/60 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="flex items-center gap-4">
+            <div className="relative size-16 rounded-2xl overflow-hidden bg-white border-2 border-amber-300/70 shadow-2xs flex items-center justify-center shrink-0">
+              {displayedPhoto ? (
+                <img
+                  src={displayedPhoto}
+                  alt="Profile preview"
+                  className="size-full object-cover"
+                />
+              ) : (
+                <User className="size-7 text-zinc-400" />
+              )}
+            </div>
+            <div className="flex flex-col gap-0.5">
+              <span className="text-xs font-bold text-zinc-900 flex items-center gap-1.5">
+                <Camera className="size-3.5 text-brand-orange" />
+                Profile Picture
+              </span>
+              <span className="text-[11px] text-zinc-500">
+                {profilePictureFile
+                  ? `${profilePictureFile.name} (${(profilePictureFile.size / 1024).toFixed(1)} KB)`
+                  : "Upload a clear portrait photo (JPG, PNG, WEBP — Max 5 MB)"}
+              </span>
+            </div>
+          </div>
+
+          <input
+            ref={profileInputRef}
+            type="file"
+            accept="image/jpeg,image/jpg,image/png,image/webp"
+            className="hidden"
+            onChange={(e) => {
+              const file = e.target.files?.[0] ?? null
+              if (file) onProfilePictureChange(file)
+              e.target.value = ""
+            }}
+          />
+
+          <div className="flex items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={() => profileInputRef.current?.click()}
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-amber-50 border border-zinc-200 hover:border-amber-300 text-xs font-semibold text-zinc-700 hover:text-amber-800 transition-colors cursor-pointer"
+            >
+              <UploadCloud className="size-3.5" />
+              <span>{displayedPhoto ? "Change Photo" : "Upload Photo"}</span>
+            </button>
+            {profilePictureFile && (
+              <button
+                type="button"
+                onClick={() => onProfilePictureChange(null)}
+                className="inline-flex items-center gap-1 px-2.5 py-2 rounded-xl text-xs font-semibold text-rose-600 hover:bg-rose-50 transition-colors cursor-pointer"
+              >
+                <X className="size-3.5" />
+                <span>Remove</span>
+              </button>
+            )}
+          </div>
+        </div>
+      )}
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <UniInput

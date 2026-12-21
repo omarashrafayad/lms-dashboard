@@ -12,11 +12,6 @@ import { SessionTeacherCard } from "../components/detail/SessionTeacherCard"
 import { SessionBookingCard } from "../components/detail/SessionBookingCard"
 import { SessionActivityTimeline } from "../components/detail/SessionActivityTimeline"
 
-import { RescheduleRequestModal } from "../components/reschedule/RescheduleRequestModal"
-import { BookSessionModal } from "../components/booking/BookSessionModal"
-import { ChangeSessionStatusModal } from "../components/booking/ChangeSessionStatusModal"
-import { CancelSessionModal } from "../components/booking/CancelSessionModal"
-
 import LoadingSpinner from "@/components/shared/LoadingSpinner"
 import GlobalError from "@/components/shared/globalerror"
 import { getErrorMessage } from "@/components/shared/globalErrorMessage"
@@ -27,11 +22,6 @@ export interface SessionDetailPageProps {
 
 export default function SessionDetailPage({ sessionId }: SessionDetailPageProps) {
   const router = useRouter()
-  const [isRescheduleOpen, setIsRescheduleOpen] = React.useState(false)
-  const [isBookOpen, setIsBookOpen] = React.useState(false)
-  const [isStatusOpen, setIsStatusOpen] = React.useState(false)
-  const [isCancelOpen, setIsCancelOpen] = React.useState(false)
-
   const { data: rawSession, isLoading, isError } = useSessionDetail(sessionId)
   const deleteMutation = useDeleteSession()
 
@@ -72,10 +62,6 @@ export default function SessionDetailPage({ sessionId }: SessionDetailPageProps)
         {/* Header with breadcrumb and actions */}
         <SessionDetailHeader
           session={session}
-          onOpenBook={() => setIsBookOpen(true)}
-          onOpenStatus={() => setIsStatusOpen(true)}
-          onOpenReschedule={() => setIsRescheduleOpen(true)}
-          onOpenCancel={() => setIsCancelOpen(true)}
           onDeleteSession={handleDeleteSession}
           isDeleting={deleteMutation.isPending}
         />
@@ -96,43 +82,6 @@ export default function SessionDetailPage({ sessionId }: SessionDetailPageProps)
           </div>
         </div>
       </main>
-
-      {/* Interactive Modals */}
-      <RescheduleRequestModal
-        isOpen={isRescheduleOpen}
-        onClose={() => setIsRescheduleOpen(false)}
-        sessionId={session.id}
-        sessionTitle={session.title}
-        currentDate={session.date}
-        currentTime={session.startTime}
-        teacherId={session.teacher.id}
-        teacherName={session.teacher.name}
-        studentId={session.student.id}
-        studentName={session.student.name}
-      />
-
-      <BookSessionModal
-        isOpen={isBookOpen}
-        onClose={() => setIsBookOpen(false)}
-        sessionId={session.id}
-        sessionTitle={session.title}
-      />
-
-      <ChangeSessionStatusModal
-        isOpen={isStatusOpen}
-        onClose={() => setIsStatusOpen(false)}
-        sessionId={session.id}
-        currentStatus={session.status}
-        sessionTitle={session.title}
-      />
-
-      <CancelSessionModal
-        isOpen={isCancelOpen}
-        onClose={() => setIsCancelOpen(false)}
-        sessionId={session.id}
-        teacherId={session.teacher.id}
-        sessionTitle={session.title}
-      />
     </div>
   )
 }

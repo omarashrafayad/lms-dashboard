@@ -53,7 +53,6 @@ export function RouteGuard({ children }: { children: React.ReactNode }) {
   const isParentPortalRoute =
     pathname.startsWith("/parent/dashboard") ||
     pathname.startsWith("/parent/children") ||
-    pathname.startsWith("/parent/performance") ||
     pathname.startsWith("/parent/exams") ||
     pathname.startsWith("/parent/finance") ||
     pathname.startsWith("/parent/profile")

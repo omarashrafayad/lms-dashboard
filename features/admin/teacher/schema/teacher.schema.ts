@@ -32,7 +32,7 @@ export const createTeacherSchema = z
     isActive: z.boolean(),
     isAvailable: z.boolean(),
     subjectIds: z.array(z.string()).min(1, "Subjects are required"),
-    teachingLevelIds: z.array(z.string()).min(1, "Teaching levels are required"),
+    teachingLevelIds: z.array(z.string()).optional(),
     educationStageIds: z.array(z.string()).min(1, "Education stages are required"),
     availability: z.array(dayAvailabilitySchema).optional(),
     CostPerHour: z.union([z.number(), z.string()]).optional(),

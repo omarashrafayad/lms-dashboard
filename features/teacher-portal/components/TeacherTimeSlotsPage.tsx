@@ -6,7 +6,6 @@ import {
   Clock,
   Plus,
   Trash2,
-  RefreshCw,
   Loader2,
   AlertCircle,
   CheckCircle2,
@@ -77,7 +76,7 @@ function makeDraftRow(dayOfWeek = 0): DraftSlotRow {
 }
 
 export function TeacherTimeSlotsPage() {
-  const { data, isLoading, isError, refetch, isFetching } =
+  const { data, isLoading, isError, refetch } =
     useTeacherTimeSlots()
   const addSlotsMutation = useAddTeacherTimeSlots()
 
@@ -207,18 +206,6 @@ export function TeacherTimeSlotsPage() {
             windows for students to book live sessions.
           </p>
         </div>
-
-        <button
-          type="button"
-          onClick={() => refetch()}
-          disabled={isFetching}
-          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white text-xs font-bold shadow-xs transition-all cursor-pointer self-start md:self-auto disabled:opacity-60"
-        >
-          <RefreshCw
-            className={`size-3.5 ${isFetching ? "animate-spin" : ""}`}
-          />
-          <span>Refresh Schedule</span>
-        </button>
       </div>
 
       {/* KPI Summary Cards */}

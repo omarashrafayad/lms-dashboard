@@ -130,8 +130,10 @@ export default function TeacherEditPage({ teacherId }: TeacherEditPageProps) {
   const { data: teacher, isLoading: isTeacherLoading } = useTeacher(teacherId)
   const updateTeacherMutation = useUpdateTeacher()
 
+  const [profilePictureFile, setProfilePictureFile] = React.useState<File | null>(null)
   const [degreeFile, setDegreeFile] = React.useState<File | null>(null)
   const [nationalIdFile, setNationalIdFile] = React.useState<File | null>(null)
+  const existingProfilePhotoUrl = teacher?.profilePhotoUrl ?? null
   const existingDegreeUrl = teacher?.universityDegreeCertificateUrl ?? null
   const existingNationalIdUrl = teacher?.nationalIdDocumentUrl ?? null
 
@@ -346,6 +348,7 @@ export default function TeacherEditPage({ teacherId }: TeacherEditPageProps) {
       }
 
       const formData = buildUpdateTeacherFormData(data, {
+        profilePictureFile,
         degreeFile,
         nationalIdFile,
         availabilitySlotsJson: JSON.stringify(slotsPayload),
@@ -397,6 +400,9 @@ export default function TeacherEditPage({ teacherId }: TeacherEditPageProps) {
               onIsActiveChange={(val) => {
                 setValue("isActive", val, { shouldDirty: true, shouldValidate: true })
               }}
+              profilePictureFile={profilePictureFile}
+              onProfilePictureChange={setProfilePictureFile}
+              existingProfilePhotoUrl={existingProfilePhotoUrl}
             />
 
             {/* Card 2: Professional Information */}

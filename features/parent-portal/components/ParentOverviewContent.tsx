@@ -8,7 +8,6 @@ import {
   BookOpen,
   Calendar,
   CreditCard,
-  BarChart3,
   FileCheck,
   ArrowRight,
   Clock,
@@ -18,7 +17,6 @@ import {
   CheckCircle2,
   AlertCircle,
   Loader2,
-  RefreshCw,
 } from "lucide-react"
 import { useParentFinance, useParentHome } from "../hooks/useParentPortal"
 import { useParentPortalStore } from "../stores/useParentPortalStore"
@@ -53,7 +51,6 @@ export function ParentOverviewContent() {
     isLoading,
     isError,
     refetch,
-    isFetching,
   } = useParentHome({
     studentId: selectedChildId ?? undefined,
     previewSize: 5,
@@ -89,7 +86,7 @@ export function ParentOverviewContent() {
     return (
       <div className="flex flex-col gap-6">
         <div className="h-44 rounded-3xl bg-zinc-200/70 animate-pulse" />
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {Array.from({ length: 4 }).map((_, i) => (
             <div
               key={i}
@@ -136,7 +133,11 @@ export function ParentOverviewContent() {
 
   const summary = home.academicSummary
   const upcomingExams = home.upcomingExams ?? []
-  const currency = finance?.summary?.currency || "EGP"
+  const rawCurrency = finance?.summary?.currency
+  const currency =
+    !rawCurrency || rawCurrency.trim().toUpperCase() === "SAR"
+      ? "EGP"
+      : rawCurrency
   const remainingBalance = finance?.summary?.remainingAmount ?? 0
   const openInvoicesCount =
     finance?.invoices?.filter(
@@ -155,7 +156,7 @@ export function ParentOverviewContent() {
       value: overallAvgDisplay,
       supporting: summary?.performanceLabel || "Academic standing",
       icon: Award,
-      href: "/parent/performance",
+      href: "/parent/exams",
       accent: "bg-emerald-50 text-emerald-600 border-emerald-200/60",
     },
     {
@@ -202,14 +203,6 @@ export function ParentOverviewContent() {
       icon: Users,
       badge: `${childrenList.length} Profiles`,
       color: "bg-amber-50 text-brand-orange border-amber-200/60",
-    },
-    {
-      title: "Academic Performance",
-      description: "Subject grade bars & exam performance trends",
-      href: "/parent/performance",
-      icon: BarChart3,
-      badge: overallAvgDisplay !== "—" ? `${overallAvgDisplay} Avg` : "Insights",
-      color: "bg-emerald-50 text-emerald-600 border-emerald-200/60",
     },
     {
       title: "Exams & Results",
@@ -307,17 +300,6 @@ export function ParentOverviewContent() {
               <CreditCard className="size-4" />
               <span>Finance</span>
             </Link>
-            <button
-              type="button"
-              onClick={() => refetch()}
-              disabled={isFetching}
-              className="p-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white border border-white/10 transition-all cursor-pointer"
-              title="Refresh dashboard"
-            >
-              <RefreshCw
-                className={`size-4 ${isFetching ? "animate-spin" : ""}`}
-              />
-            </button>
           </div>
         </div>
       </section>
@@ -444,7 +426,7 @@ export function ParentOverviewContent() {
           )}
         </section>
 
-        {/* Academic Performance & Latest Result Snapshot */}
+        {/* Latest Exam Snapshot */}
         <section className="p-6 rounded-3xl bg-white border border-zinc-200/80 shadow-2xs flex flex-col gap-4">
           <div className="flex items-center justify-between gap-3">
             <div className="flex items-center gap-2.5">
@@ -456,16 +438,16 @@ export function ParentOverviewContent() {
                   Academic Snapshot
                 </h2>
                 <p className="text-[11px] text-zinc-500">
-                  Latest graded exam &amp; performance standing
+                  Latest graded exam &amp; academic summary
                 </p>
               </div>
             </div>
 
             <Link
-              href="/parent/performance"
+              href="/parent/exams"
               className="px-3.5 py-1.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white text-[11px] font-bold transition-colors"
             >
-              Performance
+              Exams
             </Link>
           </div>
 
@@ -539,7 +521,7 @@ export function ParentOverviewContent() {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {quickAccessItems.map((item) => {
             const Icon = item.icon
             return (

@@ -6,7 +6,6 @@ import {
   ArrowLeft,
   BookOpen,
   Award,
-  BarChart3,
   FileCheck,
   Calendar,
   CheckCircle2,
@@ -122,13 +121,6 @@ export function ParentChildDetailView({ childId }: ParentChildDetailViewProps) {
         </Link>
 
         <div className="flex items-center gap-2">
-          <Link
-            href="/parent/performance"
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-brand-orange hover:brightness-105 text-white text-xs font-bold shadow-sm transition-all"
-          >
-            <BarChart3 className="size-4" />
-            <span>Academic Performance</span>
-          </Link>
           <Link
             href="/parent/exams"
             className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white text-xs font-bold transition-all"

@@ -50,7 +50,11 @@ export function ParentFinanceView() {
   const summary = finance?.summary
   const invoices = finance?.invoices ?? []
   const payments = finance?.payments ?? []
-  const currency = summary?.currency || "EGP"
+  const rawCurrency = summary?.currency
+  const currency =
+    !rawCurrency || rawCurrency.trim().toUpperCase() === "SAR"
+      ? "EGP"
+      : rawCurrency
 
   const totalFees = summary?.totalFees ?? 0
   const totalPaid = summary?.paidAmount ?? 0
@@ -297,7 +301,10 @@ export function ParentFinanceView() {
                   <div className="text-right shrink-0">
                     <span className="text-lg font-extrabold text-zinc-900 block">
                       {Number(invoice.amount).toLocaleString()}{" "}
-                      {invoice.currency || currency}
+                      {!invoice.currency ||
+                      invoice.currency.trim().toUpperCase() === "SAR"
+                        ? currency
+                        : invoice.currency}
                     </span>
                     {invoice.discountAmount > 0 && (
                       <span className="text-[10px] font-semibold text-emerald-600">
@@ -392,7 +399,10 @@ export function ParentFinanceView() {
                     <div className="text-right">
                       <span className="text-base font-extrabold text-emerald-700 block">
                         {Number(payment.amount).toLocaleString()}{" "}
-                        {payment.currency || currency}
+                        {!payment.currency ||
+                        payment.currency.trim().toUpperCase() === "SAR"
+                          ? currency
+                          : payment.currency}
                       </span>
                       <span className="text-[10px] font-bold text-emerald-600">
                         {payment.status || "Completed"}

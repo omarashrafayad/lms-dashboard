@@ -10,8 +10,9 @@ export interface TeacherTeachingSetupCardProps {
   onToggleSubject: (id: string) => void
   selectedEducationStageIds: string[]
   onToggleEducationStage: (id: string) => void
-  selectedTeachingLevelIds: string[]
-  onToggleTeachingLevel: (id: string) => void
+  selectedTeachingLevelIds?: string[]
+  onToggleTeachingLevel?: (id: string) => void
+  showTeachingLevels?: boolean
 }
 
 export function TeacherTeachingSetupCard({
@@ -19,8 +20,9 @@ export function TeacherTeachingSetupCard({
   onToggleSubject,
   selectedEducationStageIds,
   onToggleEducationStage,
-  selectedTeachingLevelIds,
+  selectedTeachingLevelIds = [],
   onToggleTeachingLevel,
+  showTeachingLevels = true,
 }: TeacherTeachingSetupCardProps) {
   const { data: subjects = [] } = useTeacherSubjects()
   const { data: teachingLevels = [] } = useTeacherLevels()
@@ -32,7 +34,9 @@ export function TeacherTeachingSetupCard({
         Teaching Setup
       </h2>
       <p className="text-xs text-zinc-500 mb-5">
-        Select the subjects, academic stages, and teaching levels this teacher is qualified to teach.
+        {showTeachingLevels
+          ? "Select the subjects, academic stages, and teaching levels this teacher is qualified to teach."
+          : "Select the subjects and academic stages this teacher is qualified to teach."}
       </p>
 
       {/* Subjects Multi-select */}
@@ -63,7 +67,7 @@ export function TeacherTeachingSetupCard({
       </div>
 
       {/* Education Stages Multi-select */}
-      <div className="mb-5">
+      <div className={showTeachingLevels ? "mb-5" : ""}>
         <label className="block text-xs font-medium text-zinc-700 mb-2">
           Education Stages
         </label>
@@ -90,31 +94,33 @@ export function TeacherTeachingSetupCard({
       </div>
 
       {/* Teaching Levels Multi-select */}
-      <div>
-        <label className="block text-xs font-medium text-zinc-700 mb-2">
-          Teaching Levels
-        </label>
-        <div className="flex flex-wrap gap-2">
-          {teachingLevels.map((lvl) => {
-            const isSelected = selectedTeachingLevelIds.includes(lvl.id)
-            return (
-              <button
-                key={lvl.id}
-                type="button"
-                onClick={() => onToggleTeachingLevel(lvl.id)}
-                className={cn(
-                  "px-3.5 py-1.5 rounded-full text-xs font-medium transition-all cursor-pointer border",
-                  isSelected
-                    ? "border-amber-400 bg-[#FFFBEB] text-amber-700 shadow-2xs font-semibold ring-1 ring-amber-400/40"
-                    : "border-zinc-200 bg-white text-zinc-600 hover:border-zinc-300 hover:bg-zinc-50"
-                )}
-              >
-                {lvl.name}
-              </button>
-            )
-          })}
+      {showTeachingLevels && onToggleTeachingLevel && (
+        <div>
+          <label className="block text-xs font-medium text-zinc-700 mb-2">
+            Teaching Levels
+          </label>
+          <div className="flex flex-wrap gap-2">
+            {teachingLevels.map((lvl) => {
+              const isSelected = selectedTeachingLevelIds.includes(lvl.id)
+              return (
+                <button
+                  key={lvl.id}
+                  type="button"
+                  onClick={() => onToggleTeachingLevel(lvl.id)}
+                  className={cn(
+                    "px-3.5 py-1.5 rounded-full text-xs font-medium transition-all cursor-pointer border",
+                    isSelected
+                      ? "border-amber-400 bg-[#FFFBEB] text-amber-700 shadow-2xs font-semibold ring-1 ring-amber-400/40"
+                      : "border-zinc-200 bg-white text-zinc-600 hover:border-zinc-300 hover:bg-zinc-50"
+                  )}
+                >
+                  {lvl.name}
+                </button>
+              )
+            })}
+          </div>
         </div>
-      </div>
+      )}
     </div>
   )
 }

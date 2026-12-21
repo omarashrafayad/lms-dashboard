@@ -5,10 +5,6 @@ import Link from "next/link"
 import { useRouter } from "next/navigation"
 import {
   ChevronLeft,
-  CalendarClock,
-  UserCheck,
-  RefreshCw,
-  Ban,
   Trash2,
   Pencil,
   Video,
@@ -17,20 +13,12 @@ import { NormalizedSessionDetail } from "../../utils/sessionDetail.utils"
 
 export interface SessionDetailHeaderProps {
   session: NormalizedSessionDetail
-  onOpenBook: () => void
-  onOpenStatus: () => void
-  onOpenReschedule: () => void
-  onOpenCancel: () => void
   onDeleteSession: () => void
   isDeleting: boolean
 }
 
 export function SessionDetailHeader({
   session,
-  onOpenBook,
-  onOpenStatus,
-  onOpenReschedule,
-  onOpenCancel,
   onDeleteSession,
   isDeleting,
 }: SessionDetailHeaderProps) {
@@ -87,42 +75,6 @@ export function SessionDetailHeader({
               <span>Join Meeting</span>
             </a>
           )}
-
-          <button
-            type="button"
-            onClick={onOpenBook}
-            className="h-9 px-3.5 rounded-xl border border-blue-200 bg-blue-50/80 text-xs font-semibold text-blue-700 hover:bg-blue-100 transition-colors shadow-2xs flex items-center gap-1.5 cursor-pointer active:scale-[0.98]"
-          >
-            <UserCheck className="size-3.5" />
-            <span>Book Student</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={onOpenStatus}
-            className="h-9 px-3.5 rounded-xl border border-zinc-200 bg-white text-xs font-semibold text-zinc-700 hover:bg-zinc-50 transition-colors shadow-2xs flex items-center gap-1.5 cursor-pointer active:scale-[0.98]"
-          >
-            <RefreshCw className="size-3.5 text-zinc-500" />
-            <span>Change Status</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={onOpenReschedule}
-            className="h-9 px-3.5 rounded-xl border border-amber-300 bg-amber-50/80 text-xs font-semibold text-[#D97706] hover:bg-amber-100 transition-colors shadow-2xs flex items-center gap-1.5 cursor-pointer active:scale-[0.98]"
-          >
-            <CalendarClock className="size-3.5" />
-            <span>Reschedule</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={onOpenCancel}
-            className="h-9 px-3.5 rounded-xl border border-rose-200 bg-rose-50/60 text-xs font-semibold text-rose-700 hover:bg-rose-100 transition-colors shadow-2xs flex items-center gap-1.5 cursor-pointer active:scale-[0.98]"
-          >
-            <Ban className="size-3.5 text-rose-600" />
-            <span>Cancel</span>
-          </button>
 
           <button
             type="button"

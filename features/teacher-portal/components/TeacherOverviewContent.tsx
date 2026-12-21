@@ -12,7 +12,6 @@ import {
   Users,
   Calendar,
   ArrowRight,
-  RefreshCw,
   Loader2,
   AlertCircle,
   User,
@@ -24,7 +23,7 @@ import { useTeacherHome } from "../hooks/useTeacherPortal"
 import { TeacherTransactionDetailModal } from "./TeacherTransactionDetailModal"
 
 export function TeacherOverviewContent() {
-  const { data, isLoading, isError, refetch, isFetching } = useTeacherHome()
+  const { data, isLoading, isError, refetch } = useTeacherHome()
   const [selectedTxSessionId, setSelectedTxSessionId] = React.useState<
     string | null
   >(null)
@@ -171,15 +170,6 @@ export function TeacherOverviewContent() {
               <Wallet className="size-4" />
               <span>Earnings</span>
             </Link>
-            <button
-              type="button"
-              onClick={() => refetch()}
-              disabled={isFetching}
-              className="p-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white border border-white/10 transition-all cursor-pointer"
-              title="Refresh dashboard"
-            >
-              <RefreshCw className={`size-4 ${isFetching ? "animate-spin" : ""}`} />
-            </button>
           </div>
         </div>
       </section>

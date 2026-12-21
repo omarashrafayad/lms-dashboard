@@ -35,7 +35,7 @@ const WEEK_DAYS: { name: string; dayOfWeek: number }[] = [
   { name: "Saturday", dayOfWeek: 6 },
 ]
 
-type MultiSelectField = "subjectIds" | "educationStageIds" | "teachingLevelIds"
+type MultiSelectField = "subjectIds" | "educationStageIds"
 
 const TIME_REGEX = /^([01]\d|2[0-3]):[0-5]\d$/
 
@@ -121,6 +121,7 @@ export default function TeacherAddPage() {
   const router = useRouter()
   const createTeacherMutation = useCreateTeacher()
 
+  const [profilePictureFile, setProfilePictureFile] = React.useState<File | null>(null)
   const [degreeFile, setDegreeFile] = React.useState<File | null>(null)
   const [nationalIdFile, setNationalIdFile] = React.useState<File | null>(null)
 
@@ -167,7 +168,6 @@ export default function TeacherAddPage() {
   const isActive = useWatch({ control, name: "isActive" }) ?? true
   const selectedSubjectIds = useWatch({ control, name: "subjectIds" }) ?? []
   const selectedEducationStageIds = useWatch({ control, name: "educationStageIds" }) ?? []
-  const selectedTeachingLevelIds = useWatch({ control, name: "teachingLevelIds" }) ?? []
   const availability = useWatch({ control, name: "availability" }) ?? []
 
   const toggleId = (field: MultiSelectField, id: string) => {
@@ -182,7 +182,6 @@ export default function TeacherAddPage() {
 
   const toggleSubject = (id: string) => toggleId("subjectIds", id)
   const toggleEducationStage = (id: string) => toggleId("educationStageIds", id)
-  const toggleTeachingLevel = (id: string) => toggleId("teachingLevelIds", id)
 
   const addTimeSlot = (dayOfWeek: number) => {
     const current = getValues("availability") ?? []
@@ -242,6 +241,7 @@ export default function TeacherAddPage() {
       }
 
       const formData = buildCreateTeacherFormData(data, {
+        profilePictureFile,
         degreeFile,
         nationalIdFile,
         availabilitySlotsJson: JSON.stringify(slotsPayload),
@@ -273,6 +273,8 @@ export default function TeacherAddPage() {
               onIsActiveChange={(val) => {
                 setValue("isActive", val, { shouldDirty: true, shouldValidate: true })
               }}
+              profilePictureFile={profilePictureFile}
+              onProfilePictureChange={setProfilePictureFile}
             />
 
             <TeacherProfessionalInfoCard control={control} />
@@ -282,8 +284,7 @@ export default function TeacherAddPage() {
               onToggleSubject={toggleSubject}
               selectedEducationStageIds={selectedEducationStageIds}
               onToggleEducationStage={toggleEducationStage}
-              selectedTeachingLevelIds={selectedTeachingLevelIds}
-              onToggleTeachingLevel={toggleTeachingLevel}
+              showTeachingLevels={false}
             />
 
             <TeacherDocumentsCard

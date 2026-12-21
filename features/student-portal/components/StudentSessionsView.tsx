@@ -10,7 +10,6 @@ import {
   Play,
   X,
   Coins,
-  RefreshCw,
   User,
   PhoneCall,
 } from "lucide-react"
@@ -22,7 +21,7 @@ export function StudentSessionsView() {
   const [selectedSession, setSelectedSession] = React.useState<StudentSessionItem | null>(null)
   const [isDetailOpen, setIsDetailOpen] = React.useState(false)
 
-  const { data, isLoading, isError, refetch, isFetching } = useStudentSessions()
+  const { data, isLoading, isError, refetch } = useStudentSessions()
 
   const pointsBalance = data?.pointsBalance ?? 150
   const upcomingSessions = data?.upcoming || []
@@ -69,7 +68,7 @@ export function StudentSessionsView() {
           </p>
         </div>
 
-        {/* Points Balance Card & Refresh */}
+        {/* Points Balance Card */}
         <div className="flex items-center gap-3">
           <div className="flex items-center gap-3 px-4 py-2.5 rounded-2xl bg-amber-50/80 border border-amber-200/80 shadow-2xs">
             <div className="size-9 rounded-xl bg-amber-400 text-zinc-950 flex items-center justify-center font-bold">
@@ -84,16 +83,6 @@ export function StudentSessionsView() {
               </span>
             </div>
           </div>
-
-          <button
-            type="button"
-            onClick={() => refetch()}
-            disabled={isFetching}
-            className="p-2.5 rounded-xl bg-brand-orange hover:brightness-105 text-white transition-all shadow-2xs cursor-pointer"
-            title="Refresh sessions"
-          >
-            <RefreshCw className={`size-4 ${isFetching ? "animate-spin" : ""}`} />
-          </button>
         </div>
       </div>
 

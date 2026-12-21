@@ -73,6 +73,13 @@ export const getParentChildExamDetail = async (
   return unwrap<ParentExamResultDetailResponse>(res)
 }
 
+const normalizeCurrency = (currency?: string | null): string => {
+  if (!currency || currency.trim().toUpperCase() === "SAR") {
+    return "EGP"
+  }
+  return currency
+}
+
 // 7. GET /api/v1/mobile/parent/finance
 export const getParentFinance = async (
   params: ParentFinanceQueryParams = {}
@@ -83,7 +90,21 @@ export const getParentFinance = async (
   const res = await clientAxios.get("/mobile/parent/finance", {
     params: Object.keys(queryParams).length > 0 ? queryParams : undefined,
   })
-  return unwrap<ParentFinanceResponse>(res)
+  const raw = unwrap<ParentFinanceResponse>(res)
+  return {
+    ...raw,
+    summary: raw.summary
+      ? { ...raw.summary, currency: normalizeCurrency(raw.summary.currency) }
+      : raw.summary,
+    invoices: raw.invoices?.map((inv) => ({
+      ...inv,
+      currency: normalizeCurrency(inv.currency),
+    })),
+    payments: raw.payments?.map((pay) => ({
+      ...pay,
+      currency: normalizeCurrency(pay.currency),
+    })),
+  }
 }
 
 // 8. PUT /api/v1/mobile/parent/me

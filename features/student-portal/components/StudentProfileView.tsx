@@ -13,21 +13,180 @@ import {
   BookOpen,
   Award,
   CheckCircle2,
-  RefreshCw,
   Loader2,
   AlertCircle,
   ShieldCheck,
   Clock,
   ArrowRight,
+  Pencil,
+  KeyRound,
+  Save,
+  Eye,
+  EyeOff,
 } from "lucide-react"
+import { toast } from "sonner"
 import { useMyStudentProfile } from "@/features/admin/student/hooks/useStudents"
+import {
+  useAcademicStages,
+  useEducationSystems,
+  useGenders,
+  useGrades,
+} from "@/features/admin/reference-data/hooks/useReferenceData"
+import {
+  useChangeStudentPassword,
+  useMobileStudentMe,
+  useUpdateStudentProfile,
+} from "../hooks/useStudentProfileMutations"
+
+function toDateInputValue(iso?: string | null): string {
+  if (!iso) return ""
+  try {
+    const d = new Date(iso)
+    if (!Number.isNaN(d.getTime())) {
+      return d.toISOString().slice(0, 10)
+    }
+    return iso.slice(0, 10)
+  } catch {
+    return ""
+  }
+}
 
 export function StudentProfileView() {
   const [activeTab, setActiveTab] = React.useState<
-    "personal" | "academic" | "guardians" | "subscriptions"
+    "personal" | "academic" | "guardians" | "subscriptions" | "edit" | "password"
   >("personal")
 
-  const { data: student, isLoading, isError, refetch, isFetching } = useMyStudentProfile()
+  const {
+    data: student,
+    isLoading: isStudentLoading,
+    isError: isStudentError,
+    refetch: refetchStudent,
+  } = useMyStudentProfile()
+  const {
+    data: mobileMe,
+    isLoading: isMobileLoading,
+    refetch: refetchMobileMe,
+  } = useMobileStudentMe()
+
+  const { data: genders = [] } = useGenders()
+  const { data: academicStages = [] } = useAcademicStages()
+  const { data: grades = [] } = useGrades()
+  const { data: educationSystems = [] } = useEducationSystems()
+
+  const updateProfileMutation = useUpdateStudentProfile()
+  const changePasswordMutation = useChangeStudentPassword()
+
+  // Edit Profile form state
+  const [fullName, setFullName] = React.useState("")
+  const [email, setEmail] = React.useState("")
+  const [phoneNumber, setPhoneNumber] = React.useState("")
+  const [dateOfBirth, setDateOfBirth] = React.useState("")
+  const [genderId, setGenderId] = React.useState("")
+  const [academicStageId, setAcademicStageId] = React.useState("")
+  const [gradeId, setGradeId] = React.useState("")
+  const [educationSystemId, setEducationSystemId] = React.useState("")
+  const [level, setLevel] = React.useState("")
+
+  // Change Password form state
+  const [currentPassword, setCurrentPassword] = React.useState("")
+  const [newPassword, setNewPassword] = React.useState("")
+  const [confirmPassword, setConfirmPassword] = React.useState("")
+  const [showCurrent, setShowCurrent] = React.useState(false)
+  const [showNew, setShowNew] = React.useState(false)
+  const [showConfirm, setShowConfirm] = React.useState(false)
+
+  // Sync edit form whenever profile data loads
+  React.useEffect(() => {
+    const src = mobileMe || student
+    if (!src) return
+    setFullName(mobileMe?.fullName ?? student?.fullName ?? "")
+    setEmail(mobileMe?.email ?? student?.email ?? "")
+    setPhoneNumber(mobileMe?.phoneNumber ?? student?.phoneNumber ?? "")
+    setDateOfBirth(
+      toDateInputValue(mobileMe?.dateOfBirth ?? student?.dateOfBirth)
+    )
+    setGenderId(mobileMe?.genderId ?? "")
+    setAcademicStageId(mobileMe?.academicStageId ?? "")
+    setGradeId(mobileMe?.gradeId ?? "")
+    setEducationSystemId(mobileMe?.educationSystemId ?? "")
+    setLevel(mobileMe?.level ?? student?.level ?? "")
+  }, [mobileMe, student])
+
+  const isLoading = isStudentLoading && isMobileLoading
+  const isError = isStudentError && !mobileMe
+
+  const handleUpdateProfile = async (e: React.FormEvent) => {
+    e.preventDefault()
+    if (!fullName.trim()) {
+      toast.error("Full name is required.")
+      return
+    }
+    if (!email.trim()) {
+      toast.error("Email address is required.")
+      return
+    }
+
+    try {
+      await updateProfileMutation.mutateAsync({
+        fullName: fullName.trim(),
+        email: email.trim(),
+        phoneNumber: phoneNumber.trim() || null,
+        dateOfBirth: dateOfBirth ? new Date(dateOfBirth).toISOString() : null,
+        genderId: genderId || null,
+        academicStageId: academicStageId || null,
+        gradeId: gradeId || null,
+        educationSystemId: educationSystemId || null,
+        level: level.trim() || null,
+      })
+      toast.success("Profile updated successfully!")
+      void refetchStudent()
+      void refetchMobileMe()
+      setActiveTab("personal")
+    } catch (err: any) {
+      const msg =
+        err?.response?.data?.message ||
+        err?.response?.data?.title ||
+        err?.response?.data?.detail ||
+        "Failed to update profile. Please try again."
+      toast.error(msg)
+    }
+  }
+
+  const handleChangePassword = async (e: React.FormEvent) => {
+    e.preventDefault()
+    if (!currentPassword || !newPassword || !confirmPassword) {
+      toast.error("Please fill in all password fields.")
+      return
+    }
+    if (newPassword.length < 6) {
+      toast.error("New password must be at least 6 characters long.")
+      return
+    }
+    if (newPassword !== confirmPassword) {
+      toast.error("New password and confirmation do not match.")
+      return
+    }
+
+    try {
+      await changePasswordMutation.mutateAsync({
+        currentPassword,
+        newPassword,
+        confirmNewPassword: confirmPassword,
+      })
+      setCurrentPassword("")
+      setNewPassword("")
+      setConfirmPassword("")
+      toast.success("Password changed successfully!")
+      setActiveTab("personal")
+    } catch (err: any) {
+      const msg =
+        err?.response?.data?.message ||
+        err?.response?.data?.title ||
+        err?.response?.data?.detail ||
+        "Failed to change password. Please verify your current password."
+      toast.error(msg)
+    }
+  }
 
   if (isLoading) {
     return (
@@ -43,7 +202,7 @@ export function StudentProfileView() {
     )
   }
 
-  if (isError || !student) {
+  if (isError || (!student && !mobileMe)) {
     return (
       <div className="p-12 rounded-3xl bg-white border border-rose-200 text-center flex flex-col items-center gap-3 shadow-2xs">
         <AlertCircle className="size-10 text-rose-500" />
@@ -55,7 +214,10 @@ export function StudentProfileView() {
         </p>
         <button
           type="button"
-          onClick={() => refetch()}
+          onClick={() => {
+            void refetchStudent()
+            void refetchMobileMe()
+          }}
           className="px-5 py-2.5 rounded-xl bg-brand-orange hover:brightness-105 text-white font-bold text-xs cursor-pointer"
         >
           Retry
@@ -64,10 +226,26 @@ export function StudentProfileView() {
     )
   }
 
-  const profilePhoto = student.profile?.profilePhotoUrl
-  const stats = student.stats
-  const guardians = student.guardians || []
-  const subscriptions = student.subscriptions || []
+  const displayFullName = mobileMe?.fullName || student?.fullName || "Student Account"
+  const displayEmail = mobileMe?.email || student?.email || ""
+  const displayPhone = mobileMe?.phoneNumber || student?.phoneNumber || ""
+  const displayGender = mobileMe?.gender || student?.gender || ""
+  const displayDob = mobileMe?.dateOfBirth || student?.dateOfBirth || ""
+  const displayStage = mobileMe?.academicStage || student?.educationStage || ""
+  const displayGrade = mobileMe?.grade || student?.grade || ""
+  const displaySystem = mobileMe?.educationSystem || student?.educationSystem || ""
+  const displayLevel = mobileMe?.level || student?.level || student?.profile?.level || ""
+  const displayActive = mobileMe?.isActive ?? student?.isActive ?? true
+  const displayId = mobileMe?.id || student?.id || ""
+  const displayCreatedAt = mobileMe?.createdAt || student?.createdAt || ""
+  const profilePhoto =
+    mobileMe?.profilePhotoUrl ||
+    mobileMe?.profileImage ||
+    student?.profile?.profilePhotoUrl
+
+  const stats = student?.stats
+  const guardians = student?.guardians || []
+  const subscriptions = student?.subscriptions || []
   const activeSub =
     subscriptions.find((s) => s.status?.toLowerCase() === "active") || subscriptions[0]
 
@@ -95,7 +273,7 @@ export function StudentProfileView() {
             {profilePhoto ? (
               <img
                 src={profilePhoto}
-                alt={student.fullName}
+                alt={displayFullName}
                 className="w-full h-full object-cover"
               />
             ) : (
@@ -106,72 +284,79 @@ export function StudentProfileView() {
           <div className="flex flex-col gap-1.5">
             <div className="flex flex-wrap items-center gap-2.5">
               <h1 className="text-xl md:text-2xl font-extrabold tracking-tight">
-                {student.fullName || "Student Account"}
+                {displayFullName}
               </h1>
               <span
                 className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider ${
-                  student.isActive
+                  displayActive
                     ? "bg-emerald-500/20 text-emerald-200 border border-emerald-400/30"
                     : "bg-rose-500/20 text-rose-200 border border-rose-400/30"
                 }`}
               >
-                {student.profile?.status || (student.isActive ? "Active" : "Inactive")}
+                {student?.profile?.status || (displayActive ? "Active" : "Inactive")}
               </span>
             </div>
 
             <div className="flex flex-wrap items-center gap-2 text-xs text-zinc-300 font-medium">
-              {student.educationStage && <span>{student.educationStage}</span>}
-              {student.grade && (
+              {displayStage && <span>{displayStage}</span>}
+              {displayGrade && (
                 <>
                   <span>•</span>
-                  <span>{student.grade}</span>
+                  <span>{displayGrade}</span>
                 </>
               )}
-              {student.educationSystem && (
+              {displaySystem && (
                 <>
                   <span>•</span>
-                  <span>{student.educationSystem}</span>
+                  <span>{displaySystem}</span>
                 </>
               )}
-              {student.level && (
+              {displayLevel && (
                 <>
                   <span>•</span>
-                  <span className="text-amber-300 font-bold">{student.level}</span>
+                  <span className="text-amber-300 font-bold">{displayLevel}</span>
                 </>
               )}
             </div>
 
             <div className="flex flex-wrap items-center gap-4 text-[11px] text-zinc-400 pt-0.5">
-              {student.email && (
+              {displayEmail && (
                 <span className="flex items-center gap-1.5">
                   <Mail className="size-3.5 text-brand-orange" />
-                  {student.email}
+                  {displayEmail}
                 </span>
               )}
-              {student.phoneNumber && (
+              {displayPhone && (
                 <span className="flex items-center gap-1.5">
                   <Phone className="size-3.5 text-brand-orange" />
-                  {student.phoneNumber}
+                  {displayPhone}
                 </span>
               )}
             </div>
           </div>
         </div>
 
-        <div className="relative z-10 flex items-center gap-3">
+        <div className="relative z-10 flex flex-wrap items-center gap-2.5">
           {activeSub && (
-            <span className="px-4 py-2 rounded-xl bg-amber-500/20 text-amber-200 border border-amber-400/30 text-xs font-bold">
+            <span className="px-3.5 py-2 rounded-xl bg-amber-500/20 text-amber-200 border border-amber-400/30 text-xs font-bold">
               ★ {activeSub.planName}
             </span>
           )}
           <button
             type="button"
-            onClick={() => refetch()}
-            disabled={isFetching}
+            onClick={() => setActiveTab("edit")}
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white border border-white/10 font-bold text-xs shadow-2xs transition-all cursor-pointer"
+          >
+            <Pencil className="size-3.5 text-brand-orange" />
+            <span>Edit Profile</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => setActiveTab("password")}
             className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-brand-orange hover:brightness-105 text-white font-bold text-xs shadow-2xs transition-all cursor-pointer"
           >
-            <RefreshCw className={`size-4 ${isFetching ? "animate-spin" : ""}`} />
-            <span>Refresh</span>
+            <KeyRound className="size-3.5" />
+            <span>Change Password</span>
           </button>
         </div>
       </div>
@@ -248,6 +433,8 @@ export function StudentProfileView() {
             label: `Subscriptions (${subscriptions.length})`,
             icon: CreditCard,
           },
+          { key: "edit", label: "Edit Profile", icon: Pencil },
+          { key: "password", label: "Change Password", icon: KeyRound },
         ].map((tab) => {
           const Icon = tab.icon
           const isActive = activeTab === tab.key
@@ -274,41 +461,51 @@ export function StudentProfileView() {
         {/* TAB 1: PERSONAL INFORMATION */}
         {activeTab === "personal" && (
           <div className="flex flex-col gap-6">
-            <div>
-              <h2 className="text-base font-extrabold text-zinc-900">
-                Personal & Contact Details
-              </h2>
-              <p className="text-xs text-zinc-500">
-                Verified student identity and contact records from your account
-              </p>
+            <div className="flex items-center justify-between gap-2">
+              <div>
+                <h2 className="text-base font-extrabold text-zinc-900">
+                  Personal & Contact Details
+                </h2>
+                <p className="text-xs text-zinc-500">
+                  Verified student identity and contact records from your account
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setActiveTab("edit")}
+                className="inline-flex items-center gap-1.5 text-xs font-bold text-brand-orange hover:underline cursor-pointer"
+              >
+                <Pencil className="size-3.5" />
+                <span>Edit</span>
+              </button>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 text-xs">
               <div className="p-4 rounded-2xl bg-zinc-50 border border-zinc-200/70 flex flex-col gap-1">
                 <span className="text-[11px] text-zinc-400 font-medium">Full Name</span>
                 <span className="text-sm font-bold text-zinc-900">
-                  {student.fullName || "—"}
+                  {displayFullName || "—"}
                 </span>
               </div>
 
               <div className="p-4 rounded-2xl bg-zinc-50 border border-zinc-200/70 flex flex-col gap-1">
                 <span className="text-[11px] text-zinc-400 font-medium">Email Address</span>
                 <span className="text-sm font-bold text-zinc-900 truncate">
-                  {student.email || "—"}
+                  {displayEmail || "—"}
                 </span>
               </div>
 
               <div className="p-4 rounded-2xl bg-zinc-50 border border-zinc-200/70 flex flex-col gap-1">
                 <span className="text-[11px] text-zinc-400 font-medium">Phone Number</span>
                 <span className="text-sm font-bold text-zinc-900">
-                  {student.phoneNumber || "—"}
+                  {displayPhone || "—"}
                 </span>
               </div>
 
               <div className="p-4 rounded-2xl bg-zinc-50 border border-zinc-200/70 flex flex-col gap-1">
                 <span className="text-[11px] text-zinc-400 font-medium">Gender</span>
                 <span className="text-sm font-bold text-zinc-900 capitalize">
-                  {student.gender || "—"}
+                  {displayGender || "—"}
                 </span>
               </div>
 
@@ -316,14 +513,14 @@ export function StudentProfileView() {
                 <span className="text-[11px] text-zinc-400 font-medium">Date of Birth</span>
                 <span className="text-sm font-bold text-zinc-900 flex items-center gap-1.5">
                   <Calendar className="size-3.5 text-brand-orange" />
-                  {formatDate(student.dateOfBirth)}
+                  {formatDate(displayDob)}
                 </span>
               </div>
 
               <div className="p-4 rounded-2xl bg-zinc-50 border border-zinc-200/70 flex flex-col gap-1">
                 <span className="text-[11px] text-zinc-400 font-medium">Member Since</span>
                 <span className="text-sm font-bold text-zinc-900">
-                  {formatDate(student.createdAt)}
+                  {formatDate(displayCreatedAt)}
                 </span>
               </div>
             </div>
@@ -346,7 +543,7 @@ export function StudentProfileView() {
               <div className="p-4 rounded-2xl bg-zinc-50 border border-zinc-200/70 flex flex-col gap-1">
                 <span className="text-[11px] text-zinc-400 font-medium">Student ID</span>
                 <span className="text-xs font-mono font-bold text-zinc-900 truncate">
-                  {student.id}
+                  {displayId || "—"}
                 </span>
               </div>
 
@@ -355,14 +552,14 @@ export function StudentProfileView() {
                   Education Stage
                 </span>
                 <span className="text-sm font-bold text-zinc-900">
-                  {student.educationStage || "—"}
+                  {displayStage || "—"}
                 </span>
               </div>
 
               <div className="p-4 rounded-2xl bg-zinc-50 border border-zinc-200/70 flex flex-col gap-1">
                 <span className="text-[11px] text-zinc-400 font-medium">Grade Level</span>
                 <span className="text-sm font-bold text-zinc-900">
-                  {student.grade || "—"}
+                  {displayGrade || "—"}
                 </span>
               </div>
 
@@ -371,14 +568,14 @@ export function StudentProfileView() {
                   Education System
                 </span>
                 <span className="text-sm font-bold text-zinc-900">
-                  {student.educationSystem || "—"}
+                  {displaySystem || "—"}
                 </span>
               </div>
 
               <div className="p-4 rounded-2xl bg-zinc-50 border border-zinc-200/70 flex flex-col gap-1">
                 <span className="text-[11px] text-zinc-400 font-medium">Level</span>
                 <span className="text-sm font-bold text-brand-orange">
-                  {student.level || student.profile?.level || "—"}
+                  {displayLevel || "—"}
                 </span>
               </div>
 
@@ -388,7 +585,7 @@ export function StudentProfileView() {
                 </span>
                 <span className="text-sm font-bold text-emerald-700 flex items-center gap-1.5">
                   <ShieldCheck className="size-4" />
-                  {student.profile?.status || (student.isActive ? "Active" : "Inactive")}
+                  {student?.profile?.status || (displayActive ? "Active" : "Inactive")}
                 </span>
               </div>
             </div>
@@ -514,6 +711,301 @@ export function StudentProfileView() {
                 No active subscriptions recorded on your profile yet.
               </div>
             )}
+          </div>
+        )}
+
+        {/* TAB 5: EDIT PROFILE (PUT /api/v1/mobile/student/me) */}
+        {activeTab === "edit" && (
+          <div className="max-w-2xl flex flex-col gap-6">
+            <div>
+              <h2 className="text-base font-extrabold text-zinc-900">
+                Edit Profile Information
+              </h2>
+              <p className="text-xs text-zinc-500">
+                Update your personal and academic profile details
+              </p>
+            </div>
+
+            <form onSubmit={handleUpdateProfile} className="flex flex-col gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="flex flex-col gap-1.5">
+                  <label className="text-xs font-bold text-zinc-700">
+                    Full Name
+                  </label>
+                  <input
+                    type="text"
+                    value={fullName}
+                    onChange={(e) => setFullName(e.target.value)}
+                    required
+                    placeholder="Enter your full name"
+                    className="w-full px-4 py-2.5 rounded-xl bg-zinc-50 border border-zinc-200 text-sm text-zinc-900 focus:bg-white focus:outline-none focus:border-brand-orange focus:ring-2 focus:ring-brand-orange/15"
+                  />
+                </div>
+
+                <div className="flex flex-col gap-1.5">
+                  <label className="text-xs font-bold text-zinc-700">
+                    Email Address
+                  </label>
+                  <input
+                    type="email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    required
+                    placeholder="Enter your email"
+                    className="w-full px-4 py-2.5 rounded-xl bg-zinc-50 border border-zinc-200 text-sm text-zinc-900 focus:bg-white focus:outline-none focus:border-brand-orange focus:ring-2 focus:ring-brand-orange/15"
+                  />
+                </div>
+
+                <div className="flex flex-col gap-1.5">
+                  <label className="text-xs font-bold text-zinc-700">
+                    Phone Number
+                  </label>
+                  <input
+                    type="tel"
+                    value={phoneNumber}
+                    onChange={(e) => setPhoneNumber(e.target.value)}
+                    placeholder="Enter your phone number"
+                    className="w-full px-4 py-2.5 rounded-xl bg-zinc-50 border border-zinc-200 text-sm text-zinc-900 focus:bg-white focus:outline-none focus:border-brand-orange focus:ring-2 focus:ring-brand-orange/15"
+                  />
+                </div>
+
+                <div className="flex flex-col gap-1.5">
+                  <label className="text-xs font-bold text-zinc-700">
+                    Date of Birth
+                  </label>
+                  <input
+                    type="date"
+                    value={dateOfBirth}
+                    onChange={(e) => setDateOfBirth(e.target.value)}
+                    className="w-full px-4 py-2.5 rounded-xl bg-zinc-50 border border-zinc-200 text-sm text-zinc-900 focus:bg-white focus:outline-none focus:border-brand-orange focus:ring-2 focus:ring-brand-orange/15"
+                  />
+                </div>
+
+                <div className="flex flex-col gap-1.5">
+                  <label className="text-xs font-bold text-zinc-700">
+                    Gender
+                  </label>
+                  <select
+                    value={genderId}
+                    onChange={(e) => setGenderId(e.target.value)}
+                    className="w-full px-4 py-2.5 rounded-xl bg-zinc-50 border border-zinc-200 text-sm text-zinc-900 focus:bg-white focus:outline-none focus:border-brand-orange focus:ring-2 focus:ring-brand-orange/15 cursor-pointer"
+                  >
+                    <option value="">Select gender</option>
+                    {genders.map((g) => (
+                      <option key={g.id} value={g.id}>
+                        {g.name}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <div className="flex flex-col gap-1.5">
+                  <label className="text-xs font-bold text-zinc-700">
+                    Academic Stage
+                  </label>
+                  <select
+                    value={academicStageId}
+                    onChange={(e) => setAcademicStageId(e.target.value)}
+                    className="w-full px-4 py-2.5 rounded-xl bg-zinc-50 border border-zinc-200 text-sm text-zinc-900 focus:bg-white focus:outline-none focus:border-brand-orange focus:ring-2 focus:ring-brand-orange/15 cursor-pointer"
+                  >
+                    <option value="">Select academic stage</option>
+                    {academicStages.map((s) => (
+                      <option key={s.id} value={s.id}>
+                        {s.name}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <div className="flex flex-col gap-1.5">
+                  <label className="text-xs font-bold text-zinc-700">
+                    Grade
+                  </label>
+                  <select
+                    value={gradeId}
+                    onChange={(e) => setGradeId(e.target.value)}
+                    className="w-full px-4 py-2.5 rounded-xl bg-zinc-50 border border-zinc-200 text-sm text-zinc-900 focus:bg-white focus:outline-none focus:border-brand-orange focus:ring-2 focus:ring-brand-orange/15 cursor-pointer"
+                  >
+                    <option value="">Select grade</option>
+                    {grades.map((g) => (
+                      <option key={g.id} value={g.id}>
+                        {g.name}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <div className="flex flex-col gap-1.5">
+                  <label className="text-xs font-bold text-zinc-700">
+                    Education System
+                  </label>
+                  <select
+                    value={educationSystemId}
+                    onChange={(e) => setEducationSystemId(e.target.value)}
+                    className="w-full px-4 py-2.5 rounded-xl bg-zinc-50 border border-zinc-200 text-sm text-zinc-900 focus:bg-white focus:outline-none focus:border-brand-orange focus:ring-2 focus:ring-brand-orange/15 cursor-pointer"
+                  >
+                    <option value="">Select education system</option>
+                    {educationSystems.map((sys) => (
+                      <option key={sys.id} value={sys.id}>
+                        {sys.name}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <div className="flex flex-col gap-1.5 sm:col-span-2">
+                  <label className="text-xs font-bold text-zinc-700">
+                    Level
+                  </label>
+                  <input
+                    type="text"
+                    value={level}
+                    onChange={(e) => setLevel(e.target.value)}
+                    placeholder="e.g. Beginner, Intermediate, Advanced"
+                    className="w-full px-4 py-2.5 rounded-xl bg-zinc-50 border border-zinc-200 text-sm text-zinc-900 focus:bg-white focus:outline-none focus:border-brand-orange focus:ring-2 focus:ring-brand-orange/15"
+                  />
+                </div>
+              </div>
+
+              <div className="flex items-center justify-end gap-3 pt-4 border-t border-zinc-100">
+                <button
+                  type="button"
+                  onClick={() => setActiveTab("personal")}
+                  className="px-4 py-2.5 rounded-xl border border-zinc-200 text-xs font-bold text-zinc-600 hover:bg-zinc-50 cursor-pointer"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  disabled={updateProfileMutation.isPending}
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand-orange hover:brightness-105 text-white text-xs font-bold shadow-sm cursor-pointer disabled:opacity-60"
+                >
+                  {updateProfileMutation.isPending ? (
+                    <Loader2 className="size-4 animate-spin" />
+                  ) : (
+                    <Save className="size-4" />
+                  )}
+                  <span>
+                    {updateProfileMutation.isPending ? "Saving..." : "Save Changes"}
+                  </span>
+                </button>
+              </div>
+            </form>
+          </div>
+        )}
+
+        {/* TAB 6: CHANGE PASSWORD (POST /api/v1/mobile/student/me/change-password) */}
+        {activeTab === "password" && (
+          <div className="max-w-xl flex flex-col gap-6">
+            <div>
+              <h2 className="text-base font-extrabold text-zinc-900">
+                Change Account Password
+              </h2>
+              <p className="text-xs text-zinc-500">
+                Update your student account password securely
+              </p>
+            </div>
+
+            <form onSubmit={handleChangePassword} className="flex flex-col gap-4">
+              <div className="flex flex-col gap-1.5">
+                <label className="text-xs font-bold text-zinc-700">
+                  Current Password
+                </label>
+                <div className="relative">
+                  <input
+                    type={showCurrent ? "text" : "password"}
+                    value={currentPassword}
+                    onChange={(e) => setCurrentPassword(e.target.value)}
+                    placeholder="Enter current password"
+                    className="w-full px-4 py-2.5 pr-10 rounded-xl bg-zinc-50 border border-zinc-200 text-sm text-zinc-900 focus:bg-white focus:outline-none focus:border-brand-orange focus:ring-2 focus:ring-brand-orange/15"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowCurrent((v) => !v)}
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-zinc-700 cursor-pointer"
+                  >
+                    {showCurrent ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
+                  </button>
+                </div>
+              </div>
+
+              <div className="flex flex-col gap-1.5">
+                <label className="text-xs font-bold text-zinc-700">
+                  New Password
+                </label>
+                <div className="relative">
+                  <input
+                    type={showNew ? "text" : "password"}
+                    value={newPassword}
+                    onChange={(e) => setNewPassword(e.target.value)}
+                    placeholder="Minimum 6 characters"
+                    className="w-full px-4 py-2.5 pr-10 rounded-xl bg-zinc-50 border border-zinc-200 text-sm text-zinc-900 focus:bg-white focus:outline-none focus:border-brand-orange focus:ring-2 focus:ring-brand-orange/15"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowNew((v) => !v)}
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-zinc-700 cursor-pointer"
+                  >
+                    {showNew ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
+                  </button>
+                </div>
+              </div>
+
+              <div className="flex flex-col gap-1.5">
+                <label className="text-xs font-bold text-zinc-700">
+                  Confirm New Password
+                </label>
+                <div className="relative">
+                  <input
+                    type={showConfirm ? "text" : "password"}
+                    value={confirmPassword}
+                    onChange={(e) => setConfirmPassword(e.target.value)}
+                    placeholder="Re-enter new password"
+                    className="w-full px-4 py-2.5 pr-10 rounded-xl bg-zinc-50 border border-zinc-200 text-sm text-zinc-900 focus:bg-white focus:outline-none focus:border-brand-orange focus:ring-2 focus:ring-brand-orange/15"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowConfirm((v) => !v)}
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-zinc-700 cursor-pointer"
+                  >
+                    {showConfirm ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
+                  </button>
+                </div>
+              </div>
+
+              {newPassword.length >= 6 && newPassword === confirmPassword && (
+                <div className="flex items-center gap-2 text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200/70 px-3.5 py-2 rounded-xl">
+                  <CheckCircle2 className="size-4" />
+                  <span>Passwords match</span>
+                </div>
+              )}
+
+              <div className="flex items-center justify-end gap-3 pt-4 border-t border-zinc-100">
+                <button
+                  type="button"
+                  onClick={() => setActiveTab("personal")}
+                  className="px-4 py-2.5 rounded-xl border border-zinc-200 text-xs font-bold text-zinc-600 hover:bg-zinc-50 cursor-pointer"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  disabled={changePasswordMutation.isPending}
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand-orange hover:brightness-105 text-white text-xs font-bold shadow-sm cursor-pointer disabled:opacity-60"
+                >
+                  {changePasswordMutation.isPending ? (
+                    <Loader2 className="size-4 animate-spin" />
+                  ) : (
+                    <KeyRound className="size-4" />
+                  )}
+                  <span>
+                    {changePasswordMutation.isPending
+                      ? "Updating..."
+                      : "Update Password"}
+                  </span>
+                </button>
+              </div>
+            </form>
           </div>
         )}
       </div>

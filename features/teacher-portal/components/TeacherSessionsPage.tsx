@@ -9,7 +9,6 @@ import {
   Play,
   Users,
   Radio,
-  RefreshCw,
   Loader2,
   AlertCircle,
   ChevronLeft,
@@ -32,7 +31,7 @@ export function TeacherSessionsPage() {
   const [selectedSession, setSelectedSession] =
     React.useState<TeacherApiSessionItem | null>(null)
 
-  const { data, isLoading, isError, refetch, isFetching } =
+  const { data, isLoading, isError, refetch } =
     useTeacherMobileSessions({ page, pageSize })
 
   const sessions = data?.sessions || []
@@ -93,16 +92,6 @@ export function TeacherSessionsPage() {
             Manage live interactive sessions, join active classrooms, and review completed classes
           </p>
         </div>
-
-        <button
-          type="button"
-          onClick={() => refetch()}
-          disabled={isFetching}
-          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-brand-orange hover:brightness-105 text-white font-bold text-xs shadow-2xs transition-all cursor-pointer w-fit"
-        >
-          <RefreshCw className={`size-4 ${isFetching ? "animate-spin" : ""}`} />
-          <span>Refresh Sessions</span>
-        </button>
       </div>
 
       {/* Counts Summary & Filter Tabs */}

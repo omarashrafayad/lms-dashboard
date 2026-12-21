@@ -9,7 +9,6 @@ import {
   ArrowRight,
   ChevronLeft,
   ChevronRight,
-  RefreshCw,
   Loader2,
   AlertCircle,
 } from "lucide-react"
@@ -22,7 +21,7 @@ export function StudentNewsView() {
   const [searchTerm, setSearchTerm] = React.useState("")
   const pageSize = 9
 
-  const { data, isLoading, isError, refetch, isFetching } = useStudentNews({
+  const { data, isLoading, isError, refetch } = useStudentNews({
     page,
     pageSize,
   })
@@ -87,16 +86,6 @@ export function StudentNewsView() {
               className="w-full pl-9 pr-4 py-2.5 rounded-xl bg-zinc-50 border border-zinc-200 text-xs text-zinc-800 placeholder-zinc-400 focus:outline-hidden focus:ring-2 focus:ring-brand-orange/40"
             />
           </div>
-
-          <button
-            type="button"
-            onClick={() => refetch()}
-            disabled={isFetching}
-            className="p-2.5 rounded-xl bg-brand-orange hover:brightness-105 text-white transition-all shadow-2xs cursor-pointer"
-            title="Refresh news"
-          >
-            <RefreshCw className={`size-4 ${isFetching ? "animate-spin" : ""}`} />
-          </button>
         </div>
       </div>
 

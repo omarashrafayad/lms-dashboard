@@ -12,7 +12,6 @@ import {
   ChevronLeft,
   ChevronRight,
   Calendar,
-  RefreshCw,
   Eye,
 } from "lucide-react"
 import { useStudentExams } from "../hooks/useStudentPortal"
@@ -25,7 +24,7 @@ export function StudentExamsView() {
   const [page, setPage] = React.useState(1)
   const pageSize = 6
 
-  const { data, isLoading, isError, refetch, isFetching } = useStudentExams({
+  const { data, isLoading, isError, refetch } = useStudentExams({
     page,
     pageSize,
   })
@@ -104,16 +103,6 @@ export function StudentExamsView() {
               className="w-full pl-9 pr-4 py-2.5 rounded-xl bg-zinc-50 border border-zinc-200 text-xs text-zinc-800 placeholder-zinc-400 focus:outline-hidden focus:ring-2 focus:ring-brand-orange/40"
             />
           </div>
-
-          <button
-            type="button"
-            onClick={() => refetch()}
-            disabled={isFetching}
-            className="p-2.5 rounded-xl bg-brand-orange hover:brightness-105 text-white transition-all shadow-2xs cursor-pointer"
-            title="Refresh exams"
-          >
-            <RefreshCw className={`size-4 ${isFetching ? "animate-spin" : ""}`} />
-          </button>
         </div>
       </div>
 

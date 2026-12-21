@@ -17,7 +17,6 @@ import {
   Sparkles,
   ArrowRight,
   ChevronRight,
-  RefreshCw,
   Loader2,
   AlertCircle,
   Award,
@@ -41,7 +40,7 @@ const DAY_NAMES = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Frid
 
 export function StudentOverviewContent() {
   const router = useRouter()
-  const { data, isLoading, isError, refetch, isFetching } = useStudentHome()
+  const { data, isLoading, isError, refetch } = useStudentHome()
 
   // Modals state
   const [selectedCourseId, setSelectedCourseId] = React.useState<string | null>(null)
@@ -202,15 +201,6 @@ export function StudentOverviewContent() {
               <PlayCircle className="size-4" />
               <span>My Courses</span>
             </Link>
-            <button
-              type="button"
-              onClick={() => refetch()}
-              disabled={isFetching}
-              className="p-3 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white border border-white/10 transition-all cursor-pointer"
-              title="Refresh overview"
-            >
-              <RefreshCw className={`size-4 ${isFetching ? "animate-spin" : ""}`} />
-            </button>
           </div>
         </div>
       </section>

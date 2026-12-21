@@ -6,7 +6,6 @@ import {
   Wallet,
   Clock,
   Receipt,
-  RefreshCw,
   Loader2,
   AlertCircle,
   ChevronLeft,
@@ -35,7 +34,6 @@ export function TeacherEarningsPage() {
     isLoading: isFinanceLoading,
     isError: isFinanceError,
     refetch: refetchFinance,
-    isFetching: isFinanceFetching,
   } = useTeacherMobileFinance({ page: financePage, pageSize })
 
   const {
@@ -43,12 +41,10 @@ export function TeacherEarningsPage() {
     isLoading: isTxLoading,
     isError: isTxError,
     refetch: refetchTx,
-    isFetching: isTxFetching,
   } = useTeacherFinanceTransactions({ page: txPage, pageSize })
 
   const isLoading = activeTab === "overview" ? isFinanceLoading : isTxLoading
   const isError = activeTab === "overview" ? isFinanceError : isTxError
-  const isFetching = isFinanceFetching || isTxFetching
 
   const transactions: TeacherApiTransactionItem[] =
     activeTab === "overview"
@@ -98,19 +94,6 @@ export function TeacherEarningsPage() {
             Track total earnings, available balance, pending payouts, and detailed session transactions
           </p>
         </div>
-
-        <button
-          type="button"
-          onClick={() => {
-            refetchFinance()
-            refetchTx()
-          }}
-          disabled={isFetching}
-          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-brand-orange hover:brightness-105 text-white font-bold text-xs shadow-2xs transition-all cursor-pointer w-fit"
-        >
-          <RefreshCw className={`size-4 ${isFetching ? "animate-spin" : ""}`} />
-          <span>Refresh Finance</span>
-        </button>
       </div>
 
       {/* 3 Financial KPI Cards */}

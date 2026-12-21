@@ -5,7 +5,6 @@ import Link from "next/link"
 import {
   Users,
   GraduationCap,
-  BarChart3,
   FileCheck,
   ArrowRight,
   Search,
@@ -248,14 +247,6 @@ export function ParentChildrenView() {
                 {/* Card Footer Actions */}
                 <div className="px-6 py-4 bg-zinc-50/80 border-t border-zinc-100 flex items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
-                    <Link
-                      href="/parent/performance"
-                      onClick={() => setSelectedChildId(child.studentId)}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white border border-zinc-200 hover:border-brand-orange text-zinc-700 text-[11px] font-bold transition-colors"
-                    >
-                      <BarChart3 className="size-3.5 text-brand-orange" />
-                      <span>Performance</span>
-                    </Link>
                     <Link
                       href="/parent/exams"
                       onClick={() => setSelectedChildId(child.studentId)}

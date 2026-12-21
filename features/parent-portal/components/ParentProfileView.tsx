@@ -15,7 +15,6 @@ import {
   ArrowRight,
   Loader2,
   AlertCircle,
-  RefreshCw,
   Pencil,
   Save,
 } from "lucide-react"
@@ -28,7 +27,7 @@ import {
 } from "../hooks/useParentProfileMutations"
 
 export function ParentProfileView() {
-  const { data: me, isLoading, isError, refetch, isFetching } = useParentMe()
+  const { data: me, isLoading, isError, refetch } = useParentMe()
   const updateProfileMutation = useUpdateParentProfile()
   const changePasswordMutation = useChangeParentPasswordMutation()
 
@@ -211,17 +210,6 @@ export function ParentProfileView() {
           >
             <KeyRound className="size-3.5" />
             <span>Change Password</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => refetch()}
-            disabled={isFetching}
-            className="p-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white border border-white/10 transition-all cursor-pointer"
-            title="Refresh profile"
-          >
-            <RefreshCw
-              className={`size-4 ${isFetching ? "animate-spin" : ""}`}
-            />
           </button>
         </div>
       </section>

@@ -1,6 +1,7 @@
 import { CreateTeacherFormData, UpdateTeacherFormData } from "../schema/teacher.schema"
 
 export interface TeacherFormDataOptions {
+  profilePictureFile?: File | null
   degreeFile: File | null
   nationalIdFile: File | null
   availabilitySlotsJson: string
@@ -56,7 +57,7 @@ function appendCommonTeacherFields(
   
   // Multi-select arrays
   data.subjectIds.forEach((id) => formData.append("SubjectIds", id))
-  data.teachingLevelIds.forEach((id) =>
+  ;(data.teachingLevelIds ?? []).forEach((id) =>
     formData.append("TeachingLevelIds", id)
   )
   data.educationStageIds.forEach((id) =>
@@ -64,6 +65,9 @@ function appendCommonTeacherFields(
   )
 
   // Files
+  if (options.profilePictureFile) {
+    formData.append("ProfilePicture", options.profilePictureFile)
+  }
   if (options.degreeFile) {
     formData.append("UniversityDegreeCertificate", options.degreeFile)
   }

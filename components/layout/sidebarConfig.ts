@@ -286,74 +286,29 @@ export const SIDEBAR_ITEMS: SidebarItem[] = [
     },
   },
 
-  // Sessions & Bookings
+  // Sessions & Bookings (direct link, no dropdown)
   {
-    type: "parent",
-    group: {
+    type: "single",
+    item: {
       id: "sessions",
       label: "Sessions & Bookings",
+      href: "/sessions",
       icon: Calendar,
+      permission: "curriculum.session.view",
       isActive: (p) => p.startsWith("/sessions"),
-      directLinks: [
-        {
-          id: "all-sessions",
-          label: "All Sessions",
-          href: "/sessions",
-          permission: "curriculum.session.view",
-          isActive: (p) =>
-            p.startsWith("/sessions") &&
-            !p.startsWith("/sessions/requests") &&
-            !p.startsWith("/sessions/availability"),
-        },
-        {
-          id: "reschedule-requests",
-          label: "Reschedule Requests",
-          href: "/sessions/requests",
-          permission: "curriculum.session.view",
-          isActive: (p) => p.startsWith("/sessions/requests"),
-        },
-        {
-          id: "availability",
-          label: "Availability",
-          href: "/sessions/availability",
-          permission: "curriculum.session.view",
-          isActive: (p) => p.startsWith("/sessions/availability"),
-        },
-      ],
     },
   },
 
-  // Subscriptions & Payments
+  // Subscriptions & Payments (direct link, no dropdown)
   {
-    type: "parent",
-    group: {
+    type: "single",
+    item: {
       id: "subscriptions",
       label: "Subscriptions & Payments",
+      href: "/subscriptions",
       icon: CreditCard,
+      permission: "billing.subscription.view",
       isActive: (p) => p.startsWith("/subscriptions"),
-      directLinks: [
-        {
-          id: "subs-overview",
-          label: "Overview & All",
-          href: "/subscriptions",
-          permission: "billing.subscription.view",
-          isActive: (p) => p === "/subscriptions",
-        },
-        {
-          id: "subs-plans",
-          label: "Pricing Plans",
-          href: "/subscriptions/plans",
-          permission: "billing.plan.view",
-          isActive: (p) => p === "/subscriptions/plans",
-        },
-        {
-          id: "subs-transactions",
-          label: "Transactions & Invoices",
-          href: "/subscriptions/transactions",
-          permission: "billing.payment.view",
-          isActive: (p) => p === "/subscriptions/transactions",
-        },
-      ],
     },
   },
 
@@ -621,13 +576,6 @@ export const STUDENT_SIDEBAR_ITEMS: NavSingleItem[] = [
     isActive: (p) => p.startsWith("/student/exams"),
   },
   {
-    id: "student-results",
-    label: "Results & Stats",
-    href: "/student/results",
-    icon: Award,
-    isActive: (p) => p.startsWith("/student/results"),
-  },
-  {
     id: "student-subscriptions",
     label: "Subscriptions & Plans",
     href: "/student/subscriptions",
@@ -710,13 +658,6 @@ export const PARENT_SIDEBAR_ITEMS: NavSingleItem[] = [
     icon: Users,
     isActive: (p) => p.startsWith("/parent/children"),
   },
-  // {
-  //   id: "parent-performance",
-  //   label: "Performance",
-  //   href: "/parent/performance",
-  //   icon: BarChart3,
-  //   isActive: (p) => p.startsWith("/parent/performance"),
-  // },
   {
     id: "parent-exams",
     label: "Exams & Results",

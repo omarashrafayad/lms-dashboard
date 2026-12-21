@@ -82,7 +82,11 @@ export function ParentInvoiceDetailView({
     )
   }
 
-  const currency = invoice.currency || finance?.summary?.currency || "EGP"
+  const rawCurrency = invoice.currency || finance?.summary?.currency
+  const currency =
+    !rawCurrency || rawCurrency.trim().toUpperCase() === "SAR"
+      ? "EGP"
+      : rawCurrency
   const subtotal = invoice.amount + (invoice.discountAmount || 0)
   const isPaid =
     (invoice.status || "").toLowerCase().includes("paid") &&

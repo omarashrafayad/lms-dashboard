@@ -12,7 +12,6 @@ import {
   Clock,
   ChevronLeft,
   ChevronRight,
-  RefreshCw,
   Loader2,
   AlertCircle,
   CheckCircle2,
@@ -51,7 +50,7 @@ export function StudentTeachersView() {
     return () => clearTimeout(t)
   }, [searchTerm])
 
-  const { data, isLoading, isError, refetch, isFetching } = useStudentTeachers({
+  const { data, isLoading, isError, refetch } = useStudentTeachers({
     page,
     pageSize,
     search: debouncedSearch || undefined,
@@ -104,16 +103,6 @@ export function StudentTeachersView() {
               className="w-full pl-9 pr-4 py-2.5 rounded-xl bg-zinc-50 border border-zinc-200 text-xs text-zinc-800 placeholder-zinc-400 focus:outline-hidden focus:ring-2 focus:ring-brand-orange/40"
             />
           </div>
-
-          <button
-            type="button"
-            onClick={() => refetch()}
-            disabled={isFetching}
-            className="p-2.5 rounded-xl bg-brand-orange hover:brightness-105 text-white transition-all shadow-2xs cursor-pointer"
-            title="Refresh teachers"
-          >
-            <RefreshCw className={`size-4 ${isFetching ? "animate-spin" : ""}`} />
-          </button>
         </div>
       </div>
 
