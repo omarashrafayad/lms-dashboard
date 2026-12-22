@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 import * as React from "react"
 import {
@@ -65,7 +65,7 @@ export function TeacherEarningsPage() {
   const setCurrentPage = activeTab === "overview" ? setFinancePage : setTxPage
 
   const formatDate = (iso?: string) => {
-    if (!iso) return "—"
+    if (!iso) return "â€”"
     try {
       return new Date(iso).toLocaleDateString("en-US", {
         month: "short",
@@ -98,7 +98,7 @@ export function TeacherEarningsPage() {
 
       {/* 3 Financial KPI Cards */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-        <div className="p-6 rounded-3xl bg-gradient-to-br from-zinc-900 via-zinc-900 to-amber-950 text-white shadow-md flex items-center justify-between gap-4">
+        <div className="p-6 rounded-3xl bg-gradient-to-br from-[#243B53] via-[#2B4662] to-[#1E3A54] text-white shadow-md flex items-center justify-between gap-4">
           <div className="flex flex-col gap-1">
             <span className="text-xs font-semibold text-amber-300">
               Available Balance
@@ -155,7 +155,7 @@ export function TeacherEarningsPage() {
               className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                 isActive
                   ? "bg-brand-orange text-white shadow-2xs"
-                  : "bg-zinc-800/80 text-white hover:bg-zinc-900"
+                  : "bg-[#243B53]/90 text-white hover:bg-[#243B53]"
               }`}
             >
               {tab.label}
@@ -271,7 +271,7 @@ export function TeacherEarningsPage() {
               type="button"
               onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
               disabled={currentPage <= 1}
-              className="flex items-center gap-1 px-3.5 py-2 rounded-xl bg-zinc-900 text-white text-xs font-bold hover:bg-zinc-800 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+              className="flex items-center gap-1 px-3.5 py-2 rounded-xl bg-[#243B53] text-white text-xs font-bold hover:bg-[#1E3348] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
             >
               <ChevronLeft className="size-3.5" />
               <span>Previous</span>

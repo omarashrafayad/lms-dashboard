@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 import * as React from "react"
 import { useRouter } from "next/navigation"
@@ -228,7 +228,7 @@ export function StudentTeachersView() {
                 <button
                   type="button"
                   onClick={() => setSelectedTeacher(teacher)}
-                  className="flex-1 py-2.5 px-3 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white font-bold text-xs transition-colors cursor-pointer"
+                  className="flex-1 py-2.5 px-3 rounded-xl bg-[#243B53] hover:bg-[#1E3348] text-white font-bold text-xs transition-colors cursor-pointer"
                 >
                   Details
                 </button>
@@ -273,7 +273,7 @@ export function StudentTeachersView() {
               type="button"
               onClick={() => setPage((p) => Math.max(1, p - 1))}
               disabled={page <= 1}
-              className="flex items-center gap-1 px-3.5 py-2 rounded-xl bg-zinc-900 text-white text-xs font-bold hover:bg-zinc-800 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+              className="flex items-center gap-1 px-3.5 py-2 rounded-xl bg-[#243B53] text-white text-xs font-bold hover:bg-[#1E3348] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
             >
               <ChevronLeft className="size-3.5" />
               <span>Previous</span>
@@ -293,11 +293,11 @@ export function StudentTeachersView() {
 
       {/* Teacher Detail Modal */}
       {selectedTeacher && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-xs animate-in fade-in duration-200">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#1E3A54]/70 backdrop-blur-xs animate-in fade-in duration-200">
           <div className="relative w-full max-w-2xl bg-white rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh] border border-zinc-200">
-            <div className="p-6 bg-zinc-900 text-white flex items-center justify-between gap-4">
+            <div className="p-6 bg-[#243B53] text-white flex items-center justify-between gap-4">
               <div className="flex items-center gap-4 min-w-0">
-                <div className="size-14 rounded-2xl bg-zinc-800 border border-brand-orange overflow-hidden flex items-center justify-center shrink-0">
+                <div className="size-14 rounded-2xl bg-[#2F4B68] border border-brand-orange overflow-hidden flex items-center justify-center shrink-0">
                   {selectedTeacher.profilePhotoUrl ? (
                     <img
                       src={selectedTeacher.profilePhotoUrl}
@@ -321,7 +321,7 @@ export function StudentTeachersView() {
               <button
                 type="button"
                 onClick={() => setSelectedTeacher(null)}
-                className="size-8 rounded-full bg-zinc-800 hover:bg-zinc-700 text-white flex items-center justify-center cursor-pointer"
+                className="size-8 rounded-full bg-[#2F4B68] hover:bg-[#385879] text-white flex items-center justify-center cursor-pointer"
               >
                 <X className="size-4" />
               </button>
@@ -349,7 +349,7 @@ export function StudentTeachersView() {
                         className="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-amber-50 text-amber-900 border border-amber-200/60 font-semibold"
                       >
                         <BookOpen className="size-3 text-brand-orange" />
-                        {sp.subjectName} • {sp.teachingLevelName}
+                        {sp.subjectName} â€¢ {sp.teachingLevelName}
                       </span>
                     ))}
                   </div>
@@ -403,7 +403,7 @@ export function StudentTeachersView() {
               <button
                 type="button"
                 onClick={() => setSelectedTeacher(null)}
-                className="px-4 py-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white font-bold text-xs cursor-pointer"
+                className="px-4 py-2.5 rounded-xl bg-[#243B53] hover:bg-[#1E3348] text-white font-bold text-xs cursor-pointer"
               >
                 Close
               </button>

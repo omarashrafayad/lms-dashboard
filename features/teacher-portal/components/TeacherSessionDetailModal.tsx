@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 import * as React from "react"
 import {
@@ -59,8 +59,8 @@ export function TeacherSessionDetailModal({
       id: "att-3",
       studentName: "Kareem Adel",
       studentId: "STU-77402",
-      joinTime: "—",
-      leaveTime: "—",
+      joinTime: "â€”",
+      leaveTime: "â€”",
       duration: "0 mins",
       status: "absent",
     },
@@ -97,7 +97,7 @@ export function TeacherSessionDetailModal({
   const attendancePct = Math.round((presentCount / attendance.length) * 100)
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-xs animate-in fade-in duration-200">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#1E3A54]/70 backdrop-blur-xs animate-in fade-in duration-200">
       <div className="relative w-full max-w-4xl bg-white rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[92vh]">
         {/* Header */}
         <div className="flex items-center justify-between px-6 py-4 border-b border-zinc-100 bg-zinc-50">
@@ -105,7 +105,7 @@ export function TeacherSessionDetailModal({
             <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-purple-100 text-purple-800">
               Live Session Attendance Logger
             </span>
-            <span className="text-xs text-zinc-400">• {session.subject}</span>
+            <span className="text-xs text-zinc-400">â€¢ {session.subject}</span>
           </div>
 
           <button
@@ -124,7 +124,7 @@ export function TeacherSessionDetailModal({
               {session.title}
             </h2>
             <span className="text-zinc-500">
-              {session.course} • Scheduled: {session.date} ({session.startTime} - {session.endTime})
+              {session.course} â€¢ Scheduled: {session.date} ({session.startTime} - {session.endTime})
             </span>
           </div>
 
@@ -232,7 +232,7 @@ export function TeacherSessionDetailModal({
           <button
             type="button"
             onClick={onClose}
-            className="px-5 py-2 rounded-xl bg-zinc-900 hover:bg-black text-white font-bold text-xs transition-colors cursor-pointer"
+            className="px-5 py-2 rounded-xl bg-[#243B53] hover:bg-[#1E3348] text-white font-bold text-xs transition-colors cursor-pointer"
           >
             Done
           </button>

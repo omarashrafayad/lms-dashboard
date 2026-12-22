@@ -35,6 +35,7 @@ import type { PaginatedResponse } from "@/types/pagination"
 const INITIAL_FILTERS: TeacherFilterState = {
   search: "",
   subject: "",
+  academicStageId: "",
   status: "",
   availability: "",
 }

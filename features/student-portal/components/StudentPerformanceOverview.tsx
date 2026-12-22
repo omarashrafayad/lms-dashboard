@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 import * as React from "react"
 import {
@@ -60,7 +60,7 @@ export function StudentPerformanceOverview() {
               onClick={() => setTimeFilter("weekly")}
               className={`px-3 py-1 rounded-lg font-semibold transition-all cursor-pointer ${
                 timeFilter === "weekly"
-                  ? "bg-white text-zinc-950 font-bold shadow-2xs border border-zinc-200/60"
+                  ? "bg-white text-[#1E3348] font-bold shadow-2xs border border-zinc-200/60"
                   : "text-zinc-500 hover:text-zinc-900"
               }`}
             >
@@ -71,7 +71,7 @@ export function StudentPerformanceOverview() {
               onClick={() => setTimeFilter("monthly")}
               className={`px-3 py-1 rounded-lg font-semibold transition-all cursor-pointer ${
                 timeFilter === "monthly"
-                  ? "bg-white text-zinc-950 font-bold shadow-2xs border border-zinc-200/60"
+                  ? "bg-white text-[#1E3348] font-bold shadow-2xs border border-zinc-200/60"
                   : "text-zinc-500 hover:text-zinc-900"
               }`}
             >
@@ -105,7 +105,7 @@ export function StudentPerformanceOverview() {
                     className="w-8 sm:w-10 rounded-t-lg bg-brand-orange group-hover:bg-brand-orange/90 transition-all duration-300 relative shadow-2xs"
                     style={{ height: `${(d.score / 100) * 100}%` }}
                   >
-                    <span className="absolute -top-6 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity bg-zinc-900 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-md pointer-events-none whitespace-nowrap shadow-sm">
+                    <span className="absolute -top-6 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity bg-[#243B53] text-white text-[10px] font-bold px-1.5 py-0.5 rounded-md pointer-events-none whitespace-nowrap shadow-sm">
                       {d.score}%
                     </span>
                   </div>

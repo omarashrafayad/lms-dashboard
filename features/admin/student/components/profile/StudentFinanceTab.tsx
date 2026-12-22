@@ -68,13 +68,24 @@ export function StudentFinanceTab({
   const refunds = financeData?.refunds || []
   const bookings = financeData?.bookings
 
-  const netPaid = totals?.netPaidAmount ?? finance?.totalSpent ?? 0
+  const netPaid = totals?.netPaidAmount ?? 0
   const collected = totals?.collectedAmount ?? 0
   const discounts = totals?.discountAmount ?? 0
   const awaitingReview = totals?.awaitingReviewAmount ?? 0
   const awaitingReviewCount = totals?.awaitingReviewCount ?? 0
   const refundedAmount = totals?.refundedAmount ?? 0
   const refundedCount = totals?.refundedCount ?? 0
+
+  const hasAnyFinanceData =
+    Boolean(financeData) &&
+    (payments.length > 0 ||
+      subscriptions.length > 0 ||
+      refunds.length > 0 ||
+      netPaid > 0 ||
+      collected > 0 ||
+      awaitingReviewCount > 0 ||
+      refundedCount > 0 ||
+      Boolean(bookings && bookings.bookedCount > 0))
 
   if (isLoading) {
     return (
@@ -85,7 +96,31 @@ export function StudentFinanceTab({
   }
 
   if (isError) {
-    return <GlobalError />
+    return (
+      <div className="bg-white rounded-2xl border border-zinc-200/80 p-10 text-center flex flex-col items-center gap-2.5 shadow-2xs">
+        <div className="size-12 rounded-2xl bg-[#243B53]/10 text-[#243B53] flex items-center justify-center">
+          <DollarSign className="size-5" />
+        </div>
+        <h4 className="text-sm font-bold text-[#243B53]">No Financial Data Available</h4>
+        <p className="text-xs text-zinc-500 max-w-md">
+          No billing records or finance details were returned from the server for this student.
+        </p>
+      </div>
+    )
+  }
+
+  if (!hasAnyFinanceData) {
+    return (
+      <div className="bg-white rounded-2xl border border-zinc-200/80 p-12 text-center flex flex-col items-center gap-3 shadow-2xs">
+        <div className="size-12 rounded-2xl bg-[#243B53]/10 text-[#243B53] flex items-center justify-center">
+          <CreditCard className="size-5" />
+        </div>
+        <h4 className="text-sm font-bold text-[#243B53]">No Financial Records Found</h4>
+        <p className="text-xs text-zinc-500 max-w-md">
+          This student currently has no payments, billing subscriptions, or refund transactions recorded.
+        </p>
+      </div>
+    )
   }
 
   return (

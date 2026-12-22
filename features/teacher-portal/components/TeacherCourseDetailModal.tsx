@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 import * as React from "react"
 import {
@@ -122,21 +122,21 @@ export function TeacherCourseDetailModal({
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-xs animate-in fade-in duration-200">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#1E3A54]/70 backdrop-blur-xs animate-in fade-in duration-200">
       <div className="relative w-full max-w-4xl bg-white rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[92vh]">
         {/* Course Header Banner */}
-        <div className="relative h-44 w-full bg-zinc-950 overflow-hidden shrink-0">
+        <div className="relative h-44 w-full bg-[#243B53] overflow-hidden shrink-0">
           <img
             src={course.thumbnail}
             alt={course.title}
             className="w-full h-full object-cover opacity-50"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#1E3A54]/85 via-[#243B53]/40 to-transparent" />
 
           <button
             type="button"
             onClick={onClose}
-            className="absolute top-4 right-4 size-9 rounded-full bg-black/60 text-white hover:bg-black/80 flex items-center justify-center backdrop-blur-xs cursor-pointer z-10"
+            className="absolute top-4 right-4 size-9 rounded-full bg-[#243B53]/65 text-white hover:bg-[#1E3A54]/80 flex items-center justify-center backdrop-blur-xs cursor-pointer z-10"
           >
             <X className="size-4" />
           </button>
@@ -193,7 +193,7 @@ export function TeacherCourseDetailModal({
               <div className="flex items-center justify-between">
                 <div>
                   <h3 className="font-bold text-sm text-zinc-900">
-                    Syllabus Hierarchy (Unit → Chapter → Lesson)
+                    Syllabus Hierarchy (Unit â†’ Chapter â†’ Lesson)
                   </h3>
                   <p className="text-xs text-zinc-400">
                     Organize your educational content modules, reorder lectures, and publish lessons

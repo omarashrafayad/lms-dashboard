@@ -274,7 +274,7 @@ export function ProfileSettingsTab({
             <Button
               type="submit"
               disabled={isUpdatingPassword}
-              className="h-9 px-4 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white text-xs font-semibold shadow-2xs cursor-pointer gap-2"
+              className="h-9 px-4 rounded-xl bg-[#243B53] hover:bg-[#1E3348] text-white text-xs font-semibold shadow-2xs cursor-pointer gap-2"
             >
               <CheckCircle2 className="size-3.5 text-emerald-400" />
               <span>{isUpdatingPassword ? "Updating..." : "Update Password"}</span>

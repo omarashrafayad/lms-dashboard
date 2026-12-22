@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 import * as React from "react"
 import Link from "next/link"
@@ -19,7 +19,7 @@ import { cn } from "@/lib/utils"
 import { useParentChildren, useParentFinance } from "../hooks/useParentPortal"
 
 function formatDate(iso?: string | null) {
-  if (!iso) return "—"
+  if (!iso) return "â€”"
   try {
     return new Date(iso).toLocaleDateString("en-US", {
       month: "short",
@@ -119,7 +119,7 @@ export function ParentFinanceView() {
             className={cn(
               "px-3.5 py-1.5 rounded-xl text-xs font-bold border transition-all cursor-pointer",
               !selectedStudentId
-                ? "bg-zinc-900 text-white border-zinc-900"
+                ? "bg-[#243B53] text-white border-[#243B53]"
                 : "bg-white text-zinc-600 border-zinc-200 hover:border-brand-orange"
             )}
           >
@@ -144,7 +144,7 @@ export function ParentFinanceView() {
       )}
 
       {/* Financial Overview Hero Card */}
-      <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-zinc-900 via-zinc-900 to-amber-950 p-6 md:p-8 text-white shadow-lg">
+      <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#243B53] via-[#2B4662] to-[#1E3A54] p-6 md:p-8 text-white shadow-lg">
         <div className="absolute -right-14 -top-14 size-64 rounded-full bg-brand-orange/15 blur-3xl pointer-events-none" />
 
         <div className="relative z-10 flex flex-col gap-6">
@@ -242,7 +242,7 @@ export function ParentFinanceView() {
           className={cn(
             "inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer",
             activeTab === "invoices"
-              ? "bg-zinc-900 text-white shadow-xs"
+              ? "bg-[#243B53] text-white shadow-xs"
               : "text-zinc-500 hover:text-zinc-900"
           )}
         >
@@ -255,7 +255,7 @@ export function ParentFinanceView() {
           className={cn(
             "inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer",
             activeTab === "payments"
-              ? "bg-zinc-900 text-white shadow-xs"
+              ? "bg-[#243B53] text-white shadow-xs"
               : "text-zinc-500 hover:text-zinc-900"
           )}
         >
@@ -387,7 +387,7 @@ export function ParentFinanceView() {
                           payment.reference ? `Ref: ${payment.reference}` : null,
                         ]
                           .filter(Boolean)
-                          .join(" • ")}
+                          .join(" â€¢ ")}
                       </span>
                     </div>
                   </div>

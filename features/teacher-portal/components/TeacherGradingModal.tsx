@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 import React, { useState } from "react"
 import {
@@ -63,7 +63,7 @@ export function TeacherGradingModal({
   ]
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-in fade-in duration-200">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#243B53]/65 backdrop-blur-sm animate-in fade-in duration-200">
       <div className="bg-card w-full max-w-4xl max-h-[90vh] flex flex-col rounded-2xl shadow-2xl border border-border overflow-hidden">
         {/* Header */}
         <div className="p-6 border-b border-border bg-gradient-to-r from-card to-accent/10 flex items-start justify-between">
@@ -77,7 +77,7 @@ export function TeacherGradingModal({
             <h2 className="text-xl font-bold text-foreground mt-2">{submission.assessmentTitle}</h2>
             <div className="flex items-center gap-3 mt-2 text-xs text-muted-foreground">
               <span>Submitted: {submission.submittedAt}</span>
-              <span>•</span>
+              <span>â€¢</span>
               <span className="text-amber-600 dark:text-amber-400 font-medium">
                 Waiting {submission.waitingTime}
               </span>

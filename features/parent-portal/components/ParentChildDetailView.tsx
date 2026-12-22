@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 import * as React from "react"
 import Link from "next/link"
@@ -25,7 +25,7 @@ interface ParentChildDetailViewProps {
 }
 
 function formatDate(iso?: string | null) {
-  if (!iso) return "—"
+  if (!iso) return "â€”"
   try {
     return new Date(iso).toLocaleDateString("en-US", {
       month: "short",
@@ -106,7 +106,7 @@ export function ParentChildDetailView({ childId }: ParentChildDetailViewProps) {
     details.overallAveragePercent !== null &&
     details.overallAveragePercent !== undefined
       ? `${Number(details.overallAveragePercent).toFixed(1)}%`
-      : "—"
+      : "â€”"
 
   return (
     <div className="flex flex-col gap-7">
@@ -123,7 +123,7 @@ export function ParentChildDetailView({ childId }: ParentChildDetailViewProps) {
         <div className="flex items-center gap-2">
           <Link
             href="/parent/exams"
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white text-xs font-bold transition-all"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#243B53] hover:bg-[#1E3348] text-white text-xs font-bold transition-all"
           >
             <FileCheck className="size-4" />
             <span>Exam Results</span>
@@ -132,12 +132,12 @@ export function ParentChildDetailView({ childId }: ParentChildDetailViewProps) {
       </div>
 
       {/* Child Profile Hero Header */}
-      <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-zinc-900 via-zinc-900 to-amber-950 p-6 md:p-8 text-white shadow-lg">
+      <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#243B53] via-[#2B4662] to-[#1E3A54] p-6 md:p-8 text-white shadow-lg">
         <div className="absolute -right-14 -top-14 size-64 rounded-full bg-brand-orange/15 blur-3xl pointer-events-none" />
 
         <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="flex items-center gap-5">
-            <div className="size-20 rounded-2xl overflow-hidden border-2 border-brand-orange shadow-md shrink-0 bg-zinc-800 flex items-center justify-center">
+            <div className="size-20 rounded-2xl overflow-hidden border-2 border-brand-orange shadow-md shrink-0 bg-[#2F4B68] flex items-center justify-center">
               {child.profilePhotoUrl ? (
                 <img
                   src={child.profilePhotoUrl}
@@ -175,7 +175,7 @@ export function ParentChildDetailView({ childId }: ParentChildDetailViewProps) {
               <p className="text-xs text-zinc-300">
                 {[child.grade, child.educationSystem, child.email]
                   .filter(Boolean)
-                  .join(" • ") || "Enrolled Student"}
+                  .join(" â€¢ ") || "Enrolled Student"}
               </p>
             </div>
           </div>
@@ -263,7 +263,7 @@ export function ParentChildDetailView({ childId }: ParentChildDetailViewProps) {
                       <span className="text-2xl font-extrabold text-zinc-900">
                         {subject.score !== null && subject.score !== undefined
                           ? subject.score
-                          : "—"}
+                          : "â€”"}
                       </span>
                       <span className="text-xs font-semibold text-zinc-400">
                         {" "}
@@ -333,7 +333,7 @@ export function ParentChildDetailView({ childId }: ParentChildDetailViewProps) {
                 >
                   <div className="flex flex-col gap-0.5 min-w-0">
                     <span className="text-[11px] font-bold text-brand-orange truncate">
-                      {res.subjectName || res.subjects?.join(", ") || "Exam"} •{" "}
+                      {res.subjectName || res.subjects?.join(", ") || "Exam"} â€¢{" "}
                       {formatDate(res.completedAt)}
                     </span>
                     <h4 className="text-sm font-extrabold text-zinc-900 truncate group-hover:text-brand-orange transition-colors">
@@ -385,7 +385,7 @@ export function ParentChildDetailView({ childId }: ParentChildDetailViewProps) {
                 >
                   <div className="flex flex-col gap-0.5 min-w-0">
                     <span className="text-[11px] font-bold text-amber-700 truncate">
-                      {ex.subjectName || ex.subjects?.join(", ") || "Exam"} •{" "}
+                      {ex.subjectName || ex.subjects?.join(", ") || "Exam"} â€¢{" "}
                       {formatDate(ex.startsAt)}
                     </span>
                     <h4 className="text-sm font-extrabold text-zinc-900 truncate">

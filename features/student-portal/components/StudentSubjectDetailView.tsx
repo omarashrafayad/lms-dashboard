@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 import * as React from "react"
 import Link from "next/link"
@@ -111,7 +111,7 @@ export function StudentSubjectDetailView({ subjectId }: StudentSubjectDetailView
         title={subject?.name || "Subject Curriculum"}
         description={
           subject
-            ? `${subject.educationStageName} • ${subject.gradeName} • ${subject.term}`
+            ? `${subject.educationStageName} â€¢ ${subject.gradeName} â€¢ ${subject.term}`
             : "Navigate sequentially through Chapters, Units, and Lessons"
         }
       />
@@ -121,7 +121,7 @@ export function StudentSubjectDetailView({ subjectId }: StudentSubjectDetailView
         <div className="flex flex-wrap items-center justify-between gap-3">
           <Link
             href="/student/subjects"
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white text-xs font-bold transition-colors"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#243B53] hover:bg-[#1E3348] text-white text-xs font-bold transition-colors"
           >
             <ChevronLeft className="size-4" />
             <span>Back to My Subjects</span>
@@ -135,7 +135,7 @@ export function StudentSubjectDetailView({ subjectId }: StudentSubjectDetailView
               className={`px-3 py-1.5 rounded-xl font-bold transition-all cursor-pointer ${
                 currentStage === "chapters"
                   ? "bg-brand-orange text-white shadow-2xs"
-                  : "bg-zinc-800 text-white hover:bg-zinc-700"
+                  : "bg-[#2F4B68] text-white hover:bg-zinc-700"
               }`}
             >
               1. Chapters
@@ -150,7 +150,7 @@ export function StudentSubjectDetailView({ subjectId }: StudentSubjectDetailView
                   className={`px-3 py-1.5 rounded-xl font-bold transition-all cursor-pointer ${
                     currentStage === "units"
                       ? "bg-brand-orange text-white shadow-2xs"
-                      : "bg-zinc-800 text-white hover:bg-zinc-700"
+                      : "bg-[#2F4B68] text-white hover:bg-zinc-700"
                   }`}
                 >
                   2. {activeChapter?.name || "Units"}
@@ -217,7 +217,7 @@ export function StudentSubjectDetailView({ subjectId }: StudentSubjectDetailView
                         </span>
                       </div>
                       <p className="text-xs text-zinc-500">
-                        {subject.educationStageName} • {subject.gradeName} •{" "}
+                        {subject.educationStageName} â€¢ {subject.gradeName} â€¢{" "}
                         {subject.educationSystemName}
                       </p>
                     </div>
@@ -341,7 +341,7 @@ export function StudentSubjectDetailView({ subjectId }: StudentSubjectDetailView
                               Chapter {chapter.order || idx + 1}
                             </span>
                             <span className="text-[11px] font-semibold text-zinc-500">
-                              {chapter.unitCount} Units • {chapter.lessonCount} Lessons
+                              {chapter.unitCount} Units â€¢ {chapter.lessonCount} Lessons
                             </span>
                           </div>
 
@@ -389,7 +389,7 @@ export function StudentSubjectDetailView({ subjectId }: StudentSubjectDetailView
                   <button
                     type="button"
                     onClick={goToChapters}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white text-xs font-bold cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#243B53] hover:bg-[#1E3348] text-white text-xs font-bold cursor-pointer"
                   >
                     <ChevronLeft className="size-4" />
                     <span>All Chapters</span>
@@ -469,7 +469,7 @@ export function StudentSubjectDetailView({ subjectId }: StudentSubjectDetailView
                   <button
                     type="button"
                     onClick={() => goToUnits(chapterId)}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white text-xs font-bold cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#243B53] hover:bg-[#1E3348] text-white text-xs font-bold cursor-pointer"
                   >
                     <ChevronLeft className="size-4" />
                     <span>Back to Units</span>

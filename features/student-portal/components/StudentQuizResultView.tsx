@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 import * as React from "react"
 import { useRouter, useSearchParams } from "next/navigation"
@@ -162,7 +162,7 @@ export function StudentQuizResultView({ quizId }: StudentQuizResultViewProps) {
         title={attempt?.title || quiz?.title || "Quiz Result"}
         description={
           attempt?.groupName
-            ? `${attempt.groupName} • Detailed Evaluation & Answer Review`
+            ? `${attempt.groupName} â€¢ Detailed Evaluation & Answer Review`
             : "Your quiz score breakdown and answer explanations"
         }
       />
@@ -173,7 +173,7 @@ export function StudentQuizResultView({ quizId }: StudentQuizResultViewProps) {
           <button
             type="button"
             onClick={() => router.push(backToLessonHref)}
-            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white text-xs font-bold transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#243B53] hover:bg-[#1E3348] text-white text-xs font-bold transition-colors cursor-pointer"
           >
             <ChevronLeft className="size-4" />
             <span>Back to Lesson</span>
@@ -296,9 +296,9 @@ export function StudentQuizResultView({ quizId }: StudentQuizResultViewProps) {
 
                   <span className="text-xs text-white/85 flex flex-wrap items-center gap-2">
                     <span>{attempt.groupName}</span>
-                    <span>•</span>
+                    <span>â€¢</span>
                     <span>Passing Score: {attempt.passingScore}%</span>
-                    <span>•</span>
+                    <span>â€¢</span>
                     <span className="inline-flex items-center gap-1">
                       <Clock className="size-3" />
                       {formatTimeSpent(attempt.timeSpentSeconds)}
@@ -311,7 +311,7 @@ export function StudentQuizResultView({ quizId }: StudentQuizResultViewProps) {
                 initial={{ opacity: 0, scale: 0.8 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ delay: 0.2, type: "spring", stiffness: 200 }}
-                className="relative z-10 flex items-center gap-6 bg-black/20 px-6 py-4 rounded-2xl border border-white/15 backdrop-blur-xs shrink-0"
+                className="relative z-10 flex items-center gap-6 bg-[#1E3A54]/30 px-6 py-4 rounded-2xl border border-white/15 backdrop-blur-xs shrink-0"
               >
                 <div className="text-center">
                   <span className="text-xs text-white/75 block">Your Score</span>
@@ -347,9 +347,9 @@ export function StudentQuizResultView({ quizId }: StudentQuizResultViewProps) {
                   <span className="font-bold text-zinc-800">
                     {resultData.placement.subject.name}
                   </span>
-                  <span>•</span>
+                  <span>â€¢</span>
                   <span>{resultData.placement.chapter.name}</span>
-                  <span>•</span>
+                  <span>â€¢</span>
                   <span>{resultData.placement.unit.name}</span>
                 </div>
               ) : (
@@ -361,7 +361,7 @@ export function StudentQuizResultView({ quizId }: StudentQuizResultViewProps) {
                   <button
                     type="button"
                     onClick={() => router.push(quizRunnerHref)}
-                    className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white text-xs font-bold cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#243B53] hover:bg-[#1E3348] text-white text-xs font-bold cursor-pointer"
                   >
                     <RotateCcw className="size-3.5" />
                     <span>Retake Group</span>

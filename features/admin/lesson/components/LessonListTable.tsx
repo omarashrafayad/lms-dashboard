@@ -28,7 +28,7 @@ export function LessonListTable({ data, onDeleteLesson }: LessonListTableProps) 
           >
             {/* Thumbnail Box */}
             <div className="relative w-12 h-9 rounded-lg bg-zinc-800 flex items-center justify-center overflow-hidden shrink-0 shadow-2xs border border-zinc-700/20">
-              <div className="absolute inset-0 bg-gradient-to-tr from-zinc-900 via-zinc-800 to-zinc-700 opacity-90" />
+              <div className="absolute inset-0 bg-gradient-to-tr from-[#243B53] via-[#1E3348] to-[#334E68] opacity-90" />
               <Play className="size-3.5 text-white/80 fill-white/80 relative z-10" />
             </div>
 

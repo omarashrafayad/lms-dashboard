@@ -260,7 +260,7 @@ export function ParentChildrenView() {
                   <Link
                     href={`/parent/children/${child.studentId}`}
                     onClick={() => setSelectedChildId(child.studentId)}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-zinc-900 hover:bg-brand-orange text-white text-[11px] font-bold transition-colors"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[#243B53] hover:bg-[#F59E0B] text-white text-[11px] font-bold transition-colors"
                   >
                     <span>Details</span>
                     <ArrowRight className="size-3.5" />

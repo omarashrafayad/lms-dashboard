@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 import * as React from "react"
 import { useRouter } from "next/navigation"
@@ -138,7 +138,7 @@ export function StudentCoursesView() {
               className="flex flex-col justify-between rounded-3xl bg-white border border-zinc-200/80 shadow-2xs hover:shadow-lg hover:border-brand-orange/70 transition-all duration-200 overflow-hidden group"
             >
               {/* Thumbnail Header */}
-              <div className="relative h-44 w-full overflow-hidden bg-gradient-to-br from-zinc-900 via-zinc-800 to-amber-950">
+              <div className="relative h-44 w-full overflow-hidden bg-gradient-to-br from-[#243B53] via-[#2B4662] to-[#1E3A54]">
                 {course.coverImageUrl ? (
                   <img
                     src={course.coverImageUrl}
@@ -150,7 +150,7 @@ export function StudentCoursesView() {
                     <GraduationCap className="size-20 text-amber-300" />
                   </div>
                 )}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#1E3A54]/85 via-[#243B53]/35 to-transparent" />
 
                 <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between gap-2">
                   <span className="px-2.5 py-1 rounded-full text-[10px] font-bold bg-white/95 backdrop-blur-xs text-zinc-900 shadow-2xs truncate max-w-[140px]">
@@ -256,7 +256,7 @@ export function StudentCoursesView() {
               type="button"
               onClick={() => setPage((p) => Math.max(1, p - 1))}
               disabled={page <= 1}
-              className="flex items-center gap-1 px-3.5 py-2 rounded-xl bg-zinc-900 text-white text-xs font-bold hover:bg-zinc-800 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+              className="flex items-center gap-1 px-3.5 py-2 rounded-xl bg-[#243B53] text-white text-xs font-bold hover:bg-[#1E3348] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
             >
               <ChevronLeft className="size-3.5" />
               <span>Previous</span>

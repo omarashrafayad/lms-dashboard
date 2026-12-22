@@ -4,19 +4,23 @@ import {
   ApiSubject,
   ApiTeachingLevel,
   TeacherQueryParams,
+  TeachersPaginatedResponse,
   TeacherDuesReport,
   TeacherDuesParams,
 } from "../types/teacher.types"
-import { PaginatedResponse, normalizePaginatedResponse } from "@/types/pagination"
+import { normalizePaginatedResponse } from "@/types/pagination"
 
 export const getTeachers = async (
   params: TeacherQueryParams = {}
-): Promise<PaginatedResponse<ApiTeacher>> => {
+): Promise<TeachersPaginatedResponse> => {
   const queryParams: Record<string, any> = {}
   if (params.page !== undefined) queryParams.page = params.page
   if (params.pageSize !== undefined) queryParams.pageSize = params.pageSize
   if (params.search && params.search.trim()) queryParams.search = params.search.trim()
   if (params.subject && params.subject !== "all") queryParams.subject = params.subject
+  if (params.academicStageId && params.academicStageId !== "all") {
+    queryParams.academicStageId = params.academicStageId
+  }
   if (params.status && params.status !== "all") queryParams.status = params.status
   if (params.availability && params.availability !== "all") queryParams.availability = params.availability
 
@@ -24,7 +28,18 @@ export const getTeachers = async (
     params: Object.keys(queryParams).length > 0 ? queryParams : undefined,
   })
 
-  return normalizePaginatedResponse<ApiTeacher>(res.data, params.page, params.pageSize)
+  const raw = res.data?.data ?? res.data ?? {}
+  const normalized = normalizePaginatedResponse<ApiTeacher>(res.data, params.page, params.pageSize)
+
+  return {
+    ...normalized,
+    totalTeachers:
+      typeof raw.totalTeachers === "number" ? raw.totalTeachers : normalized.totalCount,
+    activeTeachers:
+      typeof raw.activeTeachers === "number" ? raw.activeTeachers : 0,
+    upcomingSessions:
+      typeof raw.upcomingSessions === "number" ? raw.upcomingSessions : 0,
+  }
 }
 
 export const getTeacherById = async (teacherId: string): Promise<ApiTeacher> => {

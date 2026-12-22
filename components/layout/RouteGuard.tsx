@@ -14,6 +14,10 @@ export function RouteGuard({ children }: { children: React.ReactNode }) {
   const router = useRouter()
   const { can, isLoading } = usePermissions()
   const role = useAuthStore((s) => s.role)
+  const token = useAuthStore((s) => s.token)
+  const hasActiveSession = Boolean(
+    token && token !== "null" && token !== "undefined" && token !== "demo-jwt-token"
+  )
   const [mounted, setMounted] = React.useState(false)
 
   // Unconditionally evaluate route rule BEFORE any conditional returns to obey Rules of Hooks
@@ -22,6 +26,23 @@ export function RouteGuard({ children }: { children: React.ReactNode }) {
   React.useEffect(() => {
     setMounted(true)
   }, [])
+
+  // If mounted on a protected dashboard route with no active session token, redirect to /login
+  React.useEffect(() => {
+    if (!mounted || hasActiveSession) return
+    const timer = window.setTimeout(() => {
+      const latestToken = useAuthStore.getState().token
+      const stillNoSession =
+        !latestToken ||
+        latestToken === "null" ||
+        latestToken === "undefined" ||
+        latestToken === "demo-jwt-token"
+      if (stillNoSession) {
+        router.replace("/login")
+      }
+    }, 350)
+    return () => window.clearTimeout(timer)
+  }, [mounted, hasActiveSession, router])
 
   // Auto-redirect to student, teacher/instructor, or parent dashboard if visiting / or /overview
   React.useEffect(() => {
@@ -74,6 +95,21 @@ export function RouteGuard({ children }: { children: React.ReactNode }) {
           <div className="size-10 rounded-full border-2 border-brand-orange/30 border-t-brand-orange animate-spin" />
           <p className="text-xs font-medium text-zinc-400 animate-pulse">
             Verifying permissions...
+          </p>
+        </div>
+      </div>
+    )
+  }
+
+  // If the user has no valid session token (e.g. expired/foreign cookie cleared),
+  // redirect cleanly to /login instead of showing a misleading 403 Access Denied screen.
+  if (!hasActiveSession) {
+    return (
+      <div className="flex-1 flex flex-col items-center justify-center min-h-[60vh] p-8">
+        <div className="flex flex-col items-center gap-3">
+          <div className="size-10 rounded-full border-2 border-brand-orange/30 border-t-brand-orange animate-spin" />
+          <p className="text-xs font-medium text-zinc-400 animate-pulse">
+            Session expired. Redirecting to login...
           </p>
         </div>
       </div>

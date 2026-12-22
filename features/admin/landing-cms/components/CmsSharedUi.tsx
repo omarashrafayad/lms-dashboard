@@ -274,7 +274,7 @@ export function StringListEditor({
         <button
           type="button"
           onClick={handleAdd}
-          className="inline-flex items-center gap-1 px-3.5 py-2 rounded-xl bg-zinc-900 hover:bg-brand-orange text-white text-xs font-bold cursor-pointer"
+          className="inline-flex items-center gap-1 px-3.5 py-2 rounded-xl bg-[#243B53] hover:bg-brand-orange text-white text-xs font-bold cursor-pointer"
         >
           <Plus className="size-3.5" />
           <span>Add</span>

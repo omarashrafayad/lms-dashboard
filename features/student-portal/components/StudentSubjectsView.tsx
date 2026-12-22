@@ -239,7 +239,7 @@ export function StudentSubjectsView() {
               type="button"
               onClick={() => setPage((p) => Math.max(1, p - 1))}
               disabled={page <= 1}
-              className="flex items-center gap-1 px-3.5 py-2 rounded-xl bg-zinc-900 text-white text-xs font-bold hover:bg-zinc-800 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+              className="flex items-center gap-1 px-3.5 py-2 rounded-xl bg-[#243B53] text-white text-xs font-bold hover:bg-[#1E3348] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
             >
               <ChevronLeft className="size-3.5" />
               <span>Previous</span>

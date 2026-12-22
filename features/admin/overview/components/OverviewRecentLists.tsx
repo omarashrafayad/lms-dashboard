@@ -10,12 +10,10 @@ import {
 } from "../types/overview.types"
 
 const AVATAR_COLORS = [
-  "bg-sky-100 text-sky-700",
-  "bg-purple-100 text-purple-700",
-  "bg-amber-100 text-amber-700",
-  "bg-emerald-100 text-emerald-700",
-  "bg-rose-100 text-rose-700",
-  "bg-indigo-100 text-indigo-700",
+  "bg-[#243B53] text-[#FFB543]",
+  "bg-amber-100 text-[#B45309]",
+  "bg-[#243B53]/12 text-[#243B53]",
+  "bg-teal-50 text-[#0D9488]",
 ]
 
 function getAvatarInitials(name?: string | null, fallback = "U"): string {
@@ -53,8 +51,8 @@ export function OverviewRecentLists({
         <div>
           <div className="flex items-center justify-between pb-4 border-b border-zinc-100">
             <div>
-              <h2 className="text-base font-semibold text-zinc-900 flex items-center gap-2">
-                <GraduationCap className="size-4.5 text-brand-orange" />
+              <h2 className="text-base font-bold text-[#243B53] flex items-center gap-2">
+                <GraduationCap className="size-4.5 text-[#F59E0B]" />
                 <span>Recent Students</span>
               </h2>
               <p className="text-xs text-zinc-400 mt-0.5">
@@ -161,8 +159,8 @@ export function OverviewRecentLists({
         <div>
           <div className="flex items-center justify-between pb-4 border-b border-zinc-100">
             <div>
-              <h2 className="text-base font-semibold text-zinc-900 flex items-center gap-2">
-                <Calendar className="size-4.5 text-purple-600" />
+              <h2 className="text-base font-bold text-[#243B53] flex items-center gap-2">
+                <Calendar className="size-4.5 text-[#243B53]" />
                 <span>Active Teachers</span>
               </h2>
               <p className="text-xs text-zinc-400 mt-0.5">
@@ -191,8 +189,8 @@ export function OverviewRecentLists({
                 const availabilityText = teacher.isAvailable
                   ? "Available"
                   : !teacher.isActive
-                  ? "Inactive"
-                  : "Busy / In Session"
+                    ? "Inactive"
+                    : "Busy / In Session"
 
                 return (
                   <div

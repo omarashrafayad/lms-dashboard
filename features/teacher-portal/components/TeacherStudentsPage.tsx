@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 import * as React from "react"
 import {
@@ -71,7 +71,7 @@ export function TeacherStudentsPage() {
               onClick={() => setActiveTab(tab)}
               className={`px-3 py-1.5 rounded-lg font-semibold transition-all cursor-pointer ${
                 activeTab === tab
-                  ? "bg-white text-zinc-950 shadow-2xs font-bold border border-zinc-200/60"
+                  ? "bg-white text-[#1E3348] shadow-2xs font-bold border border-zinc-200/60"
                   : "text-zinc-600 hover:text-zinc-900"
               }`}
             >
@@ -120,7 +120,7 @@ export function TeacherStudentsPage() {
         {[
           { key: "all", label: "All Students", count: MOCK_TEACHER_STUDENTS.length },
           { key: "active", label: "Active Learners", count: MOCK_TEACHER_STUDENTS.filter((s) => s.status === "active").length },
-          { key: "at_risk", label: "⚠️ Students at Risk", count: MOCK_TEACHER_STUDENTS.filter((s) => s.status === "at_risk").length },
+          { key: "at_risk", label: "âš ï¸ Students at Risk", count: MOCK_TEACHER_STUDENTS.filter((s) => s.status === "at_risk").length },
         ].map((tab) => (
           <button
             key={tab.key}

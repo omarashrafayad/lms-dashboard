@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 import React, { useState } from "react"
 import {
@@ -184,7 +184,7 @@ export function TeacherCommunicationPage() {
                     <div>
                       <div className="flex items-center gap-2">
                         <span className="font-bold text-foreground text-sm">{q.studentName}</span>
-                        <span className="text-xs text-muted-foreground">• {q.course}</span>
+                        <span className="text-xs text-muted-foreground">â€¢ {q.course}</span>
                       </div>
                       <p className="text-xs text-primary font-medium mt-0.5">Lesson: {q.lesson}</p>
                     </div>
@@ -320,7 +320,7 @@ export function TeacherCommunicationPage() {
                 </div>
                 <div>
                   <h3 className="font-bold text-foreground text-sm">{selectedStudentChat}</h3>
-                  <span className="text-[11px] text-emerald-500 font-medium">Online • Grade 12 STEM</span>
+                  <span className="text-[11px] text-emerald-500 font-medium">Online â€¢ Grade 12 STEM</span>
                 </div>
               </div>
             </div>
@@ -386,7 +386,7 @@ export function TeacherCommunicationPage() {
                   </div>
                   <h3 className="font-bold text-foreground text-sm">{disc.title}</h3>
                   <p className="text-xs text-muted-foreground">
-                    Started by <span className="text-foreground font-medium">{disc.authorName}</span> • Last activity {disc.lastActivity}
+                    Started by <span className="text-foreground font-medium">{disc.authorName}</span> â€¢ Last activity {disc.lastActivity}
                   </p>
                 </div>
 
@@ -429,7 +429,7 @@ export function TeacherCommunicationPage() {
                 <div className="pt-2 border-t border-border flex items-center justify-between text-xs text-muted-foreground">
                   <div className="flex items-center gap-4">
                     <span>{ann.recipientsCount} Students Notified</span>
-                    <span>•</span>
+                    <span>â€¢</span>
                     <span className="text-emerald-600 dark:text-emerald-400 font-medium">
                       {ann.readCount} Opened & Read
                     </span>
@@ -446,7 +446,7 @@ export function TeacherCommunicationPage() {
 
       {/* New Announcement Modal */}
       {isNewAnnouncementOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-in fade-in duration-200">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#243B53]/65 backdrop-blur-sm animate-in fade-in duration-200">
           <div className="bg-card w-full max-w-lg rounded-2xl shadow-2xl border border-border overflow-hidden">
             <div className="p-5 border-b border-border bg-accent/20 flex items-center justify-between">
               <h2 className="text-base font-bold text-foreground">Create Course Announcement</h2>
@@ -454,7 +454,7 @@ export function TeacherCommunicationPage() {
                 onClick={() => setIsNewAnnouncementOpen(false)}
                 className="p-1 rounded-lg text-muted-foreground hover:text-foreground hover:bg-accent"
               >
-                ✕
+                âœ•
               </button>
             </div>
 

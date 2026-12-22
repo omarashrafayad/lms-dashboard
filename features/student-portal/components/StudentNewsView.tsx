@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 import * as React from "react"
 import { useRouter } from "next/navigation"
@@ -124,7 +124,7 @@ export function StudentNewsView() {
               className="group rounded-3xl bg-white border border-zinc-200/80 hover:border-brand-orange shadow-2xs hover:shadow-lg transition-all overflow-hidden flex flex-col justify-between cursor-pointer"
             >
               <div>
-                <div className="relative h-44 w-full bg-gradient-to-br from-zinc-900 via-zinc-800 to-amber-950 overflow-hidden">
+                <div className="relative h-44 w-full bg-gradient-to-br from-[#243B53] via-[#2B4662] to-[#1E3A54] overflow-hidden">
                   {item.imageUrl ? (
                     <img
                       src={item.imageUrl}
@@ -136,7 +136,7 @@ export function StudentNewsView() {
                       <Newspaper className="size-16 text-amber-300" />
                     </div>
                   )}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#1E3A54]/80 via-[#243B53]/25 to-transparent" />
                   <span className="absolute bottom-3 left-4 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-bold bg-white/90 text-zinc-900">
                     <Calendar className="size-3 text-brand-orange" />
                     {formatDate(item.publishedAt || item.createdAt)}
@@ -208,7 +208,7 @@ export function StudentNewsView() {
               type="button"
               onClick={() => setPage((p) => Math.max(1, p - 1))}
               disabled={page <= 1}
-              className="flex items-center gap-1 px-3.5 py-2 rounded-xl bg-zinc-900 text-white text-xs font-bold hover:bg-zinc-800 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+              className="flex items-center gap-1 px-3.5 py-2 rounded-xl bg-[#243B53] text-white text-xs font-bold hover:bg-[#1E3348] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
             >
               <ChevronLeft className="size-3.5" />
               <span>Previous</span>

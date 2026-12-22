@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 import * as React from "react"
 import Link from "next/link"
@@ -51,7 +51,7 @@ export function TeacherSessionsPage() {
   }, [sessions, statusFilter])
 
   const formatDateTime = (iso?: string) => {
-    if (!iso) return { date: "—", time: "—" }
+    if (!iso) return { date: "â€”", time: "â€”" }
     try {
       const d = new Date(iso)
       return {
@@ -66,7 +66,7 @@ export function TeacherSessionsPage() {
         }),
       }
     } catch {
-      return { date: "Scheduled", time: "—" }
+      return { date: "Scheduled", time: "â€”" }
     }
   }
 
@@ -111,7 +111,7 @@ export function TeacherSessionsPage() {
               className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                 isActive
                   ? "bg-brand-orange text-white shadow-2xs"
-                  : "bg-zinc-800/80 text-white hover:bg-zinc-900"
+                  : "bg-[#243B53]/90 text-white hover:bg-[#243B53]"
               }`}
             >
               <span>{tab.label}</span>
@@ -210,7 +210,7 @@ export function TeacherSessionsPage() {
                         {session.studentCount > 0 && ` (${session.studentCount})`}
                       </span>
                       <span className="px-2.5 py-0.5 rounded-lg bg-amber-100 text-amber-900 font-bold text-[11px]">
-                        {session.durationMinutes} mins • {session.sessionType}
+                        {session.durationMinutes} mins â€¢ {session.sessionType}
                       </span>
                     </div>
 
@@ -232,7 +232,7 @@ export function TeacherSessionsPage() {
                   <button
                     type="button"
                     onClick={() => setSelectedSession(session)}
-                    className="flex-1 flex items-center justify-center gap-1.5 py-2.5 px-4 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white font-bold text-xs transition-colors cursor-pointer"
+                    className="flex-1 flex items-center justify-center gap-1.5 py-2.5 px-4 rounded-xl bg-[#243B53] hover:bg-[#1E3348] text-white font-bold text-xs transition-colors cursor-pointer"
                   >
                     <Info className="size-3.5" />
                     <span>Details</span>
@@ -290,7 +290,7 @@ export function TeacherSessionsPage() {
               type="button"
               onClick={() => setPage((p) => Math.max(1, p - 1))}
               disabled={page <= 1}
-              className="flex items-center gap-1 px-3.5 py-2 rounded-xl bg-zinc-900 text-white text-xs font-bold hover:bg-zinc-800 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+              className="flex items-center gap-1 px-3.5 py-2 rounded-xl bg-[#243B53] text-white text-xs font-bold hover:bg-[#1E3348] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
             >
               <ChevronLeft className="size-3.5" />
               <span>Previous</span>
@@ -311,7 +311,7 @@ export function TeacherSessionsPage() {
 
       {/* Session Detail Modal */}
       {selectedSession && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-xs animate-in fade-in duration-200">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#1E3A54]/65 backdrop-blur-xs animate-in fade-in duration-200">
           <div className="relative w-full max-w-lg bg-white rounded-3xl shadow-2xl p-6 flex flex-col gap-5 border border-zinc-200">
             <div className="flex items-center justify-between border-b border-zinc-100 pb-3">
               <div className="flex items-center gap-2.5">
@@ -325,7 +325,7 @@ export function TeacherSessionsPage() {
               <button
                 type="button"
                 onClick={() => setSelectedSession(null)}
-                className="size-8 rounded-full bg-zinc-900 hover:bg-zinc-800 text-white flex items-center justify-center cursor-pointer"
+                className="size-8 rounded-full bg-[#243B53] hover:bg-[#1E3348] text-white flex items-center justify-center cursor-pointer"
               >
                 <X className="size-4" />
               </button>
@@ -343,7 +343,7 @@ export function TeacherSessionsPage() {
                   <BookOpen className="size-3.5" /> Subject / Course
                 </span>
                 <span className="font-bold text-zinc-900">
-                  {selectedSession.subjectName || selectedSession.courseName || "—"}
+                  {selectedSession.subjectName || selectedSession.courseName || "â€”"}
                 </span>
               </div>
               <div className="flex justify-between p-3 rounded-xl bg-zinc-50">
@@ -357,7 +357,7 @@ export function TeacherSessionsPage() {
               <div className="flex justify-between p-3 rounded-xl bg-zinc-50">
                 <span className="text-zinc-500">Type & Duration</span>
                 <span className="font-bold text-zinc-900">
-                  {selectedSession.sessionType} • {selectedSession.durationMinutes} mins
+                  {selectedSession.sessionType} â€¢ {selectedSession.durationMinutes} mins
                 </span>
               </div>
               <div className="flex justify-between p-3 rounded-xl bg-zinc-50">
@@ -372,7 +372,7 @@ export function TeacherSessionsPage() {
               <button
                 type="button"
                 onClick={() => setSelectedSession(null)}
-                className="flex-1 py-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white font-bold text-xs cursor-pointer"
+                className="flex-1 py-2.5 rounded-xl bg-[#243B53] hover:bg-[#1E3348] text-white font-bold text-xs cursor-pointer"
               >
                 Close
               </button>

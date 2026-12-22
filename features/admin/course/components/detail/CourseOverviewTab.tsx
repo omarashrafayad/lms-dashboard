@@ -12,33 +12,33 @@ export function CourseOverviewTab({ course }: CourseOverviewTabProps) {
   const statsList = [
     {
       label: "Total lessons",
-      value: course.stats?.totalLessons ?? 7,
+      value: course.stats?.totalLessons ?? 0,
       icon: BookOpen,
-      iconBg: "bg-[#F3E8FF] text-[#7E22CE]",
+      iconBg: "bg-[#243B53]/10 text-[#243B53]",
     },
     {
       label: "Total videos",
-      value: course.stats?.totalVideos ?? 21,
+      value: course.stats?.totalVideos ?? 0,
       icon: Video,
-      iconBg: "bg-[#E0F2FE] text-[#0284C7]",
+      iconBg: "bg-amber-50 text-[#D97706]",
     },
     {
       label: "Estimated duration",
-      value: course.stats?.estimatedDuration ?? (course.duration || "14h"),
+      value: course.stats?.estimatedDuration ?? (course.duration || "—"),
       icon: Clock,
-      iconBg: "bg-[#FEF9C3] text-[#CA8A04]",
+      iconBg: "bg-[#243B53]/10 text-[#243B53]",
     },
     {
       label: "Total students",
-      value: course.stats?.totalStudents ?? 325,
+      value: course.stats?.totalStudents ?? 0,
       icon: Users,
-      iconBg: "bg-[#FFEDD5] text-[#EA580C]",
+      iconBg: "bg-amber-50 text-[#D97706]",
     },
     {
       label: "Completion rate",
-      value: course.stats?.completionRate ?? "74%",
+      value: course.stats?.completionRate ?? "0%",
       icon: Target,
-      iconBg: "bg-[#F3E8FF] text-[#9333EA]",
+      iconBg: "bg-[#243B53]/10 text-[#243B53]",
     },
   ]
 
@@ -48,7 +48,7 @@ export function CourseOverviewTab({ course }: CourseOverviewTabProps) {
       <div className="lg:col-span-2 flex flex-col gap-6">
         {/* Card 1: Course Information */}
         <div className="bg-white rounded-2xl border border-zinc-200/80 shadow-2xs p-6 md:p-8 flex flex-col gap-5">
-          <h3 className="text-sm font-bold text-zinc-900 tracking-tight">
+          <h3 className="text-sm font-bold text-[#243B53] tracking-tight">
             Course Information
           </h3>
 
@@ -129,7 +129,7 @@ export function CourseOverviewTab({ course }: CourseOverviewTabProps) {
 
         {/* Card 2: Description */}
         <div className="bg-white rounded-2xl border border-zinc-200/80 shadow-2xs p-6 md:p-8 flex flex-col gap-3">
-          <h3 className="text-sm font-bold text-zinc-900 tracking-tight">
+          <h3 className="text-sm font-bold text-[#243B53] tracking-tight">
             Description
           </h3>
           <p className="text-xs text-zinc-600 font-normal leading-relaxed">
@@ -139,7 +139,7 @@ export function CourseOverviewTab({ course }: CourseOverviewTabProps) {
 
         {/* Card 3: Course Specifications & Requirements */}
         <div className="bg-white rounded-2xl border border-zinc-200/80 shadow-2xs p-6 md:p-8 flex flex-col gap-5">
-          <h3 className="text-sm font-bold text-zinc-900 tracking-tight">
+          <h3 className="text-sm font-bold text-[#243B53] tracking-tight">
             Course Specifications & Prerequisites
           </h3>
 
@@ -190,7 +190,7 @@ export function CourseOverviewTab({ course }: CourseOverviewTabProps) {
           return (
             <div
               key={idx}
-              className="bg-white rounded-2xl border border-zinc-200/80 shadow-2xs p-5 flex items-center gap-4 transition-all hover:border-zinc-300"
+              className="bg-white rounded-2xl border border-zinc-200/80 shadow-2xs p-5 flex items-center gap-4 transition-all hover:border-[#F59E0B]/45"
             >
               <div
                 className={`size-11 rounded-xl flex items-center justify-center shrink-0 ${stat.iconBg}`}
@@ -198,7 +198,7 @@ export function CourseOverviewTab({ course }: CourseOverviewTabProps) {
                 <Icon className="size-5" />
               </div>
               <div className="flex flex-col">
-                <span className="text-2xl font-bold text-zinc-900 tracking-tight leading-tight">
+                <span className="text-2xl font-extrabold text-[#243B53] tracking-tight leading-tight">
                   {stat.value}
                 </span>
                 <span className="text-xs font-medium text-zinc-400">

@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 import * as React from "react"
 import Link from "next/link"
@@ -137,11 +137,11 @@ export function StudentOverviewContent() {
   return (
     <div className="flex flex-col gap-8">
       {/* 1. Welcome Hero Banner */}
-      <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-zinc-900 via-zinc-900 to-amber-950 p-6 md:p-8 text-white shadow-lg">
+      <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#243B53] via-[#2B4662] to-[#1E3A54] p-6 md:p-8 text-white shadow-lg">
         <div className="absolute -right-16 -top-16 size-64 rounded-full bg-brand-orange/15 blur-3xl pointer-events-none" />
         <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="flex items-center gap-5">
-            <div className="size-20 rounded-2xl overflow-hidden bg-zinc-800 border-2 border-brand-orange shadow-md shrink-0 flex items-center justify-center">
+            <div className="size-20 rounded-2xl overflow-hidden bg-[#2F4B68] border-2 border-brand-orange shadow-md shrink-0 flex items-center justify-center">
               {student?.profilePhotoUrl ? (
                 <img
                   src={student.profilePhotoUrl}
@@ -196,7 +196,7 @@ export function StudentOverviewContent() {
             </Link>
             <Link
               href="/student/courses"
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white font-bold text-xs border border-white/10 transition-all"
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#2F4B68] hover:bg-[#385879] text-white font-bold text-xs border border-white/10 transition-all"
             >
               <PlayCircle className="size-4" />
               <span>My Courses</span>
@@ -242,7 +242,7 @@ export function StudentOverviewContent() {
             {banners.map((banner: StudentHomeBannerItem) => (
               <div
                 key={banner.id}
-                className="relative h-44 rounded-3xl overflow-hidden bg-zinc-900 border border-zinc-200/80 shadow-2xs group"
+                className="relative h-44 rounded-3xl overflow-hidden bg-[#243B53] border border-zinc-200/80 shadow-2xs group"
               >
                 {banner.imageUrl && (
                   <img
@@ -251,7 +251,7 @@ export function StudentOverviewContent() {
                     className="w-full h-full object-cover opacity-75 group-hover:scale-105 transition-transform duration-300"
                   />
                 )}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#1E3A54]/85 via-[#243B53]/30 to-transparent" />
                 <div className="absolute bottom-4 left-5 right-5 flex items-end justify-between gap-3 text-white">
                   <h3 className="text-base font-extrabold line-clamp-2">{banner.title}</h3>
                   {banner.linkUrl && (
@@ -289,7 +289,7 @@ export function StudentOverviewContent() {
 
           <Link
             href="/student/subjects"
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white text-xs font-bold transition-colors"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#243B53] hover:bg-[#1E3348] text-white text-xs font-bold transition-colors"
           >
             <span>View All</span>
             <ArrowRight className="size-3.5" />
@@ -317,7 +317,7 @@ export function StudentOverviewContent() {
                     {subj.name}
                   </h3>
                   <p className="text-[11px] text-zinc-500">
-                    {subj.educationStageName} • {subj.gradeName}
+                    {subj.educationStageName} â€¢ {subj.gradeName}
                   </p>
                 </div>
 
@@ -359,7 +359,7 @@ export function StudentOverviewContent() {
 
           <Link
             href="/student/courses"
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white text-xs font-bold transition-colors"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#243B53] hover:bg-[#1E3348] text-white text-xs font-bold transition-colors"
           >
             <span>All Courses</span>
             <ArrowRight className="size-3.5" />
@@ -373,7 +373,7 @@ export function StudentOverviewContent() {
                 key={course.id}
                 className="flex flex-col justify-between rounded-3xl bg-white border border-zinc-200/80 shadow-2xs hover:border-brand-orange hover:shadow-md transition-all overflow-hidden"
               >
-                <div className="relative h-36 w-full bg-gradient-to-br from-zinc-900 via-zinc-800 to-amber-950">
+                <div className="relative h-36 w-full bg-gradient-to-br from-[#243B53] via-[#2B4662] to-[#1E3A54]">
                   {course.coverImageUrl ? (
                     <img
                       src={course.coverImageUrl}
@@ -385,7 +385,7 @@ export function StudentOverviewContent() {
                       <GraduationCap className="size-16 text-amber-300" />
                     </div>
                   )}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#1E3A54]/85 via-[#243B53]/30 to-transparent" />
                   <div className="absolute top-3 left-3 flex items-center gap-2">
                     <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-white/90 text-zinc-900">
                       {course.category}
@@ -447,7 +447,7 @@ export function StudentOverviewContent() {
             </div>
             <Link
               href="/student/exams"
-              className="px-3.5 py-1.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white text-[11px] font-bold"
+              className="px-3.5 py-1.5 rounded-xl bg-[#243B53] hover:bg-[#1E3348] text-white text-[11px] font-bold"
             >
               View All
             </Link>
@@ -480,9 +480,9 @@ export function StudentOverviewContent() {
                         <span className="flex items-center gap-1">
                           <Clock className="size-3" /> {exam.durationMinutes}m
                         </span>
-                        <span>•</span>
+                        <span>â€¢</span>
                         <span>{exam.questionCount} Questions</span>
-                        <span>•</span>
+                        <span>â€¢</span>
                         <span>{exam.totalPoints} pts</span>
                       </span>
                     </div>
@@ -498,7 +498,7 @@ export function StudentOverviewContent() {
                       }
                       className={`px-4 py-2 rounded-xl text-white text-xs font-bold shrink-0 cursor-pointer ${
                         isDone
-                          ? "bg-zinc-900 hover:bg-zinc-800"
+                          ? "bg-[#243B53] hover:bg-[#1E3348]"
                           : "bg-brand-orange hover:brightness-105"
                       }`}
                     >
@@ -526,7 +526,7 @@ export function StudentOverviewContent() {
             </div>
             <Link
               href="/student/sessions"
-              className="px-3.5 py-1.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white text-[11px] font-bold"
+              className="px-3.5 py-1.5 rounded-xl bg-[#243B53] hover:bg-[#1E3348] text-white text-[11px] font-bold"
             >
               My Sessions
             </Link>
@@ -569,7 +569,7 @@ export function StudentOverviewContent() {
                           teacher.educationStage}
                       </span>
                       <span className="text-[10px] text-zinc-400">
-                        {teacher.yearsOfExperience} yrs exp •{" "}
+                        {teacher.yearsOfExperience} yrs exp â€¢{" "}
                         {teacher.sessions?.upcomingCount ?? 0} upcoming sessions
                       </span>
                     </div>
@@ -664,11 +664,11 @@ export function StudentOverviewContent() {
 
       {/* Teacher Profile Modal */}
       {selectedTeacher && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-xs animate-in fade-in duration-200">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#1E3A54]/70 backdrop-blur-xs animate-in fade-in duration-200">
           <div className="relative w-full max-w-2xl bg-white rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh] border border-zinc-200">
-            <div className="p-6 bg-zinc-900 text-white flex items-center justify-between gap-4">
+            <div className="p-6 bg-[#243B53] text-white flex items-center justify-between gap-4">
               <div className="flex items-center gap-4 min-w-0">
-                <div className="size-14 rounded-2xl bg-zinc-800 border border-brand-orange overflow-hidden flex items-center justify-center shrink-0">
+                <div className="size-14 rounded-2xl bg-[#2F4B68] border border-brand-orange overflow-hidden flex items-center justify-center shrink-0">
                   {selectedTeacher.profilePhotoUrl ? (
                     <img
                       src={selectedTeacher.profilePhotoUrl}
@@ -692,7 +692,7 @@ export function StudentOverviewContent() {
               <button
                 type="button"
                 onClick={() => setSelectedTeacher(null)}
-                className="size-8 rounded-full bg-zinc-800 hover:bg-zinc-700 text-white flex items-center justify-center cursor-pointer"
+                className="size-8 rounded-full bg-[#2F4B68] hover:bg-[#385879] text-white flex items-center justify-center cursor-pointer"
               >
                 <X className="size-4" />
               </button>
@@ -751,7 +751,7 @@ export function StudentOverviewContent() {
                         key={i}
                         className="px-3 py-1 rounded-xl bg-amber-50 text-amber-900 border border-amber-200/60 font-semibold"
                       >
-                        {sp.subjectName} • {sp.teachingLevelName}
+                        {sp.subjectName} â€¢ {sp.teachingLevelName}
                       </span>
                     ))}
                   </div>

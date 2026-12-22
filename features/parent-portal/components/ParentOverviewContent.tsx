@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 import * as React from "react"
 import Link from "next/link"
@@ -23,7 +23,7 @@ import { useParentPortalStore } from "../stores/useParentPortalStore"
 import { ParentChildSelector } from "./ParentChildSelector"
 
 function formatDateTime(iso?: string | null) {
-  if (!iso) return { date: "TBD", time: "—" }
+  if (!iso) return { date: "TBD", time: "â€”" }
   try {
     const d = new Date(iso)
     return {
@@ -38,7 +38,7 @@ function formatDateTime(iso?: string | null) {
       }),
     }
   } catch {
-    return { date: iso, time: "—" }
+    return { date: iso, time: "â€”" }
   }
 }
 
@@ -148,7 +148,7 @@ export function ParentOverviewContent() {
     summary?.overallAveragePercent !== null &&
     summary?.overallAveragePercent !== undefined
       ? `${Number(summary.overallAveragePercent).toFixed(1)}%`
-      : "—"
+      : "â€”"
 
   const statCards = [
     {
@@ -225,13 +225,13 @@ export function ParentOverviewContent() {
   return (
     <div className="flex flex-col gap-7">
       {/* 1. Welcome Hero Banner */}
-      <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-zinc-900 via-zinc-900 to-amber-950 p-6 md:p-8 text-white shadow-lg">
+      <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#243B53] via-[#2B4662] to-[#1E3A54] p-6 md:p-8 text-white shadow-lg">
         <div className="absolute -right-14 -top-14 size-64 rounded-full bg-brand-orange/15 blur-3xl pointer-events-none" />
         <div className="absolute bottom-0 left-1/3 -mb-20 size-60 rounded-full bg-[#FFB543]/10 blur-2xl pointer-events-none" />
 
         <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="flex items-center gap-5">
-            <div className="size-18 rounded-2xl overflow-hidden bg-zinc-800 border-2 border-brand-orange shadow-md shrink-0 flex items-center justify-center">
+            <div className="size-18 rounded-2xl overflow-hidden bg-[#2F4B68] border-2 border-brand-orange shadow-md shrink-0 flex items-center justify-center">
               {parent?.profilePhotoUrl ? (
                 <img
                   src={parent.profilePhotoUrl}
@@ -267,7 +267,7 @@ export function ParentOverviewContent() {
                   {selectedChild.grade || selectedChild.educationSystem
                     ? `(${[selectedChild.grade, selectedChild.educationSystem]
                         .filter(Boolean)
-                        .join(" • ")})`
+                        .join(" â€¢ ")})`
                     : ""}
                   .
                 </p>
@@ -295,7 +295,7 @@ export function ParentOverviewContent() {
             )}
             <Link
               href="/parent/finance"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white font-bold text-xs border border-white/10 transition-all"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#2F4B68] hover:bg-[#385879] text-white font-bold text-xs border border-white/10 transition-all"
             >
               <CreditCard className="size-4" />
               <span>Finance</span>
@@ -366,7 +366,7 @@ export function ParentOverviewContent() {
 
             <Link
               href="/parent/exams"
-              className="px-3.5 py-1.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white text-[11px] font-bold transition-colors"
+              className="px-3.5 py-1.5 rounded-xl bg-[#243B53] hover:bg-[#1E3348] text-white text-[11px] font-bold transition-colors"
             >
               View All
             </Link>
@@ -407,7 +407,7 @@ export function ParentOverviewContent() {
                         </span>
                         <span className="flex items-center gap-1">
                           <Clock className="size-3 text-zinc-400" />
-                          {start.time} • {exam.durationMinutes} mins
+                          {start.time} â€¢ {exam.durationMinutes} mins
                         </span>
                       </div>
                     </div>
@@ -445,7 +445,7 @@ export function ParentOverviewContent() {
 
             <Link
               href="/parent/exams"
-              className="px-3.5 py-1.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white text-[11px] font-bold transition-colors"
+              className="px-3.5 py-1.5 rounded-xl bg-[#243B53] hover:bg-[#1E3348] text-white text-[11px] font-bold transition-colors"
             >
               Exams
             </Link>
@@ -473,7 +473,7 @@ export function ParentOverviewContent() {
                     {summary.latestResultPercent !== null &&
                     summary.latestResultPercent !== undefined
                       ? `${Number(summary.latestResultPercent).toFixed(0)}%`
-                      : "—"}
+                      : "â€”"}
                   </span>
                   <div className="size-9 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center">
                     <CheckCircle2 className="size-4" />
@@ -492,7 +492,7 @@ export function ParentOverviewContent() {
                   Performance Tier
                 </span>
                 <span className="text-base font-extrabold text-zinc-900 mt-0.5 block">
-                  {summary?.performanceLabel || summary?.performanceTier || "—"}
+                  {summary?.performanceLabel || summary?.performanceTier || "â€”"}
                 </span>
               </div>
               <div className="p-4 rounded-2xl bg-zinc-50 border border-zinc-200/70">

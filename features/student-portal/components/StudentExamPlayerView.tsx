@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 import * as React from "react"
 import { useRouter } from "next/navigation"
@@ -79,7 +79,7 @@ export function StudentExamPlayerView({ examId }: StudentExamPlayerViewProps) {
   }
 
   const formatDate = (iso?: string) => {
-    if (!iso) return "—"
+    if (!iso) return "â€”"
     try {
       return new Date(iso).toLocaleString("en-US", {
         month: "short",
@@ -205,7 +205,7 @@ export function StudentExamPlayerView({ examId }: StudentExamPlayerViewProps) {
         title={exam?.title || "Examination"}
         description={
           exam
-            ? `${exam.subjects?.join(", ") || "Assessment"} • ${exam.level || ""} • Total Marks: ${exam.totalPoints} pts`
+            ? `${exam.subjects?.join(", ") || "Assessment"} â€¢ ${exam.level || ""} â€¢ Total Marks: ${exam.totalPoints} pts`
             : "Official examination session"
         }
       />
@@ -216,7 +216,7 @@ export function StudentExamPlayerView({ examId }: StudentExamPlayerViewProps) {
           <button
             type="button"
             onClick={() => router.push("/student/exams")}
-            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white text-xs font-bold transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#243B53] hover:bg-[#1E3348] text-white text-xs font-bold transition-colors cursor-pointer"
           >
             <ChevronLeft className="size-4" />
             <span>Back to My Exams</span>
@@ -321,7 +321,7 @@ export function StudentExamPlayerView({ examId }: StudentExamPlayerViewProps) {
               <button
                 type="button"
                 onClick={() => router.push("/student/exams")}
-                className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white text-xs font-bold cursor-pointer transition-colors"
+                className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-[#243B53] hover:bg-[#1E3348] text-white text-xs font-bold cursor-pointer transition-colors"
               >
                 <ChevronLeft className="size-4" />
                 <span>Back to My Exams</span>
@@ -374,7 +374,7 @@ export function StudentExamPlayerView({ examId }: StudentExamPlayerViewProps) {
               <div className="flex flex-col gap-5">
                 <div className="flex items-center justify-between gap-2">
                   <span className="px-3 py-1 rounded-full text-xs font-bold bg-amber-50 text-amber-900 border border-amber-200/60">
-                    Question {currentQuestionIndex + 1} of {questions.length} •{" "}
+                    Question {currentQuestionIndex + 1} of {questions.length} â€¢{" "}
                     {currentQuestion?.points || 0} Points
                   </span>
 
@@ -384,7 +384,7 @@ export function StudentExamPlayerView({ examId }: StudentExamPlayerViewProps) {
                     className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                       flagged[currentQuestion?.id]
                         ? "bg-brand-orange text-white"
-                        : "bg-zinc-900 hover:bg-zinc-800 text-white"
+                        : "bg-[#243B53] hover:bg-[#1E3348] text-white"
                     }`}
                   >
                     <Flag className="size-3.5" />
@@ -417,7 +417,7 @@ export function StudentExamPlayerView({ examId }: StudentExamPlayerViewProps) {
                           onClick={() => handleSelectOption(option)}
                           className={`flex items-center gap-3.5 p-4 rounded-2xl border text-left text-xs md:text-sm font-medium transition-all cursor-pointer ${
                             isSelected
-                              ? "bg-amber-50 border-brand-orange ring-2 ring-brand-orange/20 text-zinc-950 font-bold shadow-2xs"
+                              ? "bg-amber-50 border-brand-orange ring-2 ring-brand-orange/20 text-[#1E3348] font-bold shadow-2xs"
                               : "bg-white border-zinc-200 hover:bg-zinc-50 text-zinc-700"
                           }`}
                         >
@@ -457,7 +457,7 @@ export function StudentExamPlayerView({ examId }: StudentExamPlayerViewProps) {
                   type="button"
                   onClick={() => setCurrentQuestionIndex((i) => Math.max(0, i - 1))}
                   disabled={currentQuestionIndex === 0}
-                  className="flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white font-bold text-xs disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+                  className="flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#243B53] hover:bg-[#1E3348] text-white font-bold text-xs disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
                 >
                   <ChevronLeft className="size-4" />
                   <span>Previous</span>
@@ -567,7 +567,7 @@ export function StudentExamPlayerView({ examId }: StudentExamPlayerViewProps) {
 
         {/* Submit Confirmation Modal */}
         {showConfirmSubmit && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-in fade-in duration-150">
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#243B53]/65 backdrop-blur-xs animate-in fade-in duration-150">
             <div className="w-full max-w-md bg-white rounded-3xl p-6 shadow-2xl flex flex-col gap-4 text-center">
               <div className="size-14 rounded-full bg-amber-50 text-brand-orange flex items-center justify-center mx-auto">
                 <AlertTriangle className="size-7" />
@@ -591,7 +591,7 @@ export function StudentExamPlayerView({ examId }: StudentExamPlayerViewProps) {
                 <button
                   type="button"
                   onClick={() => setShowConfirmSubmit(false)}
-                  className="flex-1 py-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white font-bold text-xs cursor-pointer"
+                  className="flex-1 py-2.5 rounded-xl bg-[#243B53] hover:bg-[#1E3348] text-white font-bold text-xs cursor-pointer"
                 >
                   Return to Questions
                 </button>

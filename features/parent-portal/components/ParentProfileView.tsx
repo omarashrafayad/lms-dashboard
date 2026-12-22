@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 import * as React from "react"
 import Link from "next/link"
@@ -156,11 +156,11 @@ export function ParentProfileView() {
   return (
     <div className="flex flex-col gap-7 pb-12">
       {/* Top Profile Hero Card */}
-      <section className="relative overflow-hidden p-6 md:p-8 rounded-3xl bg-gradient-to-br from-zinc-900 via-zinc-900 to-amber-950 text-white shadow-lg flex flex-col md:flex-row md:items-center justify-between gap-6">
+      <section className="relative overflow-hidden p-6 md:p-8 rounded-3xl bg-gradient-to-br from-[#243B53] via-[#2B4662] to-[#1E3A54] text-white shadow-lg flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div className="absolute -right-12 -top-12 size-56 rounded-full bg-brand-orange/15 blur-3xl pointer-events-none" />
 
         <div className="relative z-10 flex items-center gap-5">
-          <div className="size-20 rounded-2xl overflow-hidden bg-zinc-800 border-2 border-brand-orange shadow-md flex items-center justify-center shrink-0">
+          <div className="size-20 rounded-2xl overflow-hidden bg-[#2F4B68] border-2 border-brand-orange shadow-md flex items-center justify-center shrink-0">
             <User className="size-9 text-brand-orange" />
           </div>
 
@@ -198,7 +198,7 @@ export function ParentProfileView() {
           <button
             type="button"
             onClick={() => setActiveTab("edit")}
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white border border-white/10 font-bold text-xs shadow-sm transition-all cursor-pointer"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#2F4B68] hover:bg-[#385879] text-white border border-white/10 font-bold text-xs shadow-sm transition-all cursor-pointer"
           >
             <Pencil className="size-3.5 text-brand-orange" />
             <span>Edit Profile</span>
@@ -230,7 +230,7 @@ export function ParentProfileView() {
               className={cn(
                 "inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer",
                 activeTab === tab.id
-                  ? "bg-zinc-900 text-white shadow-xs"
+                  ? "bg-[#243B53] text-white shadow-xs"
                   : "text-zinc-500 hover:text-zinc-900"
               )}
             >
@@ -263,17 +263,17 @@ export function ParentProfileView() {
               {[
                 {
                   label: "Full Name",
-                  value: me.fullName || "—",
+                  value: me.fullName || "â€”",
                   icon: User,
                 },
                 {
                   label: "Email Address",
-                  value: me.email || "—",
+                  value: me.email || "â€”",
                   icon: Mail,
                 },
                 {
                   label: "Phone Number",
-                  value: me.phoneNumber || "—",
+                  value: me.phoneNumber || "â€”",
                   icon: Phone,
                 },
                 {
@@ -344,7 +344,7 @@ export function ParentProfileView() {
                         <span className="text-[11px] text-zinc-500 truncate">
                           {[child.grade, child.academicStage]
                             .filter(Boolean)
-                            .join(" • ") || "Enrolled Student"}
+                            .join(" â€¢ ") || "Enrolled Student"}
                         </span>
                       </div>
                     </div>

@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 import * as React from "react"
 import Link from "next/link"
@@ -250,7 +250,7 @@ export function StudentProfileView() {
     subscriptions.find((s) => s.status?.toLowerCase() === "active") || subscriptions[0]
 
   const formatDate = (dateStr?: string) => {
-    if (!dateStr) return "—"
+    if (!dateStr) return "â€”"
     try {
       return new Date(dateStr).toLocaleDateString("en-US", {
         year: "numeric",
@@ -265,11 +265,11 @@ export function StudentProfileView() {
   return (
     <div className="flex flex-col gap-6 pb-12">
       {/* Top Profile Hero Card */}
-      <div className="relative overflow-hidden p-6 md:p-8 rounded-3xl bg-gradient-to-br from-zinc-900 via-zinc-900 to-amber-950 text-white shadow-lg flex flex-col md:flex-row md:items-center justify-between gap-6">
+      <div className="relative overflow-hidden p-6 md:p-8 rounded-3xl bg-gradient-to-br from-[#243B53] via-[#2B4662] to-[#1E3A54] text-white shadow-lg flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div className="absolute -right-12 -top-12 size-56 rounded-full bg-brand-orange/15 blur-3xl pointer-events-none" />
 
         <div className="relative z-10 flex items-center gap-5">
-          <div className="size-20 rounded-2xl overflow-hidden bg-zinc-800 border-2 border-brand-orange shadow-md flex items-center justify-center shrink-0">
+          <div className="size-20 rounded-2xl overflow-hidden bg-[#2F4B68] border-2 border-brand-orange shadow-md flex items-center justify-center shrink-0">
             {profilePhoto ? (
               <img
                 src={profilePhoto}
@@ -301,19 +301,19 @@ export function StudentProfileView() {
               {displayStage && <span>{displayStage}</span>}
               {displayGrade && (
                 <>
-                  <span>•</span>
+                  <span>â€¢</span>
                   <span>{displayGrade}</span>
                 </>
               )}
               {displaySystem && (
                 <>
-                  <span>•</span>
+                  <span>â€¢</span>
                   <span>{displaySystem}</span>
                 </>
               )}
               {displayLevel && (
                 <>
-                  <span>•</span>
+                  <span>â€¢</span>
                   <span className="text-amber-300 font-bold">{displayLevel}</span>
                 </>
               )}
@@ -339,13 +339,13 @@ export function StudentProfileView() {
         <div className="relative z-10 flex flex-wrap items-center gap-2.5">
           {activeSub && (
             <span className="px-3.5 py-2 rounded-xl bg-amber-500/20 text-amber-200 border border-amber-400/30 text-xs font-bold">
-              ★ {activeSub.planName}
+              â˜… {activeSub.planName}
             </span>
           )}
           <button
             type="button"
             onClick={() => setActiveTab("edit")}
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white border border-white/10 font-bold text-xs shadow-2xs transition-all cursor-pointer"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#2F4B68] hover:bg-[#385879] text-white border border-white/10 font-bold text-xs shadow-2xs transition-all cursor-pointer"
           >
             <Pencil className="size-3.5 text-brand-orange" />
             <span>Edit Profile</span>
@@ -446,7 +446,7 @@ export function StudentProfileView() {
               className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                 isActive
                   ? "bg-brand-orange text-white shadow-2xs"
-                  : "bg-zinc-800/80 text-white hover:bg-zinc-900"
+                  : "bg-[#243B53]/90 text-white hover:bg-[#243B53]"
               }`}
             >
               <Icon className="size-3.5" />
@@ -484,28 +484,28 @@ export function StudentProfileView() {
               <div className="p-4 rounded-2xl bg-zinc-50 border border-zinc-200/70 flex flex-col gap-1">
                 <span className="text-[11px] text-zinc-400 font-medium">Full Name</span>
                 <span className="text-sm font-bold text-zinc-900">
-                  {displayFullName || "—"}
+                  {displayFullName || "â€”"}
                 </span>
               </div>
 
               <div className="p-4 rounded-2xl bg-zinc-50 border border-zinc-200/70 flex flex-col gap-1">
                 <span className="text-[11px] text-zinc-400 font-medium">Email Address</span>
                 <span className="text-sm font-bold text-zinc-900 truncate">
-                  {displayEmail || "—"}
+                  {displayEmail || "â€”"}
                 </span>
               </div>
 
               <div className="p-4 rounded-2xl bg-zinc-50 border border-zinc-200/70 flex flex-col gap-1">
                 <span className="text-[11px] text-zinc-400 font-medium">Phone Number</span>
                 <span className="text-sm font-bold text-zinc-900">
-                  {displayPhone || "—"}
+                  {displayPhone || "â€”"}
                 </span>
               </div>
 
               <div className="p-4 rounded-2xl bg-zinc-50 border border-zinc-200/70 flex flex-col gap-1">
                 <span className="text-[11px] text-zinc-400 font-medium">Gender</span>
                 <span className="text-sm font-bold text-zinc-900 capitalize">
-                  {displayGender || "—"}
+                  {displayGender || "â€”"}
                 </span>
               </div>
 
@@ -543,7 +543,7 @@ export function StudentProfileView() {
               <div className="p-4 rounded-2xl bg-zinc-50 border border-zinc-200/70 flex flex-col gap-1">
                 <span className="text-[11px] text-zinc-400 font-medium">Student ID</span>
                 <span className="text-xs font-mono font-bold text-zinc-900 truncate">
-                  {displayId || "—"}
+                  {displayId || "â€”"}
                 </span>
               </div>
 
@@ -552,14 +552,14 @@ export function StudentProfileView() {
                   Education Stage
                 </span>
                 <span className="text-sm font-bold text-zinc-900">
-                  {displayStage || "—"}
+                  {displayStage || "â€”"}
                 </span>
               </div>
 
               <div className="p-4 rounded-2xl bg-zinc-50 border border-zinc-200/70 flex flex-col gap-1">
                 <span className="text-[11px] text-zinc-400 font-medium">Grade Level</span>
                 <span className="text-sm font-bold text-zinc-900">
-                  {displayGrade || "—"}
+                  {displayGrade || "â€”"}
                 </span>
               </div>
 
@@ -568,14 +568,14 @@ export function StudentProfileView() {
                   Education System
                 </span>
                 <span className="text-sm font-bold text-zinc-900">
-                  {displaySystem || "—"}
+                  {displaySystem || "â€”"}
                 </span>
               </div>
 
               <div className="p-4 rounded-2xl bg-zinc-50 border border-zinc-200/70 flex flex-col gap-1">
                 <span className="text-[11px] text-zinc-400 font-medium">Level</span>
                 <span className="text-sm font-bold text-brand-orange">
-                  {displayLevel || "—"}
+                  {displayLevel || "â€”"}
                 </span>
               </div>
 
@@ -683,7 +683,7 @@ export function StudentProfileView() {
                       <div>
                         <span className="text-[10px] text-zinc-400 block">Tier / Cycle</span>
                         <span className="font-bold text-zinc-800">
-                          {sub.tier} • {sub.billingCycle}
+                          {sub.tier} â€¢ {sub.billingCycle}
                         </span>
                       </div>
                       <div>

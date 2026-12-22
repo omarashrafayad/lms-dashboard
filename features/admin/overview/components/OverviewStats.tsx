@@ -31,9 +31,10 @@ export function OverviewStats({ data }: OverviewStatsProps) {
       period: `${newStudents.toLocaleString()} new this month`,
       isPositive: studentGrowth >= 0,
       icon: GraduationCap,
-      iconBg: "bg-blue-50",
-      iconColor: "text-blue-600",
-      dotColor: "bg-blue-400",
+      iconBg: "bg-[#243B53]/10",
+      iconColor: "text-[#243B53]",
+      dotColor: "bg-[#243B53]",
+      hoverBorder: "hover:border-[#243B53]/35",
     },
     {
       title: "Active Students",
@@ -42,9 +43,10 @@ export function OverviewStats({ data }: OverviewStatsProps) {
       period: "Of total enrolled capacity",
       isPositive: true,
       icon: Users,
-      iconBg: "bg-emerald-50",
-      iconColor: "text-emerald-600",
-      dotColor: "bg-emerald-400",
+      iconBg: "bg-amber-50",
+      iconColor: "text-[#D97706]",
+      dotColor: "bg-[#F59E0B]",
+      hoverBorder: "hover:border-[#F59E0B]/50",
     },
     {
       title: "Total Faculty",
@@ -53,9 +55,10 @@ export function OverviewStats({ data }: OverviewStatsProps) {
       period: "Teachers & instructors",
       isPositive: teacherGrowth >= 0,
       icon: UserCheck,
-      iconBg: "bg-purple-50",
-      iconColor: "text-purple-600",
-      dotColor: "bg-purple-400",
+      iconBg: "bg-[#243B53]/10",
+      iconColor: "text-[#243B53]",
+      dotColor: "bg-[#243B53]",
+      hoverBorder: "hover:border-[#243B53]/35",
     },
     {
       title: "Active Teachers",
@@ -65,8 +68,9 @@ export function OverviewStats({ data }: OverviewStatsProps) {
       isPositive: true,
       icon: Sparkles,
       iconBg: "bg-amber-50",
-      iconColor: "text-amber-600",
-      dotColor: "bg-amber-400",
+      iconColor: "text-[#D97706]",
+      dotColor: "bg-[#F59E0B]",
+      hoverBorder: "hover:border-[#F59E0B]/50",
     },
   ]
 
@@ -77,7 +81,10 @@ export function OverviewStats({ data }: OverviewStatsProps) {
         return (
           <div
             key={stat.title}
-            className="p-5 rounded-2xl bg-white border border-zinc-200/80 shadow-2xs hover:shadow-sm transition-all duration-200 flex flex-col justify-between group"
+            className={cn(
+              "p-5 rounded-2xl bg-white border border-zinc-200/80 shadow-2xs hover:shadow-sm transition-all duration-200 flex flex-col justify-between group",
+              stat.hoverBorder
+            )}
           >
             {/* Top row: Icon & Status Dot */}
             <div className="flex items-center justify-between">
@@ -98,21 +105,21 @@ export function OverviewStats({ data }: OverviewStatsProps) {
 
             {/* Middle: Value and Title */}
             <div className="mt-4 mb-2">
-              <span className="text-3xl font-bold text-zinc-900 tracking-tight block">
+              <span className="text-3xl font-extrabold text-[#243B53] tracking-tight block">
                 {stat.value}
               </span>
-              <span className="text-xs font-medium text-zinc-500 mt-1 block">
+              <span className="text-xs font-semibold text-zinc-500 mt-1 block">
                 {stat.title}
               </span>
             </div>
 
             {/* Bottom: Change Badge and Period */}
-            <div className="flex items-center gap-2 pt-2 border-t border-zinc-100">
+            <div className="flex items-center gap-2 pt-2.5 border-t border-zinc-100">
               <span
                 className={cn(
-                  "text-xs font-semibold rounded-full px-2 py-0.5 border",
+                  "text-xs font-semibold rounded-full px-2.5 py-0.5 border",
                   stat.isPositive
-                    ? "text-brand-green bg-emerald-50 border-emerald-100"
+                    ? "text-[#B45309] bg-amber-50 border-amber-200/70"
                     : "text-rose-600 bg-rose-50 border-rose-100"
                 )}
               >

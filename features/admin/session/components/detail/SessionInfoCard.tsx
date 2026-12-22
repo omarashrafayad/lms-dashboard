@@ -11,7 +11,7 @@ export interface SessionInfoCardProps {
 export function SessionInfoCard({ session }: SessionInfoCardProps) {
   return (
     <div className="bg-white rounded-2xl border border-zinc-200/80 shadow-2xs p-6 flex flex-col gap-5">
-      <h3 className="text-sm font-bold text-zinc-900 tracking-tight">
+      <h3 className="text-sm font-bold text-[#243B53] tracking-tight">
         Session Information
       </h3>
 
@@ -79,7 +79,7 @@ export function SessionInfoCard({ session }: SessionInfoCardProps) {
               href={session.meetingUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-amber-700 hover:text-amber-800 transition-colors truncate"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#D97706] hover:text-[#243B53] transition-colors truncate"
             >
               <Video className="size-3.5 text-amber-600" />
               <span className="truncate">{session.meetingUrl}</span>

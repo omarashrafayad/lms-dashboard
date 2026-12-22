@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 import * as React from "react"
 import { useRouter } from "next/navigation"
@@ -22,7 +22,7 @@ export function StudentNewsDetailView({ newsId }: StudentNewsDetailViewProps) {
   const { data: article, isLoading, isError, refetch } = useStudentNewsDetail(newsId)
 
   const formatDate = (iso?: string) => {
-    if (!iso) return "—"
+    if (!iso) return "â€”"
     try {
       return new Date(iso).toLocaleString("en-US", {
         year: "numeric",
@@ -48,7 +48,7 @@ export function StudentNewsDetailView({ newsId }: StudentNewsDetailViewProps) {
           <button
             type="button"
             onClick={() => router.push("/student/news")}
-            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white text-xs font-bold transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#243B53] hover:bg-[#1E3348] text-white text-xs font-bold transition-colors cursor-pointer"
           >
             <ChevronLeft className="size-4" />
             <span>Back to News</span>
@@ -78,7 +78,7 @@ export function StudentNewsDetailView({ newsId }: StudentNewsDetailViewProps) {
           <article className="rounded-3xl bg-white border border-zinc-200/80 shadow-2xs overflow-hidden flex flex-col">
             {/* Hero Image */}
             {article.imageUrl ? (
-              <div className="h-64 md:h-80 w-full bg-zinc-900 overflow-hidden">
+              <div className="h-64 md:h-80 w-full bg-[#243B53] overflow-hidden">
                 <img
                   src={article.imageUrl}
                   alt={article.title}
@@ -86,7 +86,7 @@ export function StudentNewsDetailView({ newsId }: StudentNewsDetailViewProps) {
                 />
               </div>
             ) : (
-              <div className="h-40 w-full bg-gradient-to-br from-zinc-900 to-amber-950 flex items-center justify-center">
+              <div className="h-40 w-full bg-gradient-to-br from-[#243B53] to-[#1E3A54] flex items-center justify-center">
                 <Newspaper className="size-14 text-brand-orange opacity-60" />
               </div>
             )}

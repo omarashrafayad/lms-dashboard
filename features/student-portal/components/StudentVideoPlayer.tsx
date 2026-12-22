@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 import * as React from "react"
 import {
@@ -100,8 +100,8 @@ export function StudentVideoPlayer({ videos, lessonTitle }: StudentVideoPlayerPr
 
   if (!sortedVideos || sortedVideos.length === 0) {
     return (
-      <div className="w-full aspect-video rounded-3xl bg-zinc-900 border border-zinc-800 flex flex-col items-center justify-center p-8 text-center gap-3">
-        <div className="size-14 rounded-2xl bg-zinc-800 text-zinc-400 flex items-center justify-center">
+      <div className="w-full aspect-video rounded-3xl bg-[#243B53] border border-[#243B53]/40 flex flex-col items-center justify-center p-8 text-center gap-3">
+        <div className="size-14 rounded-2xl bg-[#2F4B68] text-zinc-400 flex items-center justify-center">
           <VideoIcon className="size-7" />
         </div>
         <div className="flex flex-col gap-1">
@@ -119,7 +119,7 @@ export function StudentVideoPlayer({ videos, lessonTitle }: StudentVideoPlayerPr
   return (
     <div className="flex flex-col gap-4">
       {/* Main Video Container */}
-      <div className="relative w-full aspect-video rounded-3xl overflow-hidden bg-zinc-950 border border-zinc-800 shadow-lg">
+      <div className="relative w-full aspect-video rounded-3xl overflow-hidden bg-[#1E3A54] border border-[#243B53]/40 shadow-lg">
         {isLoadingBlob ? (
           <div className="w-full h-full flex flex-col items-center justify-center gap-3 text-white">
             <Loader2 className="size-9 animate-spin text-brand-orange" />
@@ -148,7 +148,7 @@ export function StudentVideoPlayer({ videos, lessonTitle }: StudentVideoPlayerPr
                 href={activeVideo.url}
                 target="_blank"
                 rel="noreferrer"
-                className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white text-xs font-bold transition-all"
+                className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#2F4B68] hover:bg-[#385879] text-white text-xs font-bold transition-all"
               >
                 <ExternalLink className="size-3.5" />
                 <span>Open Stream Link</span>

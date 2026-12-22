@@ -3,8 +3,7 @@
 import * as React from "react"
 import Link from "next/link"
 import { PageHeader } from "@/components/layout/PageHeader"
-import { Button } from "@/components/ui/button"
-import { Pencil, Archive, ChevronRight, Loader2, ArrowLeft } from "lucide-react"
+import { Pencil, Archive, ChevronRight, Loader2, ArrowLeft, BookOpen, Layers, Lock } from "lucide-react"
 import { LessonOverviewCard } from "../components/lesson/LessonOverviewCard"
 import { LessonVideosCard } from "../components/lesson/LessonVideosCard"
 import { LessonPdfCard } from "../components/lesson/LessonPdfCard"
@@ -53,7 +52,7 @@ export default function CurriculumLessonPage({
           </p>
           <Link
             href={`/curriculum/${subjectId}`}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-zinc-200 bg-white text-zinc-700 text-xs font-medium hover:bg-zinc-50 shadow-2xs"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#243B53] hover:bg-[#1E3348] text-white text-xs font-semibold shadow-2xs"
           >
             <ArrowLeft className="size-4" />
             <span>Back to Subject</span>
@@ -65,80 +64,97 @@ export default function CurriculumLessonPage({
 
   return (
     <div className="flex flex-col min-h-full">
-      {/* Header matching Screenshots 1 and 5 */}
       <PageHeader
         title={lesson.name!}
         description="Lesson content, videos, PDF, quiz, and access settings for this lesson."
       />
 
-      <main className="flex-1 p-8 flex flex-col gap-6 max-w-[1400px] w-full">
+      <main className="flex-1 p-6 md:p-8 flex flex-col gap-6 max-w-[1400px] w-full">
         {/* Breadcrumb row */}
-        <div className="flex items-center gap-2 text-xs font-normal text-zinc-400">
+        <div className="flex items-center gap-2 text-xs font-medium text-[#243B53]/70">
           <Link
             href="/curriculum"
-            className="hover:text-zinc-700 transition-colors"
+            className="hover:text-[#243B53] transition-colors"
           >
             Curriculum
           </Link>
-          <ChevronRight className="size-3 text-zinc-300" />
-          <span className="font-semibold text-zinc-800">{lesson.name}</span>
+          <ChevronRight className="size-3 text-zinc-400" />
+          <Link
+            href={`/curriculum/${subjectId}`}
+            className="hover:text-[#243B53] transition-colors"
+          >
+            Subject
+          </Link>
+          <ChevronRight className="size-3 text-zinc-400" />
+          <span className="font-bold text-[#243B53]">{lesson.name}</span>
         </div>
 
-        <div className="p-6 rounded-2xl bg-white border border-zinc-200/80 shadow-2xs flex flex-col gap-4">
-          <div className="flex flex-wrap items-center justify-between gap-4">
-            <div className="flex items-center gap-3">
-              <h2 className="text-xl font-bold text-zinc-900 tracking-tight">
-                Lesson {lesson.lessonOrder} — {lesson.name}
-              </h2>
+        {/* Navy + Orange Lesson Hero Banner */}
+        <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#243B53] via-[#2B4662] to-[#1E3A54] text-white p-6 md:p-7 shadow-md border border-[#243B53]/20 flex flex-col gap-4">
+          <div className="pointer-events-none absolute -top-20 -right-20 size-64 rounded-full bg-[#FFB543]/22 blur-3xl" />
+          <div className="pointer-events-none absolute -bottom-24 left-1/4 size-56 rounded-full bg-[#F59E0B]/12 blur-3xl" />
 
-              <span className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full text-xs font-medium border text-brand-green bg-emerald-50/80 border-emerald-200/60">
-                <span className="size-1.5 rounded-full bg-brand-green" />
-                {lesson.status || "Active"}
-              </span>
+          <div className="relative z-10 flex flex-wrap items-center justify-between gap-4">
+            <div className="flex flex-col gap-2.5">
+              <div className="flex flex-wrap items-center gap-2.5">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-[#F59E0B]/20 text-[#FFD27D] border border-[#FFB543]/35">
+                  <Layers className="size-3.5 text-[#FFB543]" />
+                  Lesson {lesson.lessonOrder}
+                </span>
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-400/15 text-emerald-200 border border-emerald-400/30">
+                  <span className="size-1.5 rounded-full bg-emerald-400" />
+                  {lesson.status || "Active"}
+                </span>
+              </div>
+
+              <h2 className="text-xl md:text-2xl font-extrabold text-white tracking-tight">
+                {lesson.name}
+              </h2>
             </div>
 
             {/* Right Action buttons */}
-            <div className="flex items-center gap-3">
-              <Button
+            <div className="flex items-center gap-2.5">
+              <button
                 type="button"
-                variant="outline"
-                className="h-9 px-3.5 rounded-xl border-zinc-200/80 bg-white text-zinc-700 text-xs font-medium hover:bg-zinc-50 shadow-2xs gap-1.5 cursor-pointer"
+                className="inline-flex items-center gap-2 h-10 px-4 rounded-xl bg-gradient-to-r from-[#FFB543] to-[#F59E0B] hover:brightness-105 text-[#1E3348] text-xs font-bold shadow-sm transition-all cursor-pointer"
               >
-                <Pencil className="size-3.5 text-zinc-500" />
+                <Pencil className="size-3.5" />
                 <span>Edit Lesson</span>
-              </Button>
+              </button>
 
-              <Button
+              <button
                 type="button"
-                variant="outline"
-                className="h-9 px-3.5 rounded-xl border-zinc-200/80 bg-white text-red-600 hover:text-red-700 text-xs font-medium hover:bg-red-50 shadow-2xs gap-1.5 cursor-pointer"
+                className="inline-flex items-center gap-1.5 h-10 px-4 rounded-xl bg-white/10 hover:bg-rose-500/20 border border-white/20 hover:border-rose-300/40 text-rose-200 text-xs font-semibold transition-all cursor-pointer"
               >
-                <Archive className="size-3.5 text-red-500" />
+                <Archive className="size-3.5" />
                 <span>Archive</span>
-              </Button>
+              </button>
             </div>
           </div>
 
           {/* Bottom Meta Row */}
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-zinc-400 font-normal pt-1 border-t border-zinc-100">
-            <div>
-              Subject:{" "}
-              <span className="font-medium text-zinc-700">
+          <div className="relative z-10 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-slate-200/85 pt-3 border-t border-white/15">
+            <div className="inline-flex items-center gap-1.5">
+              <BookOpen className="size-3.5 text-[#FFB543]" />
+              <span>Subject:</span>
+              <span className="font-bold text-white">
                 {lesson.name || "Curriculum"}
               </span>
             </div>
-            <div>
-              Lesson order:{" "}
-              <span className="font-medium text-zinc-700">{lesson.lessonOrder}</span>
+            <div className="inline-flex items-center gap-1.5">
+              <Layers className="size-3.5 text-[#FFB543]" />
+              <span>Order:</span>
+              <span className="font-bold text-white">#{lesson.lessonOrder}</span>
             </div>
             {lesson.accessType && (
-              <div>
-                Access:{" "}
-                <span className="font-medium text-zinc-700">{lesson.accessType}</span>
+              <div className="inline-flex items-center gap-1.5">
+                <Lock className="size-3.5 text-[#FFB543]" />
+                <span>Access:</span>
+                <span className="font-bold text-[#FFD27D]">{lesson.accessType}</span>
               </div>
             )}
           </div>
-        </div>
+        </section>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           <div className="lg:col-span-8 flex flex-col gap-6">

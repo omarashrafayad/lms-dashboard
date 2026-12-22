@@ -65,7 +65,7 @@ export function InvoiceReceiptModal({
               type="button"
               size="sm"
               onClick={handleDownload}
-              className="h-8 px-3 rounded-xl text-xs gap-1.5 bg-zinc-900 text-white cursor-pointer"
+              className="h-8 px-3 rounded-xl text-xs gap-1.5 bg-[#243B53] text-white cursor-pointer"
             >
               <Download className="size-3.5" />
               <span>Save PDF</span>

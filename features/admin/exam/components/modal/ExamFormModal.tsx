@@ -96,7 +96,7 @@ export function ExamFormModal({
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-zinc-900/50 backdrop-blur-xs animate-in fade-in-50">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#162738]/55 backdrop-blur-xs animate-in fade-in-50">
       <div className="bg-white rounded-2xl border border-zinc-200 shadow-xl w-full max-w-xl max-h-[90vh] overflow-y-auto flex flex-col">
         {/* Modal Header */}
         <div className="flex items-center justify-between px-6 py-4 border-b border-zinc-200/80">

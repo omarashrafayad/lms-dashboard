@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 import * as React from "react"
 import {
@@ -90,7 +90,7 @@ export function TeacherCoursesPage() {
             onClick={() => setActiveTab(tab.key)}
             className={`flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
               activeTab === tab.key
-                ? "bg-white text-zinc-950 shadow-2xs font-bold border border-zinc-200/60"
+                ? "bg-white text-[#1E3348] shadow-2xs font-bold border border-zinc-200/60"
                 : "text-zinc-600 hover:text-zinc-900"
             }`}
           >
@@ -144,10 +144,10 @@ export function TeacherCoursesPage() {
                     <span className="text-[10px] text-zinc-400 block">({c.activeStudentsCount} Active)</span>
                   </td>
                   <td className="py-3.5 px-4 text-zinc-700">
-                    {c.unitsCount} Units • {c.lessonsCount} Lessons
+                    {c.unitsCount} Units â€¢ {c.lessonsCount} Lessons
                   </td>
                   <td className="py-3.5 px-4 font-bold text-emerald-700">
-                    {c.averageExamScore > 0 ? `${c.averageExamScore}%` : "—"}
+                    {c.averageExamScore > 0 ? `${c.averageExamScore}%` : "â€”"}
                   </td>
                   <td className="py-3.5 px-4">
                     <span

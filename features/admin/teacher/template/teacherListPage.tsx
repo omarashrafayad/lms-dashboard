@@ -14,6 +14,7 @@ import GlobalError from "@/components/shared/globalerror"
 const initialFilters: TeacherFilterState = {
   search: "",
   subject: "",
+  academicStageId: "",
   status: "",
   availability: "",
 }
@@ -39,20 +40,17 @@ export default function TeacherListPage() {
     pageSize,
     search: debouncedSearch,
     subject: filters.subject,
+    academicStageId: filters.academicStageId,
     status: filters.status,
     availability: filters.availability,
   })
 
   const teachers = response?.items || []
   const totalCount = response?.totalCount ?? 0
+  const totalTeachers = response?.totalTeachers ?? totalCount
+  const activeTeachers = response?.activeTeachers ?? 0
+  const upcomingSessions = response?.upcomingSessions ?? 0
   const totalPages = response?.totalPages ?? 1
-
-  const statsCounts = React.useMemo(() => {
-    const active = teachers.filter((t) => t.isActive).length
-    const available = teachers.filter((t) => t.isAvailable !== false && t.isActive).length
-    const upcoming = teachers.reduce((acc, t) => acc + (t.availabilitySlots?.length || 0), 0)
-    return { active, available, upcoming }
-  }, [teachers])
 
   return (
     <div className="flex flex-col min-h-full">
@@ -62,12 +60,12 @@ export default function TeacherListPage() {
       />
 
       <main className="flex-1 p-6 md:p-8 flex flex-col gap-6 max-w-[1400px] w-full mx-auto">
-        {/* Top Stats Section */}
+        {/* Top Stats Section (Real Backend Counts) */}
         <TeacherStats
           totalCount={totalCount}
-          activeCount={statsCounts.active}
-          availableCount={statsCounts.available}
-          upcomingSessionsCount={statsCounts.upcoming}
+          totalTeachers={totalTeachers}
+          activeTeachers={activeTeachers}
+          upcomingSessions={upcomingSessions}
         />
 
         {/* Search & Filter Controls */}

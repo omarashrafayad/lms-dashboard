@@ -71,7 +71,6 @@ export function StudentTable({ data, serverPagination, pageSize }: StudentTableP
         cell: (_, student) => {
           const initials = getAvatarInitials(student.fullName)
           const colorClass = getAvatarColor(student.id || student.fullName || "")
-          const code = `STD-${(student.id || "").slice(0, 5).toUpperCase()}`
           return (
             <Link
               href={`/student/${student.id}`}
@@ -90,7 +89,7 @@ export function StudentTable({ data, serverPagination, pageSize }: StudentTableP
                   {student.fullName || "Unnamed Student"}
                 </span>
                 <span className="text-[11px] text-zinc-400 font-normal mt-0.5">
-                  {code}
+                  {student.studentCode}
                 </span>
               </div>
             </Link>
@@ -133,12 +132,12 @@ export function StudentTable({ data, serverPagination, pageSize }: StudentTableP
         ),
       },
       {
-        id: "average_score",
-        header: "AVERAGE SCORE",
+        id: "educationSystem",
+        header: "EDUCATION SYSTEM",
         headerClassName: "text-[11px] font-semibold tracking-wider text-zinc-400 uppercase",
         cell: (_, student) => (
-          <span className="text-sm font-bold text-zinc-900">
-            {student.averageScore !== undefined ? `${student.averageScore}%` : "85%"}
+          <span className="text-sm text-zinc-600">
+            {student.educationSystem}
           </span>
         ),
       },

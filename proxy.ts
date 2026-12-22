@@ -1,9 +1,21 @@
 import { NextRequest, NextResponse } from "next/server";
+import {
+  AUTH_COOKIE_NAME,
+  isTokenFormatValidAndUnexpired,
+} from "@/lib/auth/authCookie";
 
 export function proxy(request: NextRequest) {
-  const token = request.cookies.get("token")?.value;
-  const hasToken = !!token && token !== "undefined" && token !== "null";
+  const rawToken = request.cookies.get(AUTH_COOKIE_NAME)?.value;
+  const hasToken = isTokenFormatValidAndUnexpired(rawToken);
+  const hasExpiredOrInvalidCookie = Boolean(rawToken) && !hasToken;
   const { pathname, searchParams } = request.nextUrl;
+
+  const withCookieCleanup = (response: NextResponse) => {
+    if (hasExpiredOrInvalidCookie) {
+      response.cookies.delete(AUTH_COOKIE_NAME);
+    }
+    return response;
+  };
 
   const isLandingPage = pathname === "/";
   const isLoginPage = pathname === "/login" || pathname.startsWith("/login");
@@ -19,12 +31,12 @@ export function proxy(request: NextRequest) {
     if (hasToken && searchParams.get("preview") !== "true") {
       return NextResponse.redirect(new URL("/overview", request.url));
     }
-    return NextResponse.next();
+    return withCookieCleanup(NextResponse.next());
   }
 
   // Public catalog pages (All Instructors, Instructor Detail, All Courses, Course Detail)
   if (isPublicCatalogPage) {
-    return NextResponse.next();
+    return withCookieCleanup(NextResponse.next());
   }
 
   // If user is accessing the login page
@@ -32,12 +44,14 @@ export function proxy(request: NextRequest) {
     if (hasToken) {
       return NextResponse.redirect(new URL("/overview", request.url));
     }
-    return NextResponse.next();
+    return withCookieCleanup(NextResponse.next());
   }
 
-  // If user is accessing any protected page without a token
+  // If user is accessing any protected page without a valid token
   if (!hasToken) {
-    return NextResponse.redirect(new URL("/login", request.url));
+    return withCookieCleanup(
+      NextResponse.redirect(new URL("/login", request.url))
+    );
   }
 
   return NextResponse.next();

@@ -114,7 +114,7 @@ export default function CourseLessonViewPage({
           {/* Left Column (Span 2) */}
           <div className="lg:col-span-2 flex flex-col gap-6">
             {/* Media / Video Player Card */}
-            <div className="w-full bg-[#18181B] rounded-2xl border border-zinc-200/80 shadow-2xs aspect-video min-h-[360px] flex items-center justify-center relative overflow-hidden group">
+            <div className="w-full bg-[#162738] rounded-2xl border border-zinc-200/80 shadow-2xs aspect-video min-h-[360px] flex items-center justify-center relative overflow-hidden group">
               {activeVideoUrl && isPlaying ? (
                 <video
                   src={activeVideoUrl}

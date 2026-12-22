@@ -244,7 +244,7 @@ export function PlansGridView({
                     "w-full rounded-xl text-xs font-semibold h-9.5 transition-all cursor-pointer shadow-2xs",
                     isPopular
                       ? "bg-[#F59E0B] hover:bg-amber-500 text-white"
-                      : "bg-zinc-900 hover:bg-zinc-800 text-white"
+                      : "bg-[#243B53] hover:bg-[#1E3348] text-white"
                   )}
                 >
                   Assign to Student

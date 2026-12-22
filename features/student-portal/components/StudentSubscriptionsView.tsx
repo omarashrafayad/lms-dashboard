@@ -62,7 +62,7 @@ export function StudentSubscriptionsView() {
       </div>
 
       {/* Current Subscription Card with Duration Indicator */}
-      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-zinc-900 via-zinc-800 to-black text-white p-6 md:p-8 shadow-xl">
+      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#243B53] via-[#2B4662] to-[#1E3A54] text-white p-6 md:p-8 shadow-lg border border-[#243B53]/20">
         <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="flex flex-col gap-2 max-w-xl">
             <div className="flex items-center gap-2">

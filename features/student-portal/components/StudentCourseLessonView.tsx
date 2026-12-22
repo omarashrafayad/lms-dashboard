@@ -58,7 +58,7 @@ export function StudentCourseLessonView({
         <div className="flex items-center justify-between flex-wrap gap-3">
           <Link
             href="/student/courses"
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white text-xs font-bold transition-colors"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#243B53] hover:bg-[#1E3348] text-white text-xs font-bold transition-colors"
           >
             <ChevronLeft className="size-4" />
             <span>Back to My Courses</span>
@@ -173,7 +173,7 @@ export function StudentCourseLessonView({
                               `/student/quizzes/${quiz.id}/result?lessonId=${lessonId}&courseId=${courseId}`
                             )
                           }
-                          className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white text-xs font-bold transition-all cursor-pointer"
+                          className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#243B53] hover:bg-[#1E3348] text-white text-xs font-bold transition-all cursor-pointer"
                         >
                           <Award className="size-3.5" />
                           <span>View Result</span>
@@ -295,7 +295,7 @@ export function StudentCourseLessonView({
 
               {/* Next Lesson Card */}
               {nextLesson && (
-                <div className="p-5 rounded-3xl bg-zinc-900 text-white shadow-sm flex flex-col gap-3">
+                <div className="p-5 rounded-3xl bg-[#243B53] text-white shadow-sm flex flex-col gap-3">
                   <span className="text-[10px] font-bold uppercase tracking-wider text-amber-400">
                     Up Next
                   </span>

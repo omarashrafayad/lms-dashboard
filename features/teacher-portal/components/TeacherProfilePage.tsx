@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 import * as React from "react"
 import {
@@ -192,7 +192,7 @@ export function TeacherProfilePage() {
   }
 
   const formatDate = (iso?: string | null) => {
-    if (!iso) return "—"
+    if (!iso) return "â€”"
     try {
       return new Date(iso).toLocaleDateString("en-US", {
         year: "numeric",
@@ -205,7 +205,7 @@ export function TeacherProfilePage() {
   }
 
   const formatDateTime = (iso?: string) => {
-    if (!iso) return "—"
+    if (!iso) return "â€”"
     try {
       return new Date(iso).toLocaleString("en-US", {
         month: "short",
@@ -281,11 +281,11 @@ export function TeacherProfilePage() {
   return (
     <div className="flex flex-col gap-6 pb-12">
       {/* Top Profile Hero Card */}
-      <div className="relative overflow-hidden p-6 md:p-8 rounded-3xl bg-gradient-to-br from-zinc-900 via-zinc-900 to-amber-950 text-white shadow-lg flex flex-col md:flex-row md:items-center justify-between gap-6">
+      <div className="relative overflow-hidden p-6 md:p-8 rounded-3xl bg-gradient-to-br from-[#243B53] via-[#2B4662] to-[#1E3A54] text-white shadow-lg flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div className="absolute -right-12 -top-12 size-56 rounded-full bg-brand-orange/15 blur-3xl pointer-events-none" />
 
         <div className="relative z-10 flex items-center gap-5">
-          <div className="size-20 rounded-2xl overflow-hidden bg-zinc-800 border-2 border-brand-orange shadow-md flex items-center justify-center shrink-0">
+          <div className="size-20 rounded-2xl overflow-hidden bg-[#2F4B68] border-2 border-brand-orange shadow-md flex items-center justify-center shrink-0">
             {displayPhoto ? (
               <img
                 src={displayPhoto}
@@ -320,11 +320,11 @@ export function TeacherProfilePage() {
               {displayStage && <span>{displayStage}</span>}
               {displaySystem && (
                 <>
-                  <span>•</span>
+                  <span>â€¢</span>
                   <span>{displaySystem}</span>
                 </>
               )}
-              <span>•</span>
+              <span>â€¢</span>
               <span className="text-amber-300 font-bold">
                 {displayExp} Years Experience
               </span>
@@ -351,7 +351,7 @@ export function TeacherProfilePage() {
           <button
             type="button"
             onClick={() => setActiveTab("edit")}
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white border border-white/10 font-bold text-xs shadow-2xs transition-all cursor-pointer"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#2F4B68] hover:bg-[#385879] text-white border border-white/10 font-bold text-xs shadow-2xs transition-all cursor-pointer"
           >
             <Pencil className="size-3.5 text-brand-orange" />
             <span>Edit Profile</span>
@@ -458,7 +458,7 @@ export function TeacherProfilePage() {
               className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                 isActive
                   ? "bg-brand-orange text-white shadow-2xs"
-                  : "bg-zinc-800/80 text-white hover:bg-zinc-900"
+                  : "bg-[#243B53]/90 text-white hover:bg-[#243B53]"
               }`}
             >
               <Icon className="size-3.5" />
@@ -498,7 +498,7 @@ export function TeacherProfilePage() {
                   Full Name
                 </span>
                 <span className="text-sm font-bold text-zinc-900">
-                  {displayFullName || "—"}
+                  {displayFullName || "â€”"}
                 </span>
               </div>
               <div className="p-4 rounded-2xl bg-zinc-50 border border-zinc-200/70">
@@ -506,7 +506,7 @@ export function TeacherProfilePage() {
                   Email Address
                 </span>
                 <span className="text-sm font-bold text-zinc-900 truncate block">
-                  {displayEmail || "—"}
+                  {displayEmail || "â€”"}
                 </span>
               </div>
               <div className="p-4 rounded-2xl bg-zinc-50 border border-zinc-200/70">
@@ -514,7 +514,7 @@ export function TeacherProfilePage() {
                   Phone Number
                 </span>
                 <span className="text-sm font-bold text-zinc-900">
-                  {displayPhone || "—"}
+                  {displayPhone || "â€”"}
                 </span>
               </div>
               <div className="p-4 rounded-2xl bg-zinc-50 border border-zinc-200/70">
@@ -522,7 +522,7 @@ export function TeacherProfilePage() {
                   National ID
                 </span>
                 <span className="text-sm font-bold text-zinc-900">
-                  {teacher?.nationalId || "—"}
+                  {teacher?.nationalId || "â€”"}
                 </span>
               </div>
               <div className="p-4 rounded-2xl bg-zinc-50 border border-zinc-200/70">
@@ -530,7 +530,7 @@ export function TeacherProfilePage() {
                   Gender & Birth Date
                 </span>
                 <span className="text-sm font-bold text-zinc-900 capitalize">
-                  {displayGender || "—"} • {formatDate(displayDob)}
+                  {displayGender || "â€”"} â€¢ {formatDate(displayDob)}
                 </span>
               </div>
               <div className="p-4 rounded-2xl bg-zinc-50 border border-zinc-200/70">
@@ -551,7 +551,7 @@ export function TeacherProfilePage() {
                   Qualifications
                 </span>
                 <p className="font-semibold text-zinc-800 leading-relaxed">
-                  {displayQualifications || "—"}
+                  {displayQualifications || "â€”"}
                 </p>
               </div>
               <div className="p-5 rounded-2xl bg-zinc-50 border border-zinc-200/70 flex flex-col gap-1.5">
@@ -559,7 +559,7 @@ export function TeacherProfilePage() {
                   Biography
                 </span>
                 <p className="text-zinc-700 leading-relaxed">
-                  {displayBio || "—"}
+                  {displayBio || "â€”"}
                 </p>
               </div>
             </div>
@@ -597,7 +597,7 @@ export function TeacherProfilePage() {
                           {sp.subjectName}
                         </span>
                         <span className="text-[11px] text-zinc-500 truncate">
-                          {sp.academicStageName} • {sp.teachingLevelName}
+                          {sp.academicStageName} â€¢ {sp.teachingLevelName}
                         </span>
                       </div>
                     </div>
@@ -660,7 +660,7 @@ export function TeacherProfilePage() {
                         </span>
                       </div>
                       <span className="text-zinc-500">
-                        {s.courseOrSubject} • {s.studentName} ({s.studentCount})
+                        {s.courseOrSubject} â€¢ {s.studentName} ({s.studentCount})
                       </span>
                       <span className="text-zinc-500 flex items-center gap-1.5">
                         <Clock className="size-3.5 text-brand-orange" />
@@ -694,7 +694,7 @@ export function TeacherProfilePage() {
                         </span>
                       </div>
                       <span className="text-zinc-500">
-                        {s.courseOrSubject} • {s.studentName} ({s.studentCount})
+                        {s.courseOrSubject} â€¢ {s.studentName} ({s.studentCount})
                       </span>
                       <span className="text-zinc-500 flex items-center gap-1.5">
                         <Clock className="size-3.5 text-zinc-400" />

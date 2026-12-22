@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 import * as React from "react"
 import {
@@ -87,7 +87,7 @@ export function StudentAssignmentsView() {
             onClick={() => setActiveTab(tab.key)}
             className={`flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
               activeTab === tab.key
-                ? "bg-white text-zinc-950 font-bold shadow-2xs border border-zinc-200/60"
+                ? "bg-white text-[#1E3348] font-bold shadow-2xs border border-zinc-200/60"
                 : "text-zinc-600 hover:text-zinc-900"
             }`}
           >
@@ -153,7 +153,7 @@ export function StudentAssignmentsView() {
                   {asg.title}
                 </h3>
                 <span className="text-xs text-zinc-400">
-                  {asg.course} • Teacher: {asg.teacherName}
+                  {asg.course} â€¢ Teacher: {asg.teacherName}
                 </span>
               </div>
 

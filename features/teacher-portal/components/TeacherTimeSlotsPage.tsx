@@ -403,7 +403,7 @@ export function TeacherTimeSlotsPage() {
               onClick={() => setSelectedDayFilter("all")}
               className={`px-3 py-1.5 rounded-xl text-xs font-bold border transition-all cursor-pointer ${
                 selectedDayFilter === "all"
-                  ? "bg-zinc-900 text-white border-zinc-900"
+                  ? "bg-[#243B53] text-white border-[#243B53]"
                   : "bg-zinc-50 text-zinc-600 border-zinc-200/80 hover:border-brand-orange"
               }`}
             >

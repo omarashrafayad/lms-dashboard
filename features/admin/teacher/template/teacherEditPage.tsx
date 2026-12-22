@@ -16,6 +16,7 @@ import {
   SlotItem,
 } from "../schema/teacher.schema"
 import { useTeacher, useUpdateTeacher } from "../hooks/useTeachers"
+import { useGenders } from "@/features/admin/reference-data/hooks/useReferenceData"
 import { buildUpdateTeacherFormData } from "../utils/teacherFormData"
 import {
   TeacherBasicInfoCard,
@@ -128,12 +129,14 @@ export default function TeacherEditPage({ teacherId }: TeacherEditPageProps) {
   const router = useRouter()
 
   const { data: teacher, isLoading: isTeacherLoading } = useTeacher(teacherId)
+  const { data: genders = [] } = useGenders()
   const updateTeacherMutation = useUpdateTeacher()
 
   const [profilePictureFile, setProfilePictureFile] = React.useState<File | null>(null)
   const [degreeFile, setDegreeFile] = React.useState<File | null>(null)
   const [nationalIdFile, setNationalIdFile] = React.useState<File | null>(null)
-  const existingProfilePhotoUrl = teacher?.profilePhotoUrl ?? null
+  const existingProfilePhotoUrl =
+    teacher?.profilePhotoUrl || teacher?.profileImage || null
   const existingDegreeUrl = teacher?.universityDegreeCertificateUrl ?? null
   const existingNationalIdUrl = teacher?.nationalIdDocumentUrl ?? null
 
@@ -257,14 +260,24 @@ export default function TeacherEditPage({ teacherId }: TeacherEditPageProps) {
       })
     }
 
+    const matchedGenderId =
+      teacher.genderId ||
+      (teacher.gender
+        ? genders.find(
+            (g) => g.name.trim().toLowerCase() === teacher.gender!.trim().toLowerCase()
+          )?.id || ""
+        : "")
+
     reset({
       fullName: teacher.fullName || "",
+      email: teacher.email || "",
       phoneNumber: teacher.phoneNumber || "",
       nationalId: teacher.nationalId || "",
       dateOfBirth: dob,
-      genderId: "", // will match gender once loaded or user picks
+      genderId: matchedGenderId,
       qualifications: teacher.qualifications || "",
       yearsOfExperience: teacher.yearsOfExperience ?? 0,
+      CostPerHour: teacher.costPerHour ?? "",
       bio: teacher.bio || "",
       history: teacher.history || "",
       isActive: teacher.isActive,
@@ -275,6 +288,25 @@ export default function TeacherEditPage({ teacherId }: TeacherEditPageProps) {
       availability: populatedAvailability,
     })
   }, [teacher, reset])
+
+  // If genders load after teacher and genderId wasn't directly provided, match by teacher.gender name
+  React.useEffect(() => {
+    if (!teacher || genders.length === 0) return
+    const currentGenderId = getValues("genderId")
+    if (currentGenderId) return
+
+    const resolvedId =
+      teacher.genderId ||
+      (teacher.gender
+        ? genders.find(
+            (g) => g.name.trim().toLowerCase() === teacher.gender!.trim().toLowerCase()
+          )?.id || ""
+        : "")
+
+    if (resolvedId) {
+      setValue("genderId", resolvedId, { shouldValidate: false, shouldDirty: false })
+    }
+  }, [teacher, genders, getValues, setValue])
 
   const toggleId = (field: MultiSelectField, id: string) => {
     const current = getValues(field) ?? []

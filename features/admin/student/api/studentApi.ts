@@ -5,13 +5,14 @@ import {
   CreateStudentPayload,
   UpdateStudentPayload,
   StudentQueryParams,
+  StudentsPaginatedResponse,
 } from "../types/student.types";
 import { BillingStudentFinanceOverview } from "../types/studentProfile.types";
-import { PaginatedResponse, normalizePaginatedResponse } from "@/types/pagination";
+import { normalizePaginatedResponse } from "@/types/pagination";
 
 export const getStudents = async (
   params: StudentQueryParams = {}
-): Promise<PaginatedResponse<ApiStudent>> => {
+): Promise<StudentsPaginatedResponse> => {
   const queryParams: Record<string, any> = {};
   if (params.page !== undefined) queryParams.page = params.page;
   if (params.pageSize !== undefined) queryParams.pageSize = params.pageSize;
@@ -25,7 +26,18 @@ export const getStudents = async (
     params: Object.keys(queryParams).length > 0 ? queryParams : undefined,
   });
 
-  return normalizePaginatedResponse<ApiStudent>(res.data, params.page, params.pageSize);
+  const raw = res.data?.data ?? res.data ?? {};
+  const normalized = normalizePaginatedResponse<ApiStudent>(res.data, params.page, params.pageSize);
+
+  return {
+    ...normalized,
+    totalStudents:
+      typeof raw.totalStudents === "number" ? raw.totalStudents : normalized.totalCount,
+    activeStudents:
+      typeof raw.activeStudents === "number" ? raw.activeStudents : 0,
+    newThisMonth:
+      typeof raw.newThisMonth === "number" ? raw.newThisMonth : 0,
+  };
 };
 
 export const createStudent = async (data: CreateStudentPayload) => {
@@ -53,6 +65,8 @@ export const getStudentById = async (studentId: string): Promise<ApiStudentWithP
     dateOfBirth: profile.dateOfBirth || data.dateOfBirth || "",
     status: profile.status || data.status || "Active",
     createdAt: profile.createdAt || data.createdAt || "",
+    studentCode: profile.studentCode ?? data.studentCode ?? null,
+    profilePhotoUrl: profile.profilePhotoUrl ?? data.profilePhotoUrl ?? null,
   };
 };
 

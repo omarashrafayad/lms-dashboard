@@ -69,19 +69,28 @@ export function TeacherTable({ data, serverPagination, pageSize }: TeacherTableP
         cell: (_, teacher) => {
           const initials = getAvatarInitials(teacher.fullName)
           const colorClass = getAvatarColor(teacher.id || teacher.fullName || "")
+          const photoUrl = teacher.profilePhotoUrl || teacher.profileImage
           return (
             <Link
               href={`/teacher/${teacher.id}`}
               className="flex items-center gap-3 group/teacher cursor-pointer"
             >
-              <div
-                className={cn(
-                  "size-9 rounded-full font-semibold text-xs flex items-center justify-center shrink-0 select-none transition-transform group-hover/teacher:scale-105",
-                  colorClass
-                )}
-              >
-                {initials}
-              </div>
+              {photoUrl ? (
+                <img
+                  src={photoUrl}
+                  alt={teacher.fullName || "Teacher"}
+                  className="size-9 rounded-full object-cover shrink-0 border border-zinc-200 transition-transform group-hover/teacher:scale-105"
+                />
+              ) : (
+                <div
+                  className={cn(
+                    "size-9 rounded-full font-semibold text-xs flex items-center justify-center shrink-0 select-none transition-transform group-hover/teacher:scale-105",
+                    colorClass
+                  )}
+                >
+                  {initials}
+                </div>
+              )}
               <span className="font-bold text-sm text-zinc-900 leading-tight group-hover/teacher:text-brand-orange transition-colors">
                 {teacher.fullName || "Unnamed Teacher"}
               </span>
@@ -109,62 +118,53 @@ export function TeacherTable({ data, serverPagination, pageSize }: TeacherTableP
         header: "SUBJECTS",
         headerClassName: "text-[11px] font-semibold tracking-wider text-zinc-400 uppercase",
         cell: (_, teacher) => {
-          const subjectSet = new Set<string>()
-          if (teacher.specializations && Array.isArray(teacher.specializations)) {
-            teacher.specializations.forEach((s) => {
-              if (s.subjectName) subjectSet.add(s.subjectName)
-            })
-          }
-          const subjects = Array.from(subjectSet)
+          const subjects = Array.from(
+            new Set(
+              (teacher.specializations || [])
+                .map((e) => e.subjectName)
+                .filter(Boolean) as string[]
+            )
+          )
           return (
             <span className="text-sm text-zinc-600">
-              {subjects.length > 0 ? subjects.join(", ") : "General"}
+              {subjects.length > 0 ? subjects.join(", ") : "—"}
             </span>
           )
         },
       },
       {
-        id: "availability",
-        header: "AVAILABILITY",
+        id: "academicStageName",
+        header: "ACADEMIC STAGE",
         headerClassName: "text-[11px] font-semibold tracking-wider text-zinc-400 uppercase",
         cell: (_, teacher) => {
-          const status =
-            teacher.isAvailable === false
-              ? "Unavailable"
-              : !teacher.isActive
-                ? "Offline"
-                : "Available"
-
-          const config =
-            status === "Available"
-              ? { pill: "text-emerald-700 bg-emerald-50 border-emerald-200/70", dot: "bg-emerald-500" }
-              : status === "Unavailable"
-                ? { pill: "text-rose-700 bg-rose-50 border-rose-200/70", dot: "bg-rose-500" }
-                : { pill: "text-zinc-600 bg-zinc-100 border-zinc-200", dot: "bg-zinc-400" }
-
+          const stages = Array.from(
+            new Set(
+              (teacher.specializations || [])
+                .map((e) => e.academicStageName)
+                .filter(Boolean) as string[]
+            )
+          )
           return (
-            <span
-              className={cn(
-                "inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium border",
-                config.pill
-              )}
-            >
-              <span className={cn("size-1.5 rounded-full", config.dot)} />
-              {status}
+            <span className="text-sm text-zinc-600">
+              {stages.length > 0 ? stages.join(", ") : teacher.educationStage || "—"}
             </span>
           )
         },
       },
       {
-        id: "upcoming_sessions",
-        header: "UPCOMING SESSIONS",
-        headerClassName: "text-[11px] font-semibold tracking-wider text-zinc-400 uppercase text-center",
-        className: "text-center",
-        cell: (_, teacher) => (
-          <span className="text-sm font-bold text-zinc-800">
-            {teacher.availabilitySlots?.length ?? 0}
-          </span>
-        ),
+        id: "Rating",
+        header: "RATING",
+        headerClassName: "text-[11px] font-semibold tracking-wider text-zinc-400 uppercase",
+        cell: (_, teacher) => {
+          const ratingValue = teacher.rating ?? teacher.reviews?.averageRating
+          return (
+            <span className="text-sm text-zinc-600">
+              {ratingValue !== null && ratingValue !== undefined
+                ? Number(ratingValue).toFixed(1)
+                : "—"}
+            </span>
+          )
+        },
       },
       {
         id: "status",
@@ -198,7 +198,7 @@ export function TeacherTable({ data, serverPagination, pageSize }: TeacherTableP
         headerClassName: "text-[11px] font-semibold tracking-wider text-zinc-400 uppercase",
         cell: (_, teacher) => (
           <span className="text-sm text-zinc-500">
-            {formatDate(teacher.createdAt)}
+            {formatDate(teacher.lastActivity || teacher.createdAt)}
           </span>
         ),
       },

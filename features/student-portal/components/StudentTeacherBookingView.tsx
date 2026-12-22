@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 import * as React from "react"
 import { useRouter } from "next/navigation"
@@ -178,7 +178,7 @@ export function StudentTeacherBookingView({
           <button
             type="button"
             onClick={() => router.push("/student/teachers")}
-            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white text-xs font-bold transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#243B53] hover:bg-[#1E3348] text-white text-xs font-bold transition-colors cursor-pointer"
           >
             <ChevronLeft className="size-4" />
             <span>Back to My Teachers</span>
@@ -345,7 +345,7 @@ export function StudentTeacherBookingView({
                           className={`px-3.5 py-2 rounded-xl font-bold text-xs transition-all cursor-pointer ${
                             durationMinutes === dur
                               ? "bg-brand-orange text-white shadow-2xs"
-                              : "bg-zinc-900 text-white hover:bg-zinc-800"
+                              : "bg-[#243B53] text-white hover:bg-[#1E3348]"
                           }`}
                         >
                           {dur} mins
@@ -449,13 +449,13 @@ export function StudentTeacherBookingView({
                               ? "bg-zinc-100 text-zinc-400 border-zinc-200 cursor-not-allowed line-through"
                               : isSlotSelected
                               ? "bg-brand-orange text-white border-brand-orange shadow-2xs cursor-pointer"
-                              : "bg-zinc-900 hover:bg-zinc-800 text-white border-zinc-900 cursor-pointer"
+                              : "bg-[#243B53] hover:bg-[#1E3348] text-white border-[#243B53] cursor-pointer"
                           }`}
                         >
                           <span>{slot.time || slot.startTime}</span>
                           {slot.endTimeLabel && (
                             <span className="text-[10px] opacity-80">
-                              → {slot.endTimeLabel}
+                              â†’ {slot.endTimeLabel}
                             </span>
                           )}
                         </button>
@@ -542,7 +542,7 @@ export function StudentTeacherBookingView({
 
                 {/* Rendered Quote Result from POST /sessions/quote */}
                 {quoteResult && (
-                  <div className="mt-2 p-4 rounded-2xl bg-gradient-to-br from-zinc-900 to-amber-950 text-white flex flex-col gap-3">
+                  <div className="mt-2 p-4 rounded-2xl bg-gradient-to-br from-[#243B53] to-[#1E3A54] text-white flex flex-col gap-3">
                     <div className="flex items-center justify-between">
                       <span className="text-[10px] font-bold uppercase tracking-wider text-amber-300">
                         Calculated Quote

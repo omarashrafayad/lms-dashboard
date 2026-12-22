@@ -1,8 +1,15 @@
 "use server";
-import serverAxios from "@/lib/axios/serverAxios"
+import serverAxios from "@/lib/axios/serverAxios";
 import { cookies } from "next/headers";
 import { AxiosError } from "axios";
-import { AuthActionResult, AuthResponse } from "@/features/auth/types/auth.types";
+import {
+  AuthActionResult,
+  AuthResponse,
+} from "@/features/auth/types/auth.types";
+import {
+  AUTH_COOKIE_NAME,
+  isTokenFormatValidAndUnexpired,
+} from "@/lib/auth/authCookie";
 
 async function postAuth(
   endpoint: string,
@@ -15,9 +22,10 @@ async function postAuth(
     if (token) {
       const cookieStore = await cookies();
       cookieStore.set({
-        name: "token",
+        name: AUTH_COOKIE_NAME,
         value: token,
         httpOnly: true,
+        sameSite: "lax",
         path: "/",
         maxAge: 60 * 60 * 24 * 7,
       });
@@ -39,38 +47,51 @@ export const loginAction = async (data: { email: string; password: string }) =>
   postAuth("auth/login", data);
 
 export async function getProfile() {
+  const cookieStore = await cookies();
+  const token = cookieStore.get(AUTH_COOKIE_NAME)?.value;
+
+  if (!token || token === "undefined" || token === "null") {
+    return {
+      user: null,
+      token: null,
+      isInvalidToken: false,
+    };
+  }
+
+  if (!isTokenFormatValidAndUnexpired(token)) {
+    return {
+      user: null,
+      token: null,
+      isInvalidToken: true,
+    };
+  }
+
   try {
-    const cookieStore = await cookies();
-    const token = cookieStore.get("token")?.value;
-
-    if (!token || token === "undefined" || token === "null") {
-      return {
-        user: null,
-        token: null,
-      };
-    }
-
     const response = await serverAxios.get("users/me");
     return {
       user: response.data || null,
       token,
+      isInvalidToken: false,
     };
   } catch (error) {
-    if (error instanceof AxiosError) {
-      if (error.response?.status === 401) {
-        return { user: null, token: null };
-      }
+    if (error instanceof AxiosError && error.response?.status === 401) {
+      return {
+        user: null,
+        token: null,
+        isInvalidToken: true,
+      };
     }
 
     return {
       user: null,
       token: null,
+      isInvalidToken: false,
     };
   }
 }
 
 export async function logoutAction() {
   const cookieStore = await cookies();
-  cookieStore.delete("token");
+  cookieStore.delete(AUTH_COOKIE_NAME);
   cookieStore.delete("role");
 }

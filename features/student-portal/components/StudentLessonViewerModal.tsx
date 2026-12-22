@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 import * as React from "react"
 import {
@@ -63,12 +63,12 @@ export function StudentLessonViewerModal({
   const currentVideo = videos[selectedVideoIndex] || videos[0]
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-xs animate-in fade-in duration-200">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#1E3A54]/70 backdrop-blur-xs animate-in fade-in duration-200">
       <div className="relative w-full max-w-5xl bg-white rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[92vh]">
         {/* Top Header Bar */}
         <div className="flex items-center justify-between px-6 py-4 border-b border-zinc-100 bg-zinc-50/80">
           <div className="flex items-center gap-3 min-w-0">
-            <span className="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-amber-400 text-zinc-950">
+            <span className="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-amber-400 text-[#1E3348]">
               Lesson {lesson?.lessonOrder || 1}
             </span>
             <div className="flex flex-col min-w-0">
@@ -76,7 +76,7 @@ export function StudentLessonViewerModal({
                 {lesson?.name || "Loading lesson..."}
               </h2>
               <span className="text-[11px] text-zinc-400 truncate">
-                {course?.name} • Duration: {lesson?.durationMinutes || 45} mins
+                {course?.name} â€¢ Duration: {lesson?.durationMinutes || 45} mins
               </span>
             </div>
           </div>
@@ -162,12 +162,12 @@ export function StudentLessonViewerModal({
                 <div className="flex flex-col gap-4">
                   {videos.length > 0 ? (
                     <>
-                      <div className="relative aspect-video w-full rounded-2xl overflow-hidden bg-zinc-950 flex flex-col justify-between p-4 shadow-inner group">
+                      <div className="relative aspect-video w-full rounded-2xl overflow-hidden bg-[#243B53] flex flex-col justify-between p-4 shadow-inner group">
                         <div className="absolute inset-0 flex items-center justify-center">
                           <button
                             type="button"
                             onClick={() => setIsPlaying(!isPlaying)}
-                            className="size-16 rounded-full bg-brand-orange hover:brightness-110 text-zinc-950 flex items-center justify-center shadow-xl transition-all transform hover:scale-110 cursor-pointer"
+                            className="size-16 rounded-full bg-brand-orange hover:brightness-110 text-[#1E3348] flex items-center justify-center shadow-xl transition-all transform hover:scale-110 cursor-pointer"
                           >
                             {isPlaying ? (
                               <Pause className="size-7 fill-current" />
@@ -179,16 +179,16 @@ export function StudentLessonViewerModal({
 
                         {/* Top Info Overlay */}
                         <div className="relative z-10 flex items-center justify-between text-white text-xs opacity-90">
-                          <span className="font-semibold bg-black/50 px-3 py-1 rounded-full backdrop-blur-xs">
+                          <span className="font-semibold bg-[#243B53]/65 px-3 py-1 rounded-full backdrop-blur-xs">
                             {currentVideo?.title || lesson?.name}
                           </span>
-                          <span className="text-[11px] text-zinc-300 bg-black/50 px-2.5 py-1 rounded-full backdrop-blur-xs">
+                          <span className="text-[11px] text-zinc-300 bg-[#243B53]/65 px-2.5 py-1 rounded-full backdrop-blur-xs">
                             HD 1080p
                           </span>
                         </div>
 
                         {/* Bottom Controls Bar */}
-                        <div className="relative z-10 flex flex-col gap-2 bg-gradient-to-t from-black/80 via-black/40 to-transparent p-3 rounded-xl">
+                        <div className="relative z-10 flex flex-col gap-2 bg-gradient-to-t from-[#1E3A54]/80 via-[#243B53]/40 to-transparent p-3 rounded-xl">
                           <div className="w-full h-1.5 rounded-full bg-white/20 overflow-hidden cursor-pointer">
                             <div className="h-full w-2/5 bg-amber-400 rounded-full" />
                           </div>
@@ -261,7 +261,7 @@ export function StudentLessonViewerModal({
                                 {mat.title}
                               </span>
                               <span className="text-[10px] text-zinc-400">
-                                PDF Document • {(mat.fileSize / (1024 * 1024)).toFixed(1)} MB
+                                PDF Document â€¢ {(mat.fileSize / (1024 * 1024)).toFixed(1)} MB
                               </span>
                             </div>
                           </div>
@@ -270,7 +270,7 @@ export function StudentLessonViewerModal({
                             href={mat.fileUrl || mat.filePath || "#"}
                             target="_blank"
                             rel="noreferrer"
-                            className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-amber-400 hover:brightness-105 text-zinc-950 font-bold text-xs shadow-2xs shrink-0 cursor-pointer"
+                            className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-amber-400 hover:brightness-105 text-[#1E3348] font-bold text-xs shadow-2xs shrink-0 cursor-pointer"
                           >
                             <Download className="size-3.5" />
                             <span>Download</span>
@@ -374,7 +374,7 @@ export function StudentLessonViewerModal({
             <button
               type="button"
               onClick={() => onSelectLesson && onSelectLesson(nextLesson.id)}
-              className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand-orange hover:brightness-105 text-zinc-950 font-bold text-xs shadow-sm shadow-amber-400/20 transition-all cursor-pointer"
+              className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand-orange hover:brightness-105 text-[#1E3348] font-bold text-xs shadow-sm shadow-amber-400/20 transition-all cursor-pointer"
             >
               <span>Next: {nextLesson.name}</span>
               <ArrowRight className="size-4" />

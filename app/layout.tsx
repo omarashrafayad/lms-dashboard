@@ -15,13 +15,17 @@ export const metadata = {
 };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  const { user, token } = await getProfile();
+  const { user, token, isInvalidToken } = await getProfile();
 
   return (
     <html lang="en" className={cn("font-sans", geist.variable)}>
       <body className="antialiased bg-background text-foreground">
         <Providers>
-          <AuthInitializer user={user} token={token} />
+          <AuthInitializer
+            user={user}
+            token={token}
+            isInvalidToken={isInvalidToken}
+          />
           <Toaster />
         <main className="min-h-screen">
             {children}

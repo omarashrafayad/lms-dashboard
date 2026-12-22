@@ -22,11 +22,11 @@ const weeklyData: DailyActivity[] = [
 ]
 
 const PALETTE = [
-  { color: "bg-amber-400", textColor: "text-amber-600", bgColor: "bg-amber-50" },
-  { color: "bg-blue-500", textColor: "text-blue-600", bgColor: "bg-blue-50" },
-  { color: "bg-purple-500", textColor: "text-purple-600", bgColor: "bg-purple-50" },
-  { color: "bg-emerald-500", textColor: "text-emerald-600", bgColor: "bg-emerald-50" },
-  { color: "bg-rose-500", textColor: "text-rose-600", bgColor: "bg-rose-50" },
+  { color: "bg-gradient-to-r from-[#FFB543] to-[#F59E0B]", textColor: "text-[#D97706]", bgColor: "bg-amber-50" },
+  { color: "bg-[#243B53]", textColor: "text-[#243B53]", bgColor: "bg-[#243B53]/10" },
+  { color: "bg-[#3B5D80]", textColor: "text-[#243B53]", bgColor: "bg-[#243B53]/10" },
+  { color: "bg-[#0D9488]", textColor: "text-[#0D9488]", bgColor: "bg-teal-50" },
+  { color: "bg-amber-400", textColor: "text-amber-700", bgColor: "bg-amber-50" },
 ]
 
 export interface OverviewChartsProps {
@@ -57,8 +57,8 @@ export function OverviewCharts({
         name: "National Curriculum",
         count: 0,
         percentage: 0,
-        color: "bg-amber-400",
-        textColor: "text-amber-600",
+        color: "bg-[#F59E0B]",
+        textColor: "text-[#D97706]",
         bgColor: "bg-amber-50",
       },
     ]
@@ -71,8 +71,8 @@ export function OverviewCharts({
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 border-b border-zinc-100">
           <div>
             <div className="flex items-center gap-2">
-              <BarChart3 className="size-4 text-brand-orange" />
-              <h2 className="text-base font-semibold text-zinc-900">
+              <BarChart3 className="size-4 text-[#F59E0B]" />
+              <h2 className="text-base font-bold text-[#243B53]">
                 Weekly Session Activity
               </h2>
             </div>
@@ -83,12 +83,12 @@ export function OverviewCharts({
 
           <div className="flex items-center gap-4 text-xs">
             <div className="flex items-center gap-1.5">
-              <span className="size-2.5 rounded-full bg-brand-orange" />
-              <span className="text-zinc-600 font-medium">Completed</span>
+              <span className="size-2.5 rounded-full bg-[#F59E0B]" />
+              <span className="text-[#243B53] font-semibold">Selected</span>
             </div>
             <div className="flex items-center gap-1.5">
-              <span className="size-2.5 rounded-full bg-zinc-200" />
-              <span className="text-zinc-400">Scheduled</span>
+              <span className="size-2.5 rounded-full bg-[#243B53]" />
+              <span className="text-zinc-500 font-medium">Completed</span>
             </div>
           </div>
         </div>
@@ -111,21 +111,21 @@ export function OverviewCharts({
                   <div
                     className={`text-[11px] font-semibold transition-opacity duration-200 ${
                       isSelected
-                        ? "opacity-100 text-brand-orange font-bold"
-                        : "opacity-0 group-hover:opacity-100 text-zinc-600"
+                        ? "opacity-100 text-[#D97706] font-bold"
+                        : "opacity-0 group-hover:opacity-100 text-[#243B53]"
                     }`}
                   >
                     {item.completed}
                   </div>
 
                   {/* Bar container */}
-                  <div className="w-full max-w-[36px] h-36 bg-zinc-100/80 rounded-xl relative overflow-hidden flex items-end">
+                  <div className="w-full max-w-[36px] h-36 bg-[#243B53]/8 rounded-xl relative overflow-hidden flex items-end">
                     <div
                       style={{ height: `${completedHeight}%` }}
                       className={`w-full rounded-xl transition-all duration-300 ${
                         isSelected
-                          ? "bg-brand-orange shadow-xs"
-                          : "bg-amber-300 group-hover:bg-brand-orange/80"
+                          ? "bg-gradient-to-t from-[#F59E0B] to-[#FFB543] shadow-xs"
+                          : "bg-[#243B53]/80 group-hover:bg-[#F59E0B]"
                       }`}
                     />
                   </div>
@@ -134,8 +134,8 @@ export function OverviewCharts({
                   <span
                     className={`text-xs transition-colors ${
                       isSelected
-                        ? "font-bold text-zinc-900"
-                        : "font-medium text-zinc-400 group-hover:text-zinc-700"
+                        ? "font-bold text-[#243B53]"
+                        : "font-medium text-zinc-400 group-hover:text-[#243B53]"
                     }`}
                   >
                     {item.day}
@@ -149,10 +149,10 @@ export function OverviewCharts({
         {/* Chart Footer Stats */}
         <div className="mt-4 pt-4 border-t border-zinc-100 flex items-center justify-between text-xs text-zinc-500">
           <div className="flex items-center gap-1.5">
-            <span className="font-semibold text-zinc-900">289</span>
+            <span className="font-bold text-[#243B53]">289</span>
             <span>Total sessions completed this week</span>
           </div>
-          <span className="text-brand-green font-medium flex items-center gap-0.5">
+          <span className="text-[#0D9488] font-semibold flex items-center gap-0.5">
             <ArrowUpRight className="size-3.5" /> 93.8% Attendance Rate
           </span>
         </div>
@@ -162,9 +162,9 @@ export function OverviewCharts({
       <div className="p-6 rounded-2xl bg-white border border-zinc-200/80 shadow-2xs flex flex-col justify-between">
         <div>
           <div className="flex items-center gap-2 pb-5 border-b border-zinc-100">
-            <PieChart className="size-4 text-purple-600" />
+            <PieChart className="size-4 text-[#243B53]" />
             <div>
-              <h2 className="text-base font-semibold text-zinc-900">
+              <h2 className="text-base font-bold text-[#243B53]">
                 Curriculum Systems
               </h2>
               <p className="text-xs text-zinc-400 mt-0.5">
@@ -178,22 +178,24 @@ export function OverviewCharts({
             {systems.map((sys) => (
               <div key={sys.name} className="flex flex-col gap-1.5">
                 <div className="flex items-center justify-between text-xs">
-                  <span className="font-medium text-zinc-800">{sys.name}</span>
+                  <span className="font-semibold text-[#243B53] capitalize">{sys.name}</span>
                   <div className="flex items-center gap-2">
                     <span className="text-zinc-400 font-normal">
                       {sys.count.toLocaleString()} students
                     </span>
-                    <span className="font-bold text-zinc-900">
+                    <span className="font-bold text-[#243B53]">
                       {sys.percentage}%
                     </span>
                   </div>
                 </div>
 
                 {/* Progress track */}
-                <div className="w-full h-2.5 bg-zinc-100 rounded-full overflow-hidden">
+                <div className="w-full h-2.5 bg-[#243B53]/8 rounded-full overflow-hidden">
                   <div
                     className={`h-full rounded-full transition-all duration-500 ${sys.color}`}
-                    style={{ width: `${Math.min(100, Math.max(sys.count > 0 ? 4 : 0, sys.percentage))}%` }}
+                    style={{
+                      width: `${Math.min(100, Math.max(sys.count > 0 ? 4 : 0, sys.percentage))}%`,
+                    }}
                   />
                 </div>
               </div>
@@ -202,9 +204,9 @@ export function OverviewCharts({
         </div>
 
         {/* Summary Pill Box */}
-        <div className="mt-6 p-3.5 rounded-xl bg-zinc-50/80 border border-zinc-100 flex items-center justify-between text-xs">
-          <span className="text-zinc-500">Total Enrolled Students</span>
-          <span className="font-bold text-zinc-900">
+        <div className="mt-6 p-3.5 rounded-xl bg-[#243B53]/6 border border-[#243B53]/12 flex items-center justify-between text-xs">
+          <span className="text-[#243B53]/75 font-medium">Total Enrolled Students</span>
+          <span className="font-extrabold text-[#243B53]">
             {totalStudents.toLocaleString()}
           </span>
         </div>

@@ -100,7 +100,7 @@ export function ConfigSectionManager() {
               onClick={() => setSubTab(t.id as typeof subTab)}
               className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                 subTab === t.id
-                  ? "bg-zinc-900 text-white"
+                  ? "bg-[#243B53] text-white"
                   : "text-zinc-500 hover:text-zinc-900"
               }`}
             >
@@ -151,7 +151,7 @@ export function ConfigSectionManager() {
                   placeholder="/INNOVATION LOGO.png"
                 />
               </div>
-              <label className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-zinc-900 hover:bg-brand-orange text-white text-xs font-bold cursor-pointer shrink-0">
+              <label className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#243B53] hover:bg-brand-orange text-white text-xs font-bold cursor-pointer shrink-0">
                 <Upload className="size-3.5" />
                 <span>Upload Logo</span>
                 <input
@@ -308,7 +308,7 @@ export function ConfigSectionManager() {
                   onChange={(v) => setField("heroImageUrl", v)}
                 />
               </div>
-              <label className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-zinc-900 hover:bg-brand-orange text-white text-xs font-bold cursor-pointer shrink-0">
+              <label className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#243B53] hover:bg-brand-orange text-white text-xs font-bold cursor-pointer shrink-0">
                 <Upload className="size-3.5" />
                 <span>Upload Hero Image</span>
                 <input

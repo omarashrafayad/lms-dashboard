@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 import * as React from "react"
 import Link from "next/link"
@@ -36,7 +36,7 @@ export function TeacherOverviewContent() {
   }
 
   const formatDateTime = (iso?: string) => {
-    if (!iso) return { date: "—", time: "—" }
+    if (!iso) return { date: "â€”", time: "â€”" }
     try {
       const d = new Date(iso)
       return {
@@ -50,7 +50,7 @@ export function TeacherOverviewContent() {
         }),
       }
     } catch {
-      return { date: "Scheduled", time: "—" }
+      return { date: "Scheduled", time: "â€”" }
     }
   }
 
@@ -125,11 +125,11 @@ export function TeacherOverviewContent() {
   return (
     <div className="flex flex-col gap-7">
       {/* 1. Welcome Hero Section */}
-      <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-zinc-900 via-zinc-900 to-amber-950 p-6 md:p-8 text-white shadow-lg">
+      <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#243B53] via-[#2B4662] to-[#1E3A54] p-6 md:p-8 text-white shadow-lg">
         <div className="absolute -right-14 -top-14 size-64 rounded-full bg-brand-orange/15 blur-3xl pointer-events-none" />
         <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="flex items-center gap-5">
-            <div className="size-18 rounded-2xl overflow-hidden bg-zinc-800 border-2 border-brand-orange shadow-md shrink-0 flex items-center justify-center">
+            <div className="size-18 rounded-2xl overflow-hidden bg-[#2F4B68] border-2 border-brand-orange shadow-md shrink-0 flex items-center justify-center">
               {teacher?.profilePhotoUrl ? (
                 <img
                   src={teacher.profilePhotoUrl}
@@ -165,7 +165,7 @@ export function TeacherOverviewContent() {
             </Link>
             <Link
               href="/teacher/earnings"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white font-bold text-xs border border-white/10 transition-all"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#2F4B68] hover:bg-[#385879] text-white font-bold text-xs border border-white/10 transition-all"
             >
               <Wallet className="size-4" />
               <span>Earnings</span>
@@ -201,10 +201,10 @@ export function TeacherOverviewContent() {
                     ? ` (+${liveSession.studentCount - 1} more)`
                     : ""}
                 </span>
-                <span>•</span>
+                <span>â€¢</span>
                 <span className="flex items-center gap-1">
                   <Clock className="size-3.5 text-brand-orange" />
-                  {liveSession.durationMinutes} mins • {liveSession.sessionType}
+                  {liveSession.durationMinutes} mins â€¢ {liveSession.sessionType}
                 </span>
               </div>
             </div>
@@ -277,7 +277,7 @@ export function TeacherOverviewContent() {
 
             <Link
               href="/teacher/sessions"
-              className="px-3.5 py-1.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white text-[11px] font-bold"
+              className="px-3.5 py-1.5 rounded-xl bg-[#243B53] hover:bg-[#1E3348] text-white text-[11px] font-bold"
             >
               View All
             </Link>
@@ -312,7 +312,7 @@ export function TeacherOverviewContent() {
                         </span>
                         <span className="flex items-center gap-1">
                           <Calendar className="size-3 text-zinc-400" />
-                          {start.date} • {start.time} - {end.time}
+                          {start.date} â€¢ {start.time} - {end.time}
                         </span>
                       </div>
                     </div>
@@ -364,7 +364,7 @@ export function TeacherOverviewContent() {
 
             <Link
               href="/teacher/earnings"
-              className="px-3.5 py-1.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white text-[11px] font-bold"
+              className="px-3.5 py-1.5 rounded-xl bg-[#243B53] hover:bg-[#1E3348] text-white text-[11px] font-bold"
             >
               View Finance
             </Link>
@@ -385,7 +385,7 @@ export function TeacherOverviewContent() {
                         {tx.title}
                       </h4>
                       <span className="text-[11px] text-zinc-500 truncate">
-                        {tx.subjectName || tx.courseName} • {start.date} •{" "}
+                        {tx.subjectName || tx.courseName} â€¢ {start.date} â€¢{" "}
                         {tx.durationMinutes} mins
                       </span>
                     </div>

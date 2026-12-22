@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 import * as React from "react"
 import { useRouter, useSearchParams } from "next/navigation"
@@ -147,7 +147,7 @@ export function StudentQuizPlayerView({ quizId }: StudentQuizPlayerViewProps) {
         title={quiz?.title || quizDetailData?.title || "Lesson Quiz"}
         description={
           quiz?.groupName
-            ? `Group ${quiz.groupOrder || 1}: ${quiz.groupName} • Passing Score: ${
+            ? `Group ${quiz.groupOrder || 1}: ${quiz.groupName} â€¢ Passing Score: ${
                 quiz.passingScore
               }%`
             : "Interactive assessment and instant score evaluation"
@@ -160,7 +160,7 @@ export function StudentQuizPlayerView({ quizId }: StudentQuizPlayerViewProps) {
           <button
             type="button"
             onClick={() => router.push(backHref)}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white text-xs font-bold transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#243B53] hover:bg-[#1E3348] text-white text-xs font-bold transition-colors cursor-pointer"
           >
             <ChevronLeft className="size-4" />
             <span>Back to Lesson</span>
@@ -269,7 +269,7 @@ export function StudentQuizPlayerView({ quizId }: StudentQuizPlayerViewProps) {
                         onClick={() => handleSelectOption(currentQuestion.id, opt)}
                         className={`flex items-center gap-3.5 p-4 rounded-2xl border text-left text-sm font-medium transition-all cursor-pointer ${
                           isSelected
-                            ? "bg-amber-50 border-brand-orange ring-2 ring-brand-orange/20 text-zinc-950 font-bold"
+                            ? "bg-amber-50 border-brand-orange ring-2 ring-brand-orange/20 text-[#1E3348] font-bold"
                             : "bg-white border-zinc-200 hover:bg-zinc-50 text-zinc-700"
                         }`}
                       >
@@ -295,7 +295,7 @@ export function StudentQuizPlayerView({ quizId }: StudentQuizPlayerViewProps) {
                   type="button"
                   onClick={() => setCurrentIndex((i) => Math.max(0, i - 1))}
                   disabled={currentIndex === 0}
-                  className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white font-bold text-xs disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#243B53] hover:bg-[#1E3348] text-white font-bold text-xs disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
                 >
                   <ChevronLeft className="size-4" />
                   <span>Previous</span>
@@ -371,7 +371,7 @@ export function StudentQuizPlayerView({ quizId }: StudentQuizPlayerViewProps) {
 
         {/* Submit Confirmation Dialog */}
         {showConfirm && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/65 backdrop-blur-xs">
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#1E3A54]/60 backdrop-blur-xs">
             <div className="w-full max-w-md bg-white rounded-3xl p-6 shadow-2xl flex flex-col gap-4 text-center">
               <div className="size-14 rounded-full bg-amber-50 text-brand-orange flex items-center justify-center mx-auto">
                 <AlertTriangle className="size-7" />
@@ -391,7 +391,7 @@ export function StudentQuizPlayerView({ quizId }: StudentQuizPlayerViewProps) {
                 <button
                   type="button"
                   onClick={() => setShowConfirm(false)}
-                  className="flex-1 py-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white font-bold text-xs cursor-pointer"
+                  className="flex-1 py-2.5 rounded-xl bg-[#243B53] hover:bg-[#1E3348] text-white font-bold text-xs cursor-pointer"
                 >
                   Review Answers
                 </button>

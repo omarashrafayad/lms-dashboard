@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 import * as React from "react"
 import Link from "next/link"
@@ -19,7 +19,7 @@ interface ParentInvoiceDetailViewProps {
 }
 
 function formatDate(iso?: string | null) {
-  if (!iso) return "—"
+  if (!iso) return "â€”"
   try {
     return new Date(iso).toLocaleDateString("en-US", {
       month: "short",
@@ -74,7 +74,7 @@ export function ParentInvoiceDetailView({
         <h3 className="text-base font-bold text-zinc-900">Invoice not found</h3>
         <Link
           href="/parent/finance"
-          className="px-4 py-2 rounded-xl bg-zinc-900 text-white text-xs font-bold"
+          className="px-4 py-2 rounded-xl bg-[#243B53] text-white text-xs font-bold"
         >
           Back to Finance
         </Link>
@@ -122,7 +122,7 @@ export function ParentInvoiceDetailView({
       {/* Main Invoice Card */}
       <div className="rounded-3xl bg-white border border-zinc-200/80 shadow-sm overflow-hidden">
         {/* Invoice Dark Header */}
-        <div className="p-6 md:p-8 bg-gradient-to-br from-zinc-900 via-zinc-900 to-amber-950 text-white flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div className="p-6 md:p-8 bg-gradient-to-br from-[#243B53] via-[#2B4662] to-[#1E3A54] text-white flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="flex flex-col gap-2">
             <div className="flex items-center gap-2.5">
               <span className="p-2 rounded-xl bg-brand-orange/20 text-brand-orange border border-brand-orange/30">
@@ -223,7 +223,7 @@ export function ParentInvoiceDetailView({
                     {invoice.itemDescription || "Academic Subscription Fee"}
                   </td>
                   <td className="py-4 px-4 text-xs text-zinc-500">
-                    {invoice.studentName || "—"}
+                    {invoice.studentName || "â€”"}
                   </td>
                   <td className="py-4 pl-4 text-right font-extrabold text-zinc-900">
                     {Number(subtotal).toLocaleString()} {currency}
@@ -275,7 +275,7 @@ export function ParentInvoiceDetailView({
                       Paid via{" "}
                       {relatedPayment.methodDisplay || relatedPayment.method}
                       {relatedPayment.reference
-                        ? ` • Reference: ${relatedPayment.reference}`
+                        ? ` â€¢ Reference: ${relatedPayment.reference}`
                         : ""}
                     </p>
                   )}

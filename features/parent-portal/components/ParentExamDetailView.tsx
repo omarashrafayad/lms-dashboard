@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 import * as React from "react"
 import Link from "next/link"
@@ -89,7 +89,7 @@ export function ParentExamDetailView({ examId }: ParentExamDetailViewProps) {
         day: "numeric",
         year: "numeric",
       })
-    : "—"
+    : "â€”"
 
   const subjectLabel =
     result.subjectName || result.subjects?.join(", ") || "Exam"
@@ -109,7 +109,7 @@ export function ParentExamDetailView({ examId }: ParentExamDetailViewProps) {
         {activeStudentId && (
           <Link
             href={`/parent/children/${activeStudentId}`}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white text-xs font-bold transition-colors"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#243B53] hover:bg-[#1E3348] text-white text-xs font-bold transition-colors"
           >
             <span>
               View {(child?.fullName || "Child").split(" ")[0]}&apos;s Profile
@@ -119,7 +119,7 @@ export function ParentExamDetailView({ examId }: ParentExamDetailViewProps) {
       </div>
 
       {/* Hero Scorecard */}
-      <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-zinc-900 via-zinc-900 to-amber-950 p-6 md:p-8 text-white shadow-lg">
+      <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#243B53] via-[#2B4662] to-[#1E3A54] p-6 md:p-8 text-white shadow-lg">
         <div className="absolute -right-14 -top-14 size-64 rounded-full bg-brand-orange/15 blur-3xl pointer-events-none" />
 
         <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">

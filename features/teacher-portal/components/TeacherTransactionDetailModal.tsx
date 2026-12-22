@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 import * as React from "react"
 import {
@@ -34,7 +34,7 @@ export function TeacherTransactionDetailModal({
   if (!isOpen || !sessionId) return null
 
   const formatDateTime = (iso?: string) => {
-    if (!iso) return "—"
+    if (!iso) return "â€”"
     try {
       return new Date(iso).toLocaleString("en-US", {
         month: "short",
@@ -49,7 +49,7 @@ export function TeacherTransactionDetailModal({
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-xs animate-in fade-in duration-200">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#1E3A54]/70 backdrop-blur-xs animate-in fade-in duration-200">
       <div className="relative w-full max-w-xl bg-white rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh] border border-zinc-200">
         {/* Header */}
         <div className="flex items-center justify-between px-6 py-4 border-b border-zinc-100 bg-zinc-50">
@@ -72,7 +72,7 @@ export function TeacherTransactionDetailModal({
           <button
             type="button"
             onClick={onClose}
-            className="size-8 rounded-full bg-zinc-900 hover:bg-zinc-800 text-white flex items-center justify-center cursor-pointer"
+            className="size-8 rounded-full bg-[#243B53] hover:bg-[#1E3348] text-white flex items-center justify-center cursor-pointer"
           >
             <X className="size-4" />
           </button>
@@ -104,7 +104,7 @@ export function TeacherTransactionDetailModal({
           ) : (
             <>
               {/* Amount Banner */}
-              <div className="p-5 rounded-2xl bg-gradient-to-br from-zinc-900 to-amber-950 text-white flex items-center justify-between gap-4">
+              <div className="p-5 rounded-2xl bg-gradient-to-br from-[#243B53] to-[#1E3A54] text-white flex items-center justify-between gap-4">
                 <div className="flex flex-col gap-1">
                   <span className="text-[10px] font-bold uppercase tracking-wider text-amber-300">
                     Session Payout Amount
@@ -126,7 +126,7 @@ export function TeacherTransactionDetailModal({
                     Session Title
                   </span>
                   <span className="font-bold text-zinc-900 mt-0.5 block">
-                    {data.title || "—"}
+                    {data.title || "â€”"}
                   </span>
                 </div>
 
@@ -144,7 +144,7 @@ export function TeacherTransactionDetailModal({
                     <User className="size-3 text-brand-orange" /> Student
                   </span>
                   <span className="font-bold text-zinc-900 mt-0.5 block">
-                    {data.studentName || "—"}
+                    {data.studentName || "â€”"}
                   </span>
                 </div>
 
@@ -153,7 +153,7 @@ export function TeacherTransactionDetailModal({
                     <BookOpen className="size-3 text-brand-orange" /> Subject / Course
                   </span>
                   <span className="font-bold text-zinc-900 mt-0.5 block">
-                    {data.subjectName || data.courseName || "—"}
+                    {data.subjectName || data.courseName || "â€”"}
                   </span>
                 </div>
 
@@ -171,7 +171,7 @@ export function TeacherTransactionDetailModal({
                     <Clock className="size-3 text-brand-orange" /> Duration & Type
                   </span>
                   <span className="font-semibold text-zinc-800 mt-0.5 block">
-                    {data.durationMinutes} mins • {data.sessionType || "Live"}
+                    {data.durationMinutes} mins â€¢ {data.sessionType || "Live"}
                   </span>
                 </div>
               </div>

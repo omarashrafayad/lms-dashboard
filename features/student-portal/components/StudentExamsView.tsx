@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 import * as React from "react"
 import { useRouter } from "next/navigation"
@@ -58,7 +58,7 @@ export function StudentExamsView() {
   }
 
   const formatExamDate = (isoStr: string) => {
-    if (!isoStr) return "—"
+    if (!isoStr) return "â€”"
     try {
       return new Date(isoStr).toLocaleDateString("en-US", {
         month: "short",
@@ -134,7 +134,7 @@ export function StudentExamsView() {
             className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
               activeTab === tab.key
                 ? "bg-brand-orange text-white shadow-2xs"
-                : "bg-zinc-800/80 text-white hover:bg-zinc-900"
+                : "bg-[#243B53]/90 text-white hover:bg-[#243B53]"
             }`}
           >
             <span>{tab.label}</span>
@@ -225,7 +225,7 @@ export function StudentExamsView() {
                       <span className="truncate">
                         {exam.subjects?.join(", ") || "Curriculum"}
                       </span>
-                      <span>•</span>
+                      <span>â€¢</span>
                       <span className="shrink-0">{exam.level || "Academic"}</span>
                     </div>
                   </div>
@@ -282,7 +282,7 @@ export function StudentExamsView() {
                       <button
                         type="button"
                         onClick={() => handleViewResult(exam.id)}
-                        className="flex-1 flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white font-bold text-xs shadow-2xs transition-all cursor-pointer"
+                        className="flex-1 flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-[#243B53] hover:bg-[#1E3348] text-white font-bold text-xs shadow-2xs transition-all cursor-pointer"
                       >
                         <Eye className="size-4" />
                         <span>View Result</span>
@@ -350,7 +350,7 @@ export function StudentExamsView() {
               type="button"
               onClick={() => setPage((p) => Math.max(1, p - 1))}
               disabled={page <= 1}
-              className="flex items-center gap-1 px-3.5 py-2 rounded-xl bg-zinc-900 text-white text-xs font-bold hover:bg-zinc-800 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+              className="flex items-center gap-1 px-3.5 py-2 rounded-xl bg-[#243B53] text-white text-xs font-bold hover:bg-[#1E3348] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
             >
               <ChevronLeft className="size-3.5" />
               <span>Previous</span>

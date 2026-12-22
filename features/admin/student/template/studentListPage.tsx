@@ -48,6 +48,9 @@ export default function StudentListPage() {
 
   const students = studentsResponse?.items || []
   const totalCount = studentsResponse?.totalCount ?? 0
+  const totalStudents = studentsResponse?.totalStudents ?? totalCount
+  const activeStudents = studentsResponse?.activeStudents ?? 0
+  const newThisMonth = studentsResponse?.newThisMonth ?? 0
   const totalPages = studentsResponse?.totalPages ?? 1
 
   return (
@@ -59,6 +62,9 @@ export default function StudentListPage() {
       <main className="flex-1 p-8 flex flex-col gap-6 max-w-[1400px] w-full">
         <StudentStats
           totalCount={totalCount}
+          totalStudents={totalStudents}
+          activeStudents={activeStudents}
+          newThisMonth={newThisMonth}
           onAddStudent={() => {
             router.push("/student/add")
           }}

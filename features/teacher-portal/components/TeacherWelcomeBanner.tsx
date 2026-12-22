@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 import * as React from "react"
 import Link from "next/link"
@@ -36,7 +36,7 @@ export function TeacherWelcomeBanner({
   }
 
   return (
-    <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#09090B] via-[#18181B] to-[#241908] text-white p-6 md:p-8 border border-amber-500/20 shadow-xl shadow-black/20">
+    <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#243B53] via-[#2B4662] to-[#1E3A54] text-white p-6 md:p-8 border border-amber-500/20 shadow-xl shadow-[#243B53]/20">
       {/* Decorative Brand Orange Glow Orbs */}
       <div className="absolute top-0 right-0 -mr-16 -mt-16 w-80 h-80 rounded-full bg-brand-orange/15 blur-3xl pointer-events-none" />
       <div className="absolute bottom-0 left-1/3 -mb-20 w-72 h-72 rounded-full bg-[#FFB543]/10 blur-2xl pointer-events-none" />
@@ -45,26 +45,26 @@ export function TeacherWelcomeBanner({
         {/* Top Info Row */}
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="flex flex-col sm:flex-row sm:items-center gap-5">
-            <div className="relative size-20 rounded-2xl overflow-hidden border-2 border-brand-orange/60 shadow-lg shadow-brand-orange/15 shrink-0 bg-zinc-900">
+            <div className="relative size-20 rounded-2xl overflow-hidden border-2 border-brand-orange/60 shadow-lg shadow-brand-orange/15 shrink-0 bg-[#243B53]">
               <img
                 src={profile.avatar}
                 alt={profile.fullName}
                 className="w-full h-full object-cover"
               />
-              <span className="absolute bottom-1 right-1 size-3 rounded-full bg-brand-orange ring-2 ring-zinc-950" />
+              <span className="absolute bottom-1 right-1 size-3 rounded-full bg-brand-orange ring-2 ring-[#243B53]" />
             </div>
 
             <div className="flex flex-col gap-1.5">
               <div className="flex items-center gap-2 flex-wrap">
                 <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-brand-orange/20 text-[#FFB543] border border-brand-orange/30 flex items-center gap-1">
                   <Sparkles className="size-3 text-[#FFB543]" />
-                  {profile.academicYear} • {profile.semester}
+                  {profile.academicYear} â€¢ {profile.semester}
                 </span>
                 <span className="px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-white/10 text-zinc-200 border border-white/10">
                   {profile.assignedSubjects.join(" & ")}
                 </span>
                 <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-400/20 text-amber-300 border border-amber-300/30">
-                  ★ Senior Faculty Instructor
+                  â˜… Senior Faculty Instructor
                 </span>
               </div>
 
@@ -72,7 +72,7 @@ export function TeacherWelcomeBanner({
                 {getGreeting()}, {profile.fullName}!
               </h1>
               <p className="text-sm text-zinc-300 font-normal">
-                {profile.title} • {profile.specialization}
+                {profile.title} â€¢ {profile.specialization}
               </p>
             </div>
           </div>

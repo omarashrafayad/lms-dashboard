@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 import * as React from "react"
 import Link from "next/link"
@@ -71,7 +71,7 @@ export function StudentSessionsView() {
         {/* Points Balance Card */}
         <div className="flex items-center gap-3">
           <div className="flex items-center gap-3 px-4 py-2.5 rounded-2xl bg-amber-50/80 border border-amber-200/80 shadow-2xs">
-            <div className="size-9 rounded-xl bg-amber-400 text-zinc-950 flex items-center justify-center font-bold">
+            <div className="size-9 rounded-xl bg-amber-400 text-[#1E3348] flex items-center justify-center font-bold">
               <Coins className="size-5" />
             </div>
             <div className="flex flex-col">
@@ -100,7 +100,7 @@ export function StudentSessionsView() {
               className={`flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                 activeTab === tab.key
                   ? "bg-brand-orange text-white shadow-2xs"
-                  : "bg-zinc-800/80 text-white hover:bg-zinc-900"
+                  : "bg-[#243B53]/90 text-white hover:bg-[#243B53]"
               }`}
             >
               <span>{tab.label}</span>
@@ -250,7 +250,7 @@ export function StudentSessionsView() {
                   <button
                     type="button"
                     onClick={() => handleOpenDetail(session)}
-                    className="flex-1 flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white font-bold text-xs transition-colors cursor-pointer"
+                    className="flex-1 flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-[#243B53] hover:bg-[#1E3348] text-white font-bold text-xs transition-colors cursor-pointer"
                   >
                     <span>View Details</span>
                   </button>
@@ -303,7 +303,7 @@ export function StudentSessionsView() {
 
       {/* Detail Modal */}
       {isDetailOpen && selectedSession && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-xs animate-in fade-in duration-200">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#1E3A54]/65 backdrop-blur-xs animate-in fade-in duration-200">
           <div className="relative w-full max-w-lg bg-white rounded-3xl shadow-2xl p-6 flex flex-col gap-5">
             <div className="flex items-center justify-between border-b border-zinc-100 pb-3">
               <div className="flex items-center gap-2">
@@ -400,7 +400,7 @@ export function StudentSessionsView() {
                   <button
                     type="button"
                     onClick={() => setIsDetailOpen(false)}
-                    className="flex-1 py-2.5 rounded-xl bg-zinc-900 text-white font-bold text-xs hover:bg-black cursor-pointer"
+                    className="flex-1 py-2.5 rounded-xl bg-[#243B53] text-white font-bold text-xs hover:bg-[#1E3A54] cursor-pointer"
                   >
                     Close
                   </button>

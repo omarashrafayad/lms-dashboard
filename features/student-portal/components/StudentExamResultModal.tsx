@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 import * as React from "react"
 import {
@@ -73,7 +73,7 @@ export function StudentExamResultModal({
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-xs animate-in fade-in duration-200">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#1E3A54]/70 backdrop-blur-xs animate-in fade-in duration-200">
       <div className="relative w-full max-w-3xl bg-white rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[92vh] border border-zinc-200/80">
         {/* Header */}
         <div className="flex items-center justify-between px-6 py-4 border-b border-zinc-100 bg-zinc-50">
@@ -83,7 +83,7 @@ export function StudentExamResultModal({
             </span>
             {examObj?.subjects && examObj.subjects.length > 0 && (
               <span className="text-xs font-semibold text-zinc-500">
-                • {examObj.subjects.join(", ")}
+                â€¢ {examObj.subjects.join(", ")}
               </span>
             )}
           </div>
@@ -91,7 +91,7 @@ export function StudentExamResultModal({
           <button
             type="button"
             onClick={onClose}
-            className="size-8 rounded-full bg-zinc-900 hover:bg-zinc-800 text-white flex items-center justify-center cursor-pointer"
+            className="size-8 rounded-full bg-[#243B53] hover:bg-[#1E3348] text-white flex items-center justify-center cursor-pointer"
             aria-label="Close result modal"
           >
             <X className="size-4" />
@@ -143,12 +143,12 @@ export function StudentExamResultModal({
                       {examObj?.title || "Examination Result"}
                     </h2>
                     <span className="text-xs text-white/80">
-                      Attempts Used: {attempts} • Completed: {completedAtFormatted}
+                      Attempts Used: {attempts} â€¢ Completed: {completedAtFormatted}
                     </span>
                   </div>
                 </div>
 
-                <div className="flex flex-col sm:items-end bg-black/25 px-5 py-4 rounded-2xl border border-white/10 shrink-0">
+                <div className="flex flex-col sm:items-end bg-[#1E3A54]/35 px-5 py-4 rounded-2xl border border-white/10 shrink-0">
                   <span className="text-xs text-white/75">Final Score</span>
                   <div className="flex items-baseline gap-1">
                     <span className="text-3xl font-extrabold">{score}</span>

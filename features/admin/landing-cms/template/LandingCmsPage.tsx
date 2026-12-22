@@ -55,7 +55,7 @@ export default function LandingCmsPage() {
           <Link
             href="/?preview=true"
             target="_blank"
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-zinc-900 hover:bg-brand-orange text-white text-xs font-bold shadow-sm transition-colors"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#243B53] hover:bg-brand-orange text-white text-xs font-bold shadow-sm transition-colors"
           >
             <ExternalLink className="size-3.5" />
             <span>Preview Landing</span>

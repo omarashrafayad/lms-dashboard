@@ -288,7 +288,7 @@ export function EditRolePermissionsModal({
                 className={cn(
                   "px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer shadow-2xs",
                   selectedModule === "all"
-                    ? "bg-zinc-900 text-white"
+                    ? "bg-[#243B53] text-white"
                     : "bg-white border border-zinc-200 text-zinc-600 hover:bg-zinc-100"
                 )}
               >

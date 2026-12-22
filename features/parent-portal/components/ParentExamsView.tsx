@@ -107,7 +107,7 @@ export function ParentExamsView() {
               className={cn(
                 "px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer",
                 activeTab === tab.id
-                  ? "bg-zinc-900 text-white shadow-xs"
+                  ? "bg-[#243B53] text-white shadow-xs"
                   : "text-zinc-500 hover:text-zinc-900"
               )}
             >

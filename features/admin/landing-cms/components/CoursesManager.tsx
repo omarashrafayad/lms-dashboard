@@ -508,7 +508,7 @@ export function CoursesManager() {
                       }
                       setForm({ ...form, curriculum: next })
                     }}
-                    className="px-2.5 py-2 rounded-xl bg-zinc-900 text-white text-[11px] font-bold cursor-pointer"
+                    className="px-2.5 py-2 rounded-xl bg-[#243B53] text-white text-[11px] font-bold cursor-pointer"
                   >
                     + Lesson
                   </button>

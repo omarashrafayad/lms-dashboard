@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 import React, { useState } from "react"
 import {
@@ -52,7 +52,7 @@ export function TeacherExamAnalyticsModal({
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-in fade-in duration-200">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#243B53]/65 backdrop-blur-sm animate-in fade-in duration-200">
       <div className="bg-card w-full max-w-5xl max-h-[90vh] flex flex-col rounded-2xl shadow-2xl border border-border overflow-hidden">
         {/* Header */}
         <div className="p-6 border-b border-border bg-gradient-to-r from-card to-accent/5 flex items-start justify-between">
@@ -67,7 +67,7 @@ export function TeacherExamAnalyticsModal({
             <div className="flex flex-wrap items-center gap-4 text-xs text-muted-foreground mt-2">
               <span className="flex items-center gap-1">
                 <FileText className="w-3.5 h-3.5" />
-                {exam.questionsCount} Questions • {exam.totalMarks} Marks
+                {exam.questionsCount} Questions â€¢ {exam.totalMarks} Marks
               </span>
               <span className="flex items-center gap-1">
                 <Clock className="w-3.5 h-3.5" />
@@ -104,7 +104,7 @@ export function TeacherExamAnalyticsModal({
                 <Users className="w-4 h-4 text-primary" />
               </div>
               <div className="text-2xl font-bold text-foreground mt-2">{exam.participantsCount}</div>
-              <span className="text-xs text-muted-foreground mt-1 inline-block">158 Completed • 6 Active</span>
+              <span className="text-xs text-muted-foreground mt-1 inline-block">158 Completed â€¢ 6 Active</span>
             </div>
 
             <div className="p-4 rounded-xl border border-border bg-accent/20">
@@ -126,7 +126,7 @@ export function TeacherExamAnalyticsModal({
               <div className="text-2xl font-bold text-emerald-600 dark:text-emerald-400 mt-2">
                 {exam.passRate || 91}%
               </div>
-              <span className="text-xs text-muted-foreground mt-1 inline-block">144 Passed • 14 Failed</span>
+              <span className="text-xs text-muted-foreground mt-1 inline-block">144 Passed â€¢ 14 Failed</span>
             </div>
 
             <div className="p-4 rounded-xl border border-border bg-accent/20">

@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 import * as React from "react"
 import { useRouter } from "next/navigation"
@@ -135,7 +135,7 @@ export function StudentExamResultView({ examId }: StudentExamResultViewProps) {
         title={examObj?.title || "Examination Result"}
         description={
           examObj?.subjects?.length
-            ? `${examObj.subjects.join(", ")} • Evaluation & Answer Review`
+            ? `${examObj.subjects.join(", ")} â€¢ Evaluation & Answer Review`
             : "Official assessment score report and breakdown"
         }
       />
@@ -145,7 +145,7 @@ export function StudentExamResultView({ examId }: StudentExamResultViewProps) {
           <button
             type="button"
             onClick={() => router.push("/student/exams")}
-            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white text-xs font-bold transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#243B53] hover:bg-[#1E3348] text-white text-xs font-bold transition-colors cursor-pointer"
           >
             <ChevronLeft className="size-4" />
             <span>Back to My Exams</span>
@@ -206,12 +206,12 @@ export function StudentExamResultView({ examId }: StudentExamResultViewProps) {
                     {examObj?.title || "Examination Result"}
                   </h2>
                   <span className="text-xs text-white/80">
-                    Attempts Used: {attempts} • Completed: {completedAtFormatted}
+                    Attempts Used: {attempts} â€¢ Completed: {completedAtFormatted}
                   </span>
                 </div>
               </div>
 
-              <div className="relative z-10 flex flex-col sm:items-end bg-black/20 px-6 py-4 rounded-2xl border border-white/15 shrink-0">
+              <div className="relative z-10 flex flex-col sm:items-end bg-[#1E3A54]/30 px-6 py-4 rounded-2xl border border-white/15 shrink-0">
                 <span className="text-xs text-white/75">Final Score</span>
                 <div className="flex items-baseline gap-1">
                   <span className="text-3xl font-extrabold">{score}</span>

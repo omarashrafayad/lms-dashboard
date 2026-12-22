@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 import * as React from "react"
 import {
@@ -27,7 +27,7 @@ export function StudentCertificateModal({
   if (!isOpen || !certificate) return null
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-xs animate-in fade-in duration-200">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#1E3A54]/75 backdrop-blur-xs animate-in fade-in duration-200">
       <div className="relative w-full max-w-3xl bg-white rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[92vh]">
         {/* Modal Top Bar */}
         <div className="flex items-center justify-between px-6 py-4 border-b border-zinc-100 bg-zinc-50">
@@ -86,7 +86,7 @@ export function StudentCertificateModal({
             </span>
 
             <span className="text-xs text-zinc-500">
-              Completion Rate: <strong>{certificate.completionPercentage}%</strong> • Issued on <strong>{certificate.issueDate}</strong>
+              Completion Rate: <strong>{certificate.completionPercentage}%</strong> â€¢ Issued on <strong>{certificate.issueDate}</strong>
             </span>
 
             {/* Signatures & Seal */}

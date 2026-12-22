@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 import * as React from "react"
 import {
@@ -63,10 +63,10 @@ export function StudentCourseDetailModal({
     lessons.find((l) => l.status?.toLowerCase() !== "completed") || lessons[0]
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-xs animate-in fade-in duration-200">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#1E3A54]/70 backdrop-blur-xs animate-in fade-in duration-200">
       <div className="relative w-full max-w-4xl bg-white rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh] border border-zinc-200/80">
         {/* Enhanced Hero Banner */}
-        <div className="relative h-52 w-full bg-gradient-to-br from-zinc-900 via-zinc-800 to-amber-950 overflow-hidden shrink-0">
+        <div className="relative h-52 w-full bg-gradient-to-br from-[#243B53] via-[#2B4662] to-[#1E3A54] overflow-hidden shrink-0">
           {course?.coverImageUrl ? (
             <img
               src={course.coverImageUrl}
@@ -78,13 +78,13 @@ export function StudentCourseDetailModal({
               <GraduationCap className="size-36 text-amber-300" />
             </div>
           )}
-          <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/45 to-black/20" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#1E3A54]/90 via-[#243B53]/45 to-[#243B53]/15" />
 
           {/* Close Button */}
           <button
             type="button"
             onClick={onClose}
-            className="absolute top-4 right-4 size-9 rounded-full bg-zinc-900/80 text-white hover:bg-zinc-900 flex items-center justify-center backdrop-blur-xs border border-white/15 transition-colors cursor-pointer z-10"
+            className="absolute top-4 right-4 size-9 rounded-full bg-[#243B53]/85 text-white hover:bg-[#243B53] flex items-center justify-center backdrop-blur-xs border border-white/15 transition-colors cursor-pointer z-10"
             aria-label="Close modal"
           >
             <X className="size-4" />
@@ -285,7 +285,7 @@ export function StudentCourseDetailModal({
                                 </span>
                                 {lesson.description && (
                                   <>
-                                    <span>•</span>
+                                    <span>â€¢</span>
                                     <span className="truncate">{lesson.description}</span>
                                   </>
                                 )}
@@ -332,7 +332,7 @@ export function StudentCourseDetailModal({
           <button
             type="button"
             onClick={onClose}
-            className="px-4 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white font-bold text-xs transition-colors cursor-pointer"
+            className="px-4 py-2 rounded-xl bg-[#243B53] hover:bg-[#1E3348] text-white font-bold text-xs transition-colors cursor-pointer"
           >
             Close
           </button>

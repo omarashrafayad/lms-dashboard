@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 import React, { useState } from "react"
 import {
@@ -301,7 +301,7 @@ export function TeacherAssignmentsPage() {
 
       {/* Create Assignment Modal */}
       {isCreateModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-in fade-in duration-200">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#243B53]/65 backdrop-blur-sm animate-in fade-in duration-200">
           <div className="bg-card w-full max-w-xl rounded-2xl shadow-2xl border border-border overflow-hidden">
             <div className="p-5 border-b border-border flex items-center justify-between bg-accent/20">
               <h2 className="text-lg font-bold text-foreground">Create New Assignment</h2>

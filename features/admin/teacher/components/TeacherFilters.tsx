@@ -2,10 +2,11 @@
 
 import * as React from "react"
 import Link from "next/link"
-import { Search, SlidersHorizontal, RotateCcw, DollarSign } from "lucide-react"
+import { Search, RotateCcw, DollarSign } from "lucide-react"
 import { FilterDropdown, FilterOption } from "@/components/shared/FilterDropdown"
 import { TeacherFilterState } from "../types/teacher.types"
 import { useTeacherSubjects } from "../hooks/useTeachers"
+import { useAcademicStages } from "@/features/admin/reference-data/hooks/useReferenceData"
 
 export interface TeacherFiltersProps {
   filters: TeacherFilterState
@@ -20,6 +21,7 @@ export function TeacherFilters({
 }: TeacherFiltersProps) {
   const [openDropdown, setOpenDropdown] = React.useState<string | null>(null)
   const { data: subjectsData } = useTeacherSubjects()
+  const { data: academicStagesData = [] } = useAcademicStages()
 
   const subjectsList = React.useMemo(() => {
     if (subjectsData && Array.isArray(subjectsData) && subjectsData.length > 0) {
@@ -38,16 +40,20 @@ export function TeacherFilters({
     ]
   }, [subjectsList])
 
+  const academicStageOptions: FilterOption[] = React.useMemo(() => {
+    return [
+      { label: "All Academic Stages", value: "all" },
+      ...academicStagesData.map((stage) => ({
+        label: stage.name,
+        value: stage.id,
+      })),
+    ]
+  }, [academicStagesData])
+
   const statusOptions: FilterOption[] = [
     { label: "All Status", value: "all" },
     { label: "Active", value: "Active" },
     { label: "Inactive", value: "Inactive" },
-  ]
-
-  const availabilityOptions: FilterOption[] = [
-    { label: "All Availability", value: "all" },
-    { label: "Available", value: "Available" },
-    { label: "Unavailable", value: "Unavailable" },
   ]
 
   return (
@@ -65,6 +71,21 @@ export function TeacherFilters({
             className="w-full h-10 pl-9 pr-3 text-xs bg-white border border-zinc-200/90 rounded-xl text-zinc-800 placeholder:text-zinc-400 focus:outline-none focus:border-amber-500 focus:ring-1 focus:ring-amber-500 transition-colors shadow-2xs"
           />
         </div>
+
+        {/* Academic Stage Dropdown (academicStageId) */}
+        <FilterDropdown
+          id="academicStageId"
+          label="Academic Stage"
+          value={filters.academicStageId}
+          options={academicStageOptions}
+          openDropdown={openDropdown}
+          setOpenDropdown={setOpenDropdown}
+          onSelect={(val) =>
+            onFilterChange({ academicStageId: val === "all" ? "" : val })
+          }
+          minWidth="min-w-[145px]"
+          dropdownWidth="w-52"
+        />
 
         {/* Subjects Dropdown */}
         <FilterDropdown
@@ -91,24 +112,9 @@ export function TeacherFilters({
           minWidth="min-w-[105px]"
           dropdownWidth="w-36"
         />
-
-        {/* Availability Dropdown */}
-        <FilterDropdown
-          id="availability"
-          label="Availability"
-          value={filters.availability}
-          options={availabilityOptions}
-          openDropdown={openDropdown}
-          setOpenDropdown={setOpenDropdown}
-          onSelect={(val) =>
-            onFilterChange({ availability: val === "all" ? "" : val })
-          }
-          minWidth="min-w-[125px]"
-          dropdownWidth="w-40"
-        />
       </div>
 
-      {/* Right: More Filters & Reset Buttons matching Exam */}
+      {/* Right: Teacher Dues & Reset Buttons */}
       <div className="flex items-center gap-2">
         <Link
           href="/teacher/dues"

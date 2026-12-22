@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 import * as React from "react"
 import {
@@ -49,7 +49,7 @@ export function TeacherCreateExamModal({
         "The conductor temperature",
       ],
       correctOption: 1,
-      explanation: "Faraday's formula states that e = -N(dΦ/dt).",
+      explanation: "Faraday's formula states that e = -N(dÎ¦/dt).",
     },
     {
       id: "q-2",
@@ -111,7 +111,7 @@ export function TeacherCreateExamModal({
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-xs animate-in fade-in duration-200">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#1E3A54]/70 backdrop-blur-xs animate-in fade-in duration-200">
       <div className="relative w-full max-w-3xl bg-white rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[92vh]">
         {/* Header */}
         <div className="flex items-center justify-between px-6 py-4 border-b border-zinc-100 bg-zinc-50">
@@ -292,7 +292,7 @@ export function TeacherCreateExamModal({
                   >
                     <div className="flex items-center justify-between">
                       <span className="font-bold text-xs text-zinc-800">
-                        Q{idx + 1} ({q.marks} Marks • {q.type.toUpperCase()})
+                        Q{idx + 1} ({q.marks} Marks â€¢ {q.type.toUpperCase()})
                       </span>
                       <button
                         type="button"
@@ -325,7 +325,7 @@ export function TeacherCreateExamModal({
                                 : "bg-white border-zinc-200 text-zinc-600"
                             }`}
                           >
-                            {opt} {q.correctOption === optIdx ? "✓ Correct" : ""}
+                            {opt} {q.correctOption === optIdx ? "âœ“ Correct" : ""}
                           </div>
                         ))}
                       </div>
@@ -362,7 +362,7 @@ export function TeacherCreateExamModal({
               <button
                 type="button"
                 onClick={() => setStep((step + 1) as any)}
-                className="px-5 py-2 rounded-xl bg-zinc-900 hover:bg-black text-white font-bold text-xs cursor-pointer"
+                className="px-5 py-2 rounded-xl bg-[#243B53] hover:bg-[#1E3348] text-white font-bold text-xs cursor-pointer"
               >
                 Continue
               </button>

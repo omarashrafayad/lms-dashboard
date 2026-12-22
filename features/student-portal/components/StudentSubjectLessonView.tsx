@@ -78,7 +78,7 @@ export function StudentSubjectLessonView({
           <div className="flex flex-wrap items-center gap-2">
             <Link
               href={backToUnitHref}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white text-xs font-bold transition-colors"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#243B53] hover:bg-[#1E3348] text-white text-xs font-bold transition-colors"
             >
               <ChevronLeft className="size-4" />
               <span>Back to Unit Lessons</span>
@@ -194,7 +194,7 @@ export function StudentSubjectLessonView({
                               `/student/quizzes/${effectiveQuizId}/result?lessonId=${lessonId}&subjectId=${subjectId}`
                             )
                           }
-                          className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white text-xs font-bold transition-all cursor-pointer"
+                          className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#243B53] hover:bg-[#1E3348] text-white text-xs font-bold transition-all cursor-pointer"
                         >
                           <Eye className="size-3.5" />
                           <span>View Result</span>
@@ -389,7 +389,7 @@ export function StudentSubjectLessonView({
 
               {/* Next Lesson */}
               {nextLesson && (
-                <div className="p-5 rounded-3xl bg-zinc-900 text-white shadow-sm flex flex-col gap-3">
+                <div className="p-5 rounded-3xl bg-[#243B53] text-white shadow-sm flex flex-col gap-3">
                   <span className="text-[10px] font-bold uppercase tracking-wider text-amber-400">
                     Up Next
                   </span>

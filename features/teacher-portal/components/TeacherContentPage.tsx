@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 import * as React from "react"
 import {
@@ -115,7 +115,7 @@ export function TeacherContentPage() {
             onClick={() => setActiveCategory(tab.key)}
             className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-all cursor-pointer ${
               activeCategory === tab.key
-                ? "bg-white text-zinc-950 shadow-2xs font-bold border border-zinc-200/60"
+                ? "bg-white text-[#1E3348] shadow-2xs font-bold border border-zinc-200/60"
                 : "text-zinc-600 hover:text-zinc-900"
             }`}
           >
@@ -154,12 +154,12 @@ export function TeacherContentPage() {
                   <td className="py-3.5 px-4 text-zinc-600">
                     <span className="font-semibold text-zinc-800 block truncate max-w-xs">{item.course}</span>
                     <span className="text-[11px] text-zinc-400 truncate max-w-xs block">
-                      {item.unitName} • {item.chapterName}
+                      {item.unitName} â€¢ {item.chapterName}
                     </span>
                   </td>
                   <td className="py-3.5 px-4 text-zinc-500">{item.creationDate}</td>
                   <td className="py-3.5 px-4 font-mono text-zinc-600">
-                    {item.fileSize || item.duration || "—"}
+                    {item.fileSize || item.duration || "â€”"}
                   </td>
                   <td className="py-3.5 px-4">
                     <span

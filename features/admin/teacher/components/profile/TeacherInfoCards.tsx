@@ -97,15 +97,6 @@ export function TeacherInfoCards({ profile }: TeacherInfoCardsProps) {
             </div>
           </div>
 
-          <div>
-            <div className="text-[10px] font-semibold text-zinc-400 uppercase tracking-wider mb-1">
-              TEACHING LEVELS
-            </div>
-            <div className="text-sm font-medium text-zinc-800">
-              {profile.professionalInfo.teachingLevels.join(", ")}
-            </div>
-          </div>
-
           <div className="sm:col-span-2">
             <div className="text-[10px] font-semibold text-zinc-400 uppercase tracking-wider mb-1">
               BIO

@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 import * as React from "react"
 import Link from "next/link"
@@ -54,7 +54,7 @@ export function StudentContinueLearning({
                 alt={course.title}
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#1E3A54]/75 via-[#243B53]/25 to-transparent" />
               
               <div className="absolute top-3 left-3 flex items-center gap-2">
                 <span className="px-2.5 py-1 rounded-full text-[11px] font-bold bg-white/90 backdrop-blur-xs text-zinc-900 shadow-2xs">
@@ -122,7 +122,7 @@ export function StudentContinueLearning({
               <div className="flex flex-col gap-2 pt-1 border-t border-zinc-100">
                 <div className="flex flex-col text-[11px] text-zinc-400">
                   <span className="font-medium text-zinc-700 truncate">
-                    📌 {course.lastAccessedLesson}
+                    ðŸ“Œ {course.lastAccessedLesson}
                   </span>
                   <span>Accessed: {course.lastAccessedDate}</span>
                 </div>
