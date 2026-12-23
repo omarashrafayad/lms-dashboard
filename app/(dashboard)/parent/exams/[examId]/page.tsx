@@ -15,7 +15,7 @@ export default async function ParentExamDetailPage({ params }: PageProps) {
         description="Complete score summary, correct/wrong answers breakdown, and performance standing."
       />
 
-      <main className="p-6 md:p-8 flex flex-col gap-8 max-w-7xl w-full mx-auto pb-16">
+      <main className="p-4 sm:p-6 lg:p-8 flex flex-col gap-8 max-w-7xl w-full mx-auto pb-16">
         <Suspense
           fallback={
             <div className="h-44 rounded-3xl bg-zinc-200/70 animate-pulse" />

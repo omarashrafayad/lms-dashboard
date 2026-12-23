@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import Link from "next/link"
+import Image from "next/image"
 import {
   ArrowLeft,
   ArrowRight,
@@ -200,10 +201,10 @@ export function PublicCoursesDirectory({
     >
       <LandingNavbar config={config} />
 
-      <main className="flex-1 pt-28 pb-20">
-        <div className="max-w-7xl mx-auto px-6 flex flex-col gap-8">
+      <main className="flex-1 pt-24 pb-14 sm:pt-28 sm:pb-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col gap-6 sm:gap-8">
           {/* Header */}
-          <div className="flex flex-col gap-5">
+          <div className="flex flex-col gap-4 sm:gap-5">
             <Link
               href="/#courses"
               className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white border border-[#243B53]/12 hover:border-[#FFB543] text-xs font-bold text-[#243B53] self-start transition-colors"
@@ -212,8 +213,8 @@ export function PublicCoursesDirectory({
               <span>Back to Home</span>
             </Link>
 
-            <div className="p-8 sm:p-10 rounded-[2rem] bg-gradient-to-br from-[#FFF6E5] via-white to-[#EBF1F6] border border-[#FFB543]/40 shadow-sm flex flex-col gap-4">
-              <div className="flex flex-wrap items-center justify-between gap-4">
+            <div className="p-5 sm:p-8 lg:p-10 rounded-3xl sm:rounded-[2rem] bg-gradient-to-br from-[#FFF6E5] via-white to-[#EBF1F6] border border-[#FFB543]/40 shadow-sm flex flex-col gap-3.5 sm:gap-4">
+              <div className="flex flex-wrap items-center justify-between gap-3 sm:gap-4">
                 <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#243B53] text-white text-xs font-bold">
                   <BookOpen className="size-3.5 text-[#FFB543]" />
                   <span>
@@ -228,10 +229,10 @@ export function PublicCoursesDirectory({
                 )}
               </div>
 
-              <h1 className="text-3xl sm:text-4xl font-extrabold text-[#243B53] tracking-tight">
+              <h1 className="text-2xl sm:text-4xl font-extrabold text-[#243B53] tracking-tight">
                 {pageTitle}
               </h1>
-              <p className="text-sm text-[#486581] leading-relaxed max-w-3xl">
+              <p className="text-xs sm:text-sm text-[#486581] leading-relaxed max-w-3xl">
                 {pageSubtitle}
               </p>
             </div>
@@ -240,9 +241,9 @@ export function PublicCoursesDirectory({
           {/* Admin-Matching Search & Filter Bar */}
           <div
             ref={gridTopRef}
-            className="scroll-mt-24 p-4 sm:p-5 rounded-3xl bg-white border border-[#243B53]/12 shadow-2xs flex flex-wrap items-center justify-between gap-3"
+            className="scroll-mt-24 p-4 sm:p-5 rounded-2xl sm:rounded-3xl bg-white border border-[#243B53]/12 shadow-2xs flex flex-wrap items-center justify-between gap-3"
           >
-            <div className="flex flex-wrap items-center gap-3 flex-1 min-w-[240px]">
+            <div className="flex flex-wrap items-center gap-3 flex-1 min-w-0">
               <div className="relative w-full sm:w-64 md:w-72">
                 <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 size-4 text-[#627D98] pointer-events-none" />
                 <input
@@ -362,16 +363,18 @@ export function PublicCoursesDirectory({
                     >
                       <div>
                         <div className="relative aspect-[16/10] overflow-hidden bg-[#FFF4DE]">
-                          <img
+                          <Image
                             src={cover}
                             alt={title}
+                            fill
+                            sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
                             onError={(e) => {
                               const target = e.currentTarget
                               if (target.dataset.fallbackApplied) return
                               target.dataset.fallbackApplied = "true"
                               target.src = "/landing-hero-4.jpg"
                             }}
-                            className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                            className="object-cover transition-transform duration-500 group-hover:scale-105"
                           />
                           <div className="absolute inset-0 bg-gradient-to-t from-[#243B53]/60 via-transparent to-transparent" />
                           <div className="absolute top-3.5 left-3.5 flex items-center gap-1.5">

@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import Link from "next/link"
+import Image from "next/image"
 import {
   ArrowLeft,
   ArrowRight,
@@ -151,8 +152,8 @@ export function PublicCourseDetail({
     >
       <LandingNavbar config={config} />
 
-      <main className="flex-1 pt-28 pb-20">
-        <div className="max-w-7xl mx-auto px-6 flex flex-col gap-8">
+      <main className="flex-1 pt-24 pb-14 sm:pt-28 sm:pb-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col gap-6 sm:gap-8">
           {/* Navigation */}
           <div className="flex flex-wrap items-center justify-between gap-3">
             <Link
@@ -198,7 +199,7 @@ export function PublicCourseDetail({
           ) : (
             <>
               {/* Course Hero (100% Real Data from /api/v1/curriculum/courses/{courseId}) */}
-              <section className="course-detail-reveal rounded-[2.25rem] bg-gradient-to-br from-[#FFF6E5] via-white to-[#EBF1F6] border border-[#FFB543]/45 p-6 sm:p-10 shadow-lg shadow-[#243B53]/[0.05] grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+              <section className="course-detail-reveal rounded-3xl sm:rounded-[2.25rem] bg-gradient-to-br from-[#FFF6E5] via-white to-[#EBF1F6] border border-[#FFB543]/45 p-5 sm:p-8 lg:p-10 shadow-lg shadow-[#243B53]/[0.05] grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-center">
                 <div className="lg:col-span-7 flex flex-col gap-4">
                   <div className="flex flex-wrap items-center gap-2">
                     {course.category && (
@@ -229,7 +230,7 @@ export function PublicCourseDetail({
                     )}
                   </div>
 
-                  <h1 className="text-3xl sm:text-4xl font-extrabold text-[#243B53] tracking-tight leading-tight">
+                  <h1 className="text-2xl sm:text-4xl font-extrabold text-[#243B53] tracking-tight leading-tight break-words">
                     {courseTitle}
                   </h1>
 
@@ -258,19 +259,21 @@ export function PublicCourseDetail({
                     </span>
                   </div>
 
-                  <div className="flex flex-wrap items-center gap-3 pt-3">
-                    <MagneticWrap strength={0.2}>
-                      <Link
-                        href="/login"
-                        className="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-gradient-to-r from-[#FFB543] to-[#F59E0B] hover:brightness-105 text-white font-extrabold text-xs shadow-md shadow-[#FFB543]/30 transition-all"
-                      >
-                        <span>Enroll &amp; Start Learning</span>
-                        <ArrowRight className="size-4" />
-                      </Link>
-                    </MagneticWrap>
+                  <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 pt-3">
+                    <div className="w-full sm:w-auto">
+                      <MagneticWrap strength={0.2}>
+                        <Link
+                          href="/login"
+                          className="inline-flex w-full sm:w-auto items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-gradient-to-r from-[#FFB543] to-[#F59E0B] hover:brightness-105 text-white font-extrabold text-xs shadow-md shadow-[#FFB543]/30 transition-all"
+                        >
+                          <span>Enroll &amp; Start Learning</span>
+                          <ArrowRight className="size-4" />
+                        </Link>
+                      </MagneticWrap>
+                    </div>
                     <Link
                       href="/explore/courses"
-                      className="inline-flex items-center gap-2 px-5 py-3.5 rounded-2xl bg-[#243B53] hover:bg-[#1D3145] text-white font-bold text-xs transition-colors"
+                      className="inline-flex w-full sm:w-auto items-center justify-center gap-2 px-5 py-3.5 rounded-2xl bg-[#243B53] hover:bg-[#1D3145] text-white font-bold text-xs transition-colors"
                     >
                       <BookOpen className="size-4 text-[#FFB543]" />
                       <span>All Courses</span>
@@ -279,17 +282,20 @@ export function PublicCourseDetail({
                 </div>
 
                 <div className="lg:col-span-5">
-                  <div className="rounded-3xl overflow-hidden aspect-[4/3] border-2 border-white shadow-xl bg-[#FFF4DE]">
-                    <img
+                  <div className="relative rounded-3xl overflow-hidden aspect-[4/3] border-2 border-white shadow-xl bg-[#FFF4DE]">
+                    <Image
                       src={courseCover}
                       alt={courseTitle}
+                      fill
+                      priority
+                      sizes="(max-width: 1024px) 100vw, 45vw"
                       onError={(e) => {
                         const target = e.currentTarget
                         if (target.dataset.fallbackApplied) return
                         target.dataset.fallbackApplied = "true"
                         target.src = "/landing-hero-4.jpg"
                       }}
-                      className="w-full h-full object-cover"
+                      className="object-cover"
                     />
                   </div>
                 </div>
@@ -300,7 +306,7 @@ export function PublicCourseDetail({
                 {/* Left: Course Information, Specs & Real Lessons */}
                 <div className="lg:col-span-8 flex flex-col gap-6">
                   {/* Card 1: Course Information & Specifications */}
-                  <section className="course-detail-reveal p-7 rounded-3xl bg-white border border-[#243B53]/12 shadow-2xs flex flex-col gap-6">
+                  <section className="course-detail-reveal p-5 sm:p-7 rounded-2xl sm:rounded-3xl bg-white border border-[#243B53]/12 shadow-2xs flex flex-col gap-5 sm:gap-6">
                     <div className="flex items-center gap-2.5">
                       <span className="size-10 rounded-xl bg-[#FFF4DE] text-[#D97706] flex items-center justify-center">
                         <Layers className="size-5" />

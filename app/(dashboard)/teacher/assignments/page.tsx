@@ -10,7 +10,7 @@ export default function TeacherAssignmentsRoute() {
         title="Assignments & Homework Management"
         description="Create homework tasks, manage problem set deadlines, review student submissions, and release grades."
       />
-      <main className="p-6 md:p-8 max-w-7xl w-full mx-auto">
+      <main className="p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto">
         <TeacherAssignmentsPage />
       </main>
     </div>

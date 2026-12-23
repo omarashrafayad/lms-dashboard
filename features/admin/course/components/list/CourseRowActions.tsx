@@ -8,6 +8,7 @@ import { ApiCourse } from "../../types/course.types"
 import { useDeleteCourse } from "../../hooks/useCourses"
 import { toast } from "sonner"
 import { getErrorMessage } from "@/components/shared/globalErrorMessage"
+import { confirmDialog } from "@/components/shared/ConfirmDialog"
 import { PermissionGate } from "@/components/shared/PermissionGate"
 
 export interface CourseRowActionsProps {
@@ -67,7 +68,13 @@ export function CourseRowActions({ course, onDelete }: CourseRowActionsProps) {
   const handleDelete = async () => {
     setIsOpen(false)
     const displayName = course.name || course.title || "Course"
-    if (!confirm(`Are you sure you want to delete course "${displayName}"?`)) {
+    const confirmed = await confirmDialog({
+      title: "Delete Course",
+      message: `Are you sure you want to delete course "${displayName}"? This action cannot be undone.`,
+      confirmText: "Delete Course",
+      variant: "danger",
+    })
+    if (!confirmed) {
       return
     }
 

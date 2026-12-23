@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import Link from "next/link"
+import Image from "next/image"
 import { Mail, Phone, MapPin, Globe } from "lucide-react"
 import type { LandingConfig } from "../types/landing.types"
 
@@ -130,15 +131,17 @@ export function LandingFooter({ config }: LandingFooterProps = {}) {
 
   return (
     <footer className="landing-footer bg-[#F0F4F8] text-[#486581] border-t border-[#243B53]/12 overflow-hidden">
-      <div className="max-w-7xl mx-auto px-6 py-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 sm:gap-10">
           {/* Column 1: Brand + Social Media */}
           <div className="footer-reveal-item lg:col-span-4 flex flex-col gap-5">
             <Link href="/" className="flex items-center gap-3 self-start">
               <div className="size-10 rounded-xl bg-white p-1.5 border border-[#FFB543]/50 shadow-2xs flex items-center justify-center">
-                <img
+                <Image
                   src="/INNOVATION LOGO.png"
                   alt="Innovation LMS"
+                  width={36}
+                  height={36}
                   className="h-full w-auto object-contain"
                 />
               </div>
@@ -173,7 +176,7 @@ export function LandingFooter({ config }: LandingFooterProps = {}) {
             </div>
 
             {/* Social Media Buttons */}
-            <div className="flex items-center gap-2 pt-1">
+            <div className="flex flex-wrap items-center gap-2 pt-1">
               {socialLinks.map((social) => {
                 const meta = getSocialMeta(social.platform)
                 const ext = isExternal(social.url)
@@ -373,9 +376,9 @@ export function LandingFooter({ config }: LandingFooterProps = {}) {
         </div>
 
         {/* Bottom Copyright Bar */}
-        <div className="footer-reveal-item mt-12 pt-6 border-t border-[#243B53]/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#627D98]">
+        <div className="footer-reveal-item mt-10 sm:mt-12 pt-6 border-t border-[#243B53]/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#627D98] text-center sm:text-left">
           <p>{copyrightText}</p>
-          <div className="flex items-center gap-5 font-semibold">
+          <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-5 font-semibold">
             <a
               href="#privacy"
               className="hover:text-[#243B53] transition-colors"

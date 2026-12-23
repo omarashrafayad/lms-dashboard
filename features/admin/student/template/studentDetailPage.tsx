@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import Link from "next/link"
+import Image from "next/image"
 import { useRouter } from "next/navigation"
 import {
   ArrowLeft,
@@ -226,9 +227,11 @@ export default function StudentDetailPage({
             {/* Avatar / Photo */}
             <div className="relative shrink-0">
               {profile.profilePhotoUrl ? (
-                <img
+                <Image
                   src={profile.profilePhotoUrl}
                   alt={fullName}
+                  width={96}
+                  height={96}
                   className="size-20 md:size-24 rounded-2xl object-cover ring-4 ring-[#F59E0B]/35 shadow-lg bg-white"
                 />
               ) : (

@@ -53,7 +53,7 @@ export function StudentCourseLessonView({
         }
       />
 
-      <main className="p-6 md:p-8 max-w-7xl w-full mx-auto flex flex-col gap-6 pb-16">
+      <main className="p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto flex flex-col gap-6 pb-16">
         {/* Back Breadcrumb */}
         <div className="flex items-center justify-between flex-wrap gap-3">
           <Link

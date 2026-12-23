@@ -1,6 +1,7 @@
 "use client"
 
 import * as React from "react"
+import Image from "next/image"
 import { Check, GraduationCap, User } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { ParentApiChildDto } from "../types/parentApi.types"
@@ -102,10 +103,12 @@ export function ParentChildSelector({
                 )}
               >
                 {child.profilePhotoUrl ? (
-                  <img
+                  <Image
                     src={child.profilePhotoUrl}
                     alt={displayName}
-                    className="size-full object-cover"
+                    fill
+                    sizes="48px"
+                    className="object-cover"
                   />
                 ) : (
                   <User className="size-5 text-zinc-400" />

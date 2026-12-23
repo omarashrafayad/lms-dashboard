@@ -10,7 +10,7 @@ export default function StudentProfileRoute() {
         title="Student Profile & Settings"
         description="Personal student information, official enrollment data, security passwords, and preferences."
       />
-      <main className="p-6 md:p-8 max-w-7xl w-full mx-auto">
+      <main className="p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto">
         <StudentProfileView />
       </main>
     </div>

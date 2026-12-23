@@ -178,12 +178,12 @@ export function LandingHowItWorks({
     <section
       ref={sectionRef}
       id="how-it-works"
-      className="py-24 bg-gradient-to-br from-[#FFF8EB] via-[#FFFBF2] to-[#EBF1F6]/80 border-y border-[#FFB543]/25 relative overflow-hidden scroll-mt-20"
+      className="py-16 sm:py-24 bg-gradient-to-br from-[#FFF8EB] via-[#FFFBF2] to-[#EBF1F6]/80 border-y border-[#FFB543]/25 relative overflow-hidden scroll-mt-20"
     >
       <div className="absolute -right-24 top-10 size-80 rounded-full bg-[#FFB543]/20 blur-3xl pointer-events-none" />
       <div className="absolute -left-24 bottom-10 size-72 rounded-full bg-[#243B53]/10 blur-3xl pointer-events-none" />
 
-      <div className="relative z-10 max-w-7xl mx-auto px-6 flex flex-col gap-14">
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 flex flex-col gap-10 sm:gap-14">
         <div className="flex flex-col gap-3 max-w-2xl">
           <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#243B53] text-white text-xs font-bold self-start shadow-xs">
             <Compass className="size-3.5 text-[#FFB543]" />
@@ -191,7 +191,7 @@ export function LandingHowItWorks({
           </span>
           <h2
             ref={headingRef}
-            className="text-3xl sm:text-4xl font-extrabold text-[#243B53] tracking-tight"
+            className="text-2xl sm:text-4xl font-extrabold text-[#243B53] tracking-tight"
           >
             {titleText}
           </h2>
@@ -228,7 +228,7 @@ export function LandingHowItWorks({
               return (
                 <div
                   key={item.id}
-                  className="step-card-item h-full p-6 rounded-3xl bg-white border border-[#243B53]/12 hover:border-[#FFB543] shadow-sm hover:shadow-xl hover:shadow-[#243B53]/[0.07] transition-shadow flex flex-col justify-between gap-6 group"
+                  className="step-card-item h-full p-5 sm:p-6 rounded-2xl sm:rounded-3xl bg-white border border-[#243B53]/12 hover:border-[#FFB543] shadow-sm hover:shadow-xl hover:shadow-[#243B53]/[0.07] transition-shadow flex flex-col justify-between gap-5 sm:gap-6 group"
                 >
                   <div className="flex items-center justify-between">
                     <span

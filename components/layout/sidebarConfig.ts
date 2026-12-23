@@ -276,6 +276,13 @@ export const SIDEBAR_ITEMS: SidebarItem[] = [
           isActive: (p) => p.startsWith("/reference-data/teaching-levels"),
         },
         {
+          id: "ref-course-categories",
+          label: "Course Categories",
+          href: "/reference-data/course-categories",
+          permission: "curriculum.reference.view",
+          isActive: (p) => p.startsWith("/reference-data/course-categories"),
+        },
+        {
           id: "ref-genders",
           label: "Genders",
           href: "/reference-data/genders",
@@ -396,6 +403,19 @@ export const SIDEBAR_ITEMS: SidebarItem[] = [
       icon: ImageIcon,
       permission: "content.banner.view",
       isActive: (p) => p.startsWith("/banners"),
+    },
+  },
+
+  // News
+  {
+    type: "single",
+    item: {
+      id: "news",
+      label: "News",
+      href: "/news",
+      icon: Newspaper,
+      permission: "content.news.view",
+      isActive: (p) => p.startsWith("/news"),
     },
   },
 

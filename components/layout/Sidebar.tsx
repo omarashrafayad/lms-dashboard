@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import Link from "next/link"
+import Image from "next/image"
 import { usePathname } from "next/navigation"
 import {
   ChevronRight,
@@ -14,6 +15,7 @@ import { AnimatePresence, motion } from "motion/react"
 import { cn } from "@/lib/utils"
 import { usePermissions } from "@/lib/rbac/usePermissions"
 import { useAuthStore } from "@/stores/useAuthStore"
+import { useSidebarStore } from "@/stores/useSidebarStore"
 import {
   isInstructorRole,
   isStudentRole,
@@ -70,7 +72,8 @@ export function Sidebar() {
   const { can } = usePermissions()
   const [mounted, setMounted] = React.useState(false)
   const [isCollapsed, setIsCollapsed] = React.useState(false)
-  const [isMobileOpen, setIsMobileOpen] = React.useState(false)
+  const isMobileOpen = useSidebarStore((s) => s.isMobileOpen)
+  const closeMobile = useSidebarStore((s) => s.closeMobile)
 
   const user = useAuthStore((s) => s.user)
   const storeRole = useAuthStore((s) => s.role)
@@ -87,8 +90,23 @@ export function Sidebar() {
 
   // Close mobile drawer on route change
   React.useEffect(() => {
-    setIsMobileOpen(false)
-  }, [pathname])
+    closeMobile()
+  }, [pathname, closeMobile])
+
+  // Lock body scroll and close on Escape when mobile drawer is open
+  React.useEffect(() => {
+    if (!isMobileOpen) return
+    const prevOverflow = document.body.style.overflow
+    document.body.style.overflow = "hidden"
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") closeMobile()
+    }
+    window.addEventListener("keydown", handleKeyDown)
+    return () => {
+      document.body.style.overflow = prevOverflow
+      window.removeEventListener("keydown", handleKeyDown)
+    }
+  }, [isMobileOpen, closeMobile])
 
   const toggleCollapsed = () => {
     setIsCollapsed((prev) => {
@@ -197,9 +215,12 @@ export function Sidebar() {
         >
           <div className="flex items-center gap-3 min-w-0">
             <div className="size-10 flex items-center bg-transparent justify-center shrink-0">
-              <img
+              <Image
                 src="/INNOVATION LOGO.png"
                 alt="logo"
+                width={120}
+                height={36}
+                priority
                 className="h-9 w-auto object-contain"
               />
             </div>
@@ -516,15 +537,17 @@ export function Sidebar() {
               ? "justify-center p-2 mx-auto w-11 h-11"
               : "justify-between px-3 py-2",
             (isSettingsActive || pathname.includes("/profile")) &&
-              "bg-zinc-100 text-zinc-900 font-semibold"
+            "bg-zinc-100 text-zinc-900 font-semibold"
           )}
         >
           <div className="flex items-center gap-2.5 min-w-0">
-            <div className="size-6 rounded-full overflow-hidden bg-zinc-200 shrink-0">
-              <img
+            <div className="relative size-6 rounded-full overflow-hidden bg-zinc-200 shrink-0">
+              <Image
                 src={user?.profileImg || "/dina-farouk.jpg"}
                 alt="user"
-                className="w-full h-full object-cover"
+                fill
+                sizes="24px"
+                className="object-cover"
               />
             </div>
             {!collapsed && (
@@ -554,17 +577,7 @@ export function Sidebar() {
 
   return (
     <>
-      {/* Mobile Floating Menu Trigger */}
-      <button
-        type="button"
-        onClick={() => setIsMobileOpen(true)}
-        aria-label="Open sidebar"
-        className="md:hidden fixed bottom-5 left-5 z-40 size-12 rounded-2xl bg-zinc-900 text-white shadow-lg shadow-zinc-950/25 flex items-center justify-center hover:bg-brand-orange transition-colors cursor-pointer"
-      >
-        <Menu className="size-5" />
-      </button>
-
-      {/* Mobile Slide-Over Drawer */}
+      {/* Mobile / Tablet Slide-Over Drawer (triggered from PageHeader or MobileSidebarFallbackBar) */}
       <AnimatePresence>
         {isMobileOpen && (
           <>
@@ -573,21 +586,21 @@ export function Sidebar() {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.2 }}
-              onClick={() => setIsMobileOpen(false)}
-              className="fixed inset-0 z-50 bg-black/40 backdrop-blur-xs md:hidden"
+              onClick={closeMobile}
+              className="fixed inset-0 z-50 bg-[#1E3A54]/60 backdrop-blur-xs lg:hidden"
             />
             <motion.aside
               initial={{ x: "-100%" }}
               animate={{ x: 0 }}
               exit={{ x: "-100%" }}
               transition={{ type: "spring", stiffness: 320, damping: 32 }}
-              className="fixed inset-y-0 left-0 z-50 w-72 bg-white border-r border-zinc-200/80 px-4 py-6 flex flex-col justify-between overflow-y-auto shadow-2xl md:hidden select-none"
+              className="fixed inset-y-0 left-0 z-50 w-72 max-w-[85vw] bg-white border-r border-zinc-200/80 px-4 py-6 flex flex-col justify-between overflow-y-auto shadow-2xl lg:hidden select-none"
             >
               <button
                 type="button"
-                onClick={() => setIsMobileOpen(false)}
+                onClick={closeMobile}
                 aria-label="Close sidebar"
-                className="absolute top-4 right-4 size-8 rounded-xl bg-zinc-100 hover:bg-zinc-200 text-zinc-600 flex items-center justify-center transition-colors cursor-pointer"
+                className="absolute top-4 right-4 size-8 rounded-xl bg-[#243B53]/10 hover:bg-[#243B53] text-[#243B53] hover:text-white flex items-center justify-center transition-colors cursor-pointer"
               >
                 <X className="size-4" />
               </button>
@@ -600,7 +613,7 @@ export function Sidebar() {
       {/* Desktop Collapsible Sidebar */}
       <aside
         className={cn(
-          "hidden md:flex h-screen sticky top-0 flex-col justify-between bg-white border-r border-zinc-200/80 py-6 select-none z-30 transition-[width,min-width,padding] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
+          "hidden lg:flex h-screen sticky top-0 flex-col justify-between bg-white border-r border-zinc-200/80 py-6 select-none z-30 transition-[width,min-width,padding] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
           isCollapsed
             ? "w-[78px] min-w-[78px] px-2.5"
             : "w-64 min-w-[16rem] px-4"
@@ -633,5 +646,55 @@ export function Sidebar() {
         </div>
       </aside>
     </>
+  )
+}
+
+/**
+ * Compact mobile/tablet top bar shown automatically ONLY on dashboard pages
+ * that do not render <PageHeader /> (e.g., detail pages), ensuring the sidebar
+ * menu icon is always cleanly accessible at the top on small screens.
+ */
+export function MobileSidebarFallbackBar() {
+  const pageHeaderCount = useSidebarStore((s) => s.pageHeaderCount)
+  const openMobile = useSidebarStore((s) => s.openMobile)
+  const user = useAuthStore((s) => s.user)
+
+  if (pageHeaderCount > 0) return null
+
+  return (
+    <div className="lg:hidden sticky top-0 z-30 w-full flex items-center justify-between gap-3 px-4 py-3 bg-white/95 backdrop-blur-md border-b border-zinc-200/80">
+      <div className="flex items-center gap-3 min-w-0">
+        <button
+          type="button"
+          onClick={openMobile}
+          aria-label="Open navigation menu"
+          className="size-10 rounded-xl bg-[#243B53] hover:bg-[#1E3348] text-white flex items-center justify-center shrink-0 shadow-xs transition-all active:scale-95 cursor-pointer"
+        >
+          <Menu className="size-5 text-[#FFB543]" />
+        </button>
+        <div className="flex items-center gap-2 min-w-0">
+          <Image
+            src="/INNOVATION LOGO.png"
+            alt="Innovation LMS"
+            width={28}
+            height={28}
+            className="h-7 w-auto object-contain shrink-0"
+          />
+          <span className="font-bold text-sm text-[#243B53] truncate">
+            Innovation LMS
+          </span>
+        </div>
+      </div>
+
+      <div className="relative size-8 rounded-full overflow-hidden shrink-0 border border-zinc-200">
+        <Image
+          src={user?.profileImg || "/dina-farouk.jpg"}
+          alt={user?.fullName || "User avatar"}
+          fill
+          sizes="32px"
+          className="object-cover"
+        />
+      </div>
+    </div>
   )
 }

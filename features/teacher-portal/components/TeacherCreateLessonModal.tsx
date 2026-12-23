@@ -1,6 +1,7 @@
-﻿"use client"
+"use client"
 
 import * as React from "react"
+import { alertDialog } from "@/components/shared/ConfirmDialog"
 import {
   X,
   Plus,
@@ -41,7 +42,11 @@ export function TeacherCreateLessonModal({
   const handleSubmit = (e: React.FormEvent, publish = false) => {
     e.preventDefault()
     if (!title) {
-      alert("Please provide a lesson title.")
+      void alertDialog({
+        title: "Missing Lesson Title",
+        message: "Please provide a lesson title before saving.",
+        variant: "warning",
+      })
       return
     }
     if (onSave) {
@@ -57,7 +62,13 @@ export function TeacherCreateLessonModal({
         status: publish ? "published" : "draft",
       })
     }
-    alert(publish ? "Lesson published successfully to students!" : "Lesson saved as draft!")
+    void alertDialog({
+      title: publish ? "Lesson Published" : "Draft Saved",
+      message: publish
+        ? "Lesson published successfully to students!"
+        : "Lesson saved as draft!",
+      variant: "success",
+    })
     onClose()
   }
 

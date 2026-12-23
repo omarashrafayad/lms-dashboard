@@ -13,6 +13,7 @@ import {
 import { Certificate } from "../types/studentPortal.types"
 import { MOCK_STUDENT_CERTIFICATES } from "../data/mockStudentData"
 import { StudentCertificateModal } from "./StudentCertificateModal"
+import { alertDialog } from "@/components/shared/ConfirmDialog"
 
 export function StudentCertificatesView() {
   const [selectedCert, setSelectedCert] = React.useState<Certificate | null>(null)
@@ -43,7 +44,13 @@ export function StudentCertificatesView() {
 
         <button
           type="button"
-          onClick={() => alert("Downloading all earned credentials bundle as ZIP...")}
+          onClick={() =>
+            void alertDialog({
+              title: "Downloading Certificates",
+              message: "Downloading all earned credentials bundle as ZIP...",
+              variant: "info",
+            })
+          }
           className="flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-brand-orange hover:bg-brand-orange/90 text-white font-bold text-xs shadow-sm shadow-brand-orange/20 transition-all cursor-pointer"
         >
           <Download className="size-3.5" />
@@ -111,7 +118,11 @@ export function StudentCertificatesView() {
                 type="button"
                 onClick={() => {
                   navigator.clipboard.writeText(`https://lms.edu/verify/${cert.credentialId}`)
-                  alert("Link copied!")
+                  void alertDialog({
+                    title: "Link Copied",
+                    message: "Verification link copied to clipboard!",
+                    variant: "success",
+                  })
                 }}
                 className="p-2.5 rounded-xl border border-zinc-200 hover:bg-zinc-50 text-zinc-700 transition-colors cursor-pointer"
                 title="Share Certificate"
@@ -121,7 +132,13 @@ export function StudentCertificatesView() {
 
               <button
                 type="button"
-                onClick={() => alert(`Downloading ${cert.title} PDF...`)}
+                onClick={() =>
+                  void alertDialog({
+                    title: "Downloading Certificate",
+                    message: `Downloading ${cert.title} PDF...`,
+                    variant: "info",
+                  })
+                }
                 className="p-2.5 rounded-xl border border-zinc-200 hover:bg-zinc-50 text-zinc-700 transition-colors cursor-pointer"
                 title="Download PDF"
               >

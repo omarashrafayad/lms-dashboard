@@ -1,6 +1,7 @@
 "use client"
 
 import * as React from "react"
+import Image from "next/image"
 import {
   Plus,
   Edit3,
@@ -21,6 +22,12 @@ import {
   useUpdateLandingCourse,
   useUploadLandingCourseImage,
 } from "../hooks/useLandingCms"
+import { UniInput } from "@/components/shared/UniInput"
+import { UniSelect } from "@/components/shared/UniSelect"
+import {
+  ADMIN_MODAL_CANCEL_BTN,
+  ADMIN_MODAL_PRIMARY_BTN,
+} from "@/components/shared/AdminModal"
 import { getLandingMediaUrl } from "../api/landingCmsApi"
 import { CourseUnitDto, LandingCourseDto } from "../types/landingCms.types"
 import {
@@ -226,10 +233,12 @@ export function CoursesManager() {
               <div>
                 <div className="relative h-40 bg-zinc-100 flex items-center justify-center overflow-hidden">
                   {imgSrc ? (
-                    <img
+                    <Image
                       src={imgSrc}
                       alt={item.title || "Course"}
-                      className="w-full h-full object-cover"
+                      fill
+                      sizes="(max-width: 768px) 100vw, 400px"
+                      className="object-cover"
                     />
                   ) : (
                     <BookOpen className="size-10 text-zinc-300" />
@@ -348,30 +357,26 @@ export function CoursesManager() {
               onChange={(v) => setForm({ ...form, systemLabel: v })}
               placeholder="National — Scientific Track"
             />
-            <div className="flex flex-col gap-1.5">
-              <label className="text-xs font-bold text-zinc-700">
-                Link Landing Instructor
-              </label>
-              <select
-                value={form.instructorId}
-                onChange={(e) => {
-                  const chosen = instructors.find((i) => i.id === e.target.value)
-                  setForm({
-                    ...form,
-                    instructorId: e.target.value,
-                    instructorName: chosen?.name || form.instructorName,
-                  })
-                }}
-                className="w-full px-3.5 py-2.5 rounded-xl bg-zinc-50 border border-zinc-200 text-xs font-medium text-zinc-900"
-              >
-                <option value="">— Select Instructor —</option>
-                {instructors.map((i) => (
-                  <option key={i.id} value={i.id}>
-                    {i.name} ({i.subject})
-                  </option>
-                ))}
-              </select>
-            </div>
+            <UniSelect
+              label="Link Landing Instructor"
+              value={form.instructorId}
+              placeholder="— Select Instructor —"
+              options={[
+                { label: "— Select Instructor —", value: "" },
+                ...instructors.map((i) => ({
+                  label: `${i.name} (${i.subject})`,
+                  value: i.id,
+                })),
+              ]}
+              onValueChange={(val) => {
+                const chosen = instructors.find((i) => i.id === val)
+                setForm({
+                  ...form,
+                  instructorId: val,
+                  instructorName: chosen?.name || form.instructorName,
+                })
+              }}
+            />
             <FieldInput
               label="Instructor Display Name"
               value={form.instructorName}
@@ -485,15 +490,16 @@ export function CoursesManager() {
                 className="p-4 rounded-2xl bg-zinc-50 border border-zinc-200/80 flex flex-col gap-3"
               >
                 <div className="flex items-center gap-2">
-                  <input
+                  <UniInput
                     value={unit.unitTitle || ""}
-                    onChange={(e) => {
+                    onValueChange={(v) => {
                       const next = [...form.curriculum]
-                      next[uIdx] = { ...next[uIdx], unitTitle: e.target.value }
+                      next[uIdx] = { ...next[uIdx], unitTitle: v }
                       setForm({ ...form, curriculum: next })
                     }}
                     placeholder="Unit Title"
-                    className="flex-1 px-3 py-2 rounded-xl bg-white border border-zinc-200 text-xs font-bold"
+                    className="flex-1"
+                    inputClassName="font-bold"
                   />
                   <button
                     type="button"
@@ -508,7 +514,7 @@ export function CoursesManager() {
                       }
                       setForm({ ...form, curriculum: next })
                     }}
-                    className="px-2.5 py-2 rounded-xl bg-[#243B53] text-white text-[11px] font-bold cursor-pointer"
+                    className="h-10 px-3 rounded-xl bg-[#243B53] text-white text-[11px] font-bold cursor-pointer shrink-0"
                   >
                     + Lesson
                   </button>
@@ -527,48 +533,49 @@ export function CoursesManager() {
                 </div>
 
                 {(unit.lessons ?? []).map((les, lIdx) => (
-                  <div key={lIdx} className="grid grid-cols-12 gap-2">
-                    <input
+                  <div key={lIdx} className="grid grid-cols-12 gap-2 items-center">
+                    <UniInput
                       value={les.title || ""}
-                      onChange={(e) => {
+                      onValueChange={(v) => {
                         const next = [...form.curriculum]
                         const lessons = [...(next[uIdx].lessons ?? [])]
-                        lessons[lIdx] = { ...lessons[lIdx], title: e.target.value }
+                        lessons[lIdx] = { ...lessons[lIdx], title: v }
                         next[uIdx] = { ...next[uIdx], lessons }
                         setForm({ ...form, curriculum: next })
                       }}
                       placeholder="Lesson title"
-                      className="col-span-6 px-3 py-1.5 rounded-xl bg-white border border-zinc-200 text-xs"
+                      className="col-span-5"
                     />
-                    <select
+                    <UniSelect
                       value={les.type || "video"}
-                      onChange={(e) => {
+                      options={[
+                        { label: "Video", value: "video" },
+                        { label: "PDF", value: "pdf" },
+                        { label: "Quiz", value: "quiz" },
+                      ]}
+                      onValueChange={(v) => {
                         const next = [...form.curriculum]
                         const lessons = [...(next[uIdx].lessons ?? [])]
-                        lessons[lIdx] = { ...lessons[lIdx], type: e.target.value }
+                        lessons[lIdx] = { ...lessons[lIdx], type: v }
                         next[uIdx] = { ...next[uIdx], lessons }
                         setForm({ ...form, curriculum: next })
                       }}
-                      className="col-span-2 px-2 py-1.5 rounded-xl bg-white border border-zinc-200 text-xs"
-                    >
-                      <option value="video">Video</option>
-                      <option value="pdf">PDF</option>
-                      <option value="quiz">Quiz</option>
-                    </select>
-                    <input
+                      className="col-span-3"
+                    />
+                    <UniInput
                       value={les.durationLabel || ""}
-                      onChange={(e) => {
+                      onValueChange={(v) => {
                         const next = [...form.curriculum]
                         const lessons = [...(next[uIdx].lessons ?? [])]
                         lessons[lIdx] = {
                           ...lessons[lIdx],
-                          durationLabel: e.target.value,
+                          durationLabel: v,
                         }
                         next[uIdx] = { ...next[uIdx], lessons }
                         setForm({ ...form, curriculum: next })
                       }}
                       placeholder="30 mins"
-                      className="col-span-3 px-3 py-1.5 rounded-xl bg-white border border-zinc-200 text-xs"
+                      className="col-span-3"
                     />
                     <button
                       type="button"
@@ -605,18 +612,18 @@ export function CoursesManager() {
             />
           </div>
 
-          <div className="flex justify-end gap-2 pt-3 border-t border-zinc-100">
+          <div className="flex justify-end gap-2.5 pt-4 border-t border-zinc-100">
             <button
               type="button"
               onClick={() => setModalOpen(false)}
-              className="px-4 py-2 rounded-xl border border-zinc-200 text-xs font-bold text-zinc-600 cursor-pointer"
+              className={ADMIN_MODAL_CANCEL_BTN}
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={createMut.isPending || updateMut.isPending}
-              className="inline-flex items-center gap-1.5 px-5 py-2 rounded-xl bg-brand-orange text-white text-xs font-bold cursor-pointer"
+              className={ADMIN_MODAL_PRIMARY_BTN}
             >
               {(createMut.isPending || updateMut.isPending) && (
                 <Loader2 className="size-3.5 animate-spin" />

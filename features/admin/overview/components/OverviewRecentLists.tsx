@@ -2,258 +2,393 @@
 
 import * as React from "react"
 import Link from "next/link"
-import { ChevronRight, ExternalLink, Calendar, GraduationCap } from "lucide-react"
+import {
+  Radio,
+  ChevronRight,
+  Clock,
+  Users,
+  GraduationCap,
+  UserCheck,
+  CreditCard,
+  Star,
+  CheckCircle2,
+} from "lucide-react"
 import { cn } from "@/lib/utils"
 import {
-  DashboardStudentResponse,
-  DashboardTeacherResponse,
-} from "../types/overview.types"
+  LIVE_SESSIONS_FEED,
+  RECENT_STUDENTS_DATA,
+  RECENT_TRANSACTIONS_DATA,
+  TOP_TEACHERS_DATA,
+} from "../data/overviewMockData"
 
-const AVATAR_COLORS = [
+const AVATAR_TONES = [
   "bg-[#243B53] text-[#FFB543]",
   "bg-amber-100 text-[#B45309]",
-  "bg-[#243B53]/12 text-[#243B53]",
   "bg-teal-50 text-[#0D9488]",
+  "bg-[#243B53]/12 text-[#243B53]",
 ]
 
-function getAvatarInitials(name?: string | null, fallback = "U"): string {
-  const parts = (name || fallback).trim().split(/\s+/).filter(Boolean)
-  if (parts.length === 0) return fallback
+function getInitials(name: string): string {
+  const parts = name.trim().split(/\s+/).filter(Boolean)
+  if (parts.length === 0) return "U"
   if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase()
   return (parts[0][0] + parts[1][0]).toUpperCase()
 }
 
-function getAvatarColor(key: string): string {
-  let hash = 0
-  for (let i = 0; i < key.length; i++) {
-    hash = (hash << 5) - hash + key.charCodeAt(i)
-    hash |= 0
+type DirectoryTab = "students" | "teachers" | "invoices"
+
+export function OverviewRecentLists() {
+  const [activeTab, setActiveTab] = React.useState<DirectoryTab>("students")
+
+  const footerMeta: Record<
+    DirectoryTab,
+    { label: string; href: string; cta: string }
+  > = {
+    students: {
+      label: "Showing latest student registrations",
+      href: "/student/student_list",
+      cta: "All Students",
+    },
+    teachers: {
+      label: "Showing top active instructors this week",
+      href: "/teacher/teacher_list",
+      cta: "All Teachers",
+    },
+    invoices: {
+      label: "Showing latest subscription payments (EGP)",
+      href: "/subscriptions",
+      cta: "All Transactions",
+    },
   }
-  return AVATAR_COLORS[Math.abs(hash) % AVATAR_COLORS.length]
-}
-
-export interface OverviewRecentListsProps {
-  recentStudents?: DashboardStudentResponse[] | null
-  activeTeachers?: DashboardTeacherResponse[] | null
-}
-
-export function OverviewRecentLists({
-  recentStudents = [],
-  activeTeachers = [],
-}: OverviewRecentListsProps) {
-  const studentsList = recentStudents || []
-  const teachersList = activeTeachers || []
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-      {/* Recent Students Card */}
-      <div className="p-6 rounded-2xl bg-white border border-zinc-200/80 shadow-2xs flex flex-col justify-between">
+    <div className="grid grid-cols-1 xl:grid-cols-12 gap-5">
+      {/* LEFT (6 cols): Live & Upcoming LiveKit Classrooms */}
+      <div className="xl:col-span-6 p-5 sm:p-6 rounded-2xl bg-white border border-zinc-200/80 shadow-2xs flex flex-col justify-between gap-4">
         <div>
-          <div className="flex items-center justify-between pb-4 border-b border-zinc-100">
-            <div>
-              <h2 className="text-base font-bold text-[#243B53] flex items-center gap-2">
-                <GraduationCap className="size-4.5 text-[#F59E0B]" />
-                <span>Recent Students</span>
-              </h2>
-              <p className="text-xs text-zinc-400 mt-0.5">
-                Newly registered and active students
-              </p>
+          <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-zinc-100">
+            <div className="flex items-center gap-2.5">
+              <span className="size-8 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center">
+                <Radio className="size-4" />
+              </span>
+              <div>
+                <h2 className="text-sm sm:text-base font-bold text-[#243B53] leading-tight">
+                  Live &amp; Upcoming Sessions
+                </h2>
+                <p className="text-[11px] sm:text-xs text-zinc-400">
+                  Real-time LiveKit rooms &amp; scheduled 1:1 bookings
+                </p>
+              </div>
             </div>
+
             <Link
-              href="/student/student_list"
-              className="text-xs font-semibold text-brand-orange hover:text-brand-orange/80 flex items-center gap-1 transition-colors"
+              href="/sessions"
+              className="text-xs font-bold text-[#D97706] hover:text-[#B45309] inline-flex items-center gap-1 transition-colors"
             >
-              <span>View Directory</span>
+              <span>All Sessions</span>
               <ChevronRight className="size-3.5" />
             </Link>
           </div>
 
-          <div className="divide-y divide-zinc-100 mt-2">
-            {studentsList.length === 0 ? (
-              <div className="py-10 text-center flex flex-col items-center justify-center gap-1.5 text-zinc-400">
-                <GraduationCap className="size-7 stroke-[1.5]" />
-                <p className="text-xs font-medium">No recent students found</p>
-              </div>
-            ) : (
-              studentsList.map((student) => {
-                const initials = getAvatarInitials(student.fullName, "ST")
-                const colorClass = getAvatarColor(student.id || student.fullName || "")
-                const metaParts = [
-                  student.grade,
-                  student.academicStage,
-                  student.educationSystem,
-                ].filter(Boolean)
+          <div className="flex flex-col gap-2.5 mt-4">
+            {LIVE_SESSIONS_FEED.map((session) => {
+              const isLive = session.status === "LIVE NOW"
+              const isSoon = session.status === "Starting Soon"
 
-                return (
-                  <div
-                    key={student.id}
-                    className="py-3 flex items-center justify-between gap-3 group hover:bg-zinc-50/70 -mx-2 px-2 rounded-xl transition-colors"
-                  >
-                    <div className="flex items-center gap-3 min-w-0">
-                      <div
-                        className={cn(
-                          "size-9.5 rounded-full flex items-center justify-center font-bold text-xs shrink-0 shadow-2xs",
-                          colorClass
-                        )}
-                      >
-                        {initials}
+              return (
+                <Link
+                  key={session.id}
+                  href="/sessions"
+                  className="p-3.5 rounded-xl bg-[#FAFBFD] hover:bg-[#FFF9EE]/70 border border-zinc-200/70 hover:border-[#FFB543]/50 transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-3 group"
+                >
+                  <div className="flex items-start gap-3 min-w-0">
+                    <span
+                      className={cn(
+                        "mt-0.5 size-9 rounded-xl flex items-center justify-center shrink-0 text-[10px] font-extrabold border",
+                        isLive
+                          ? "bg-emerald-50 text-emerald-700 border-emerald-200"
+                          : "bg-[#243B53]/8 text-[#243B53] border-[#243B53]/15"
+                      )}
+                    >
+                      {session.subject.slice(0, 3).toUpperCase()}
+                    </span>
+
+                    <div className="min-w-0">
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <span className="text-xs font-bold text-[#243B53] group-hover:text-[#D97706] transition-colors truncate">
+                          {session.title}
+                        </span>
+                        <span className="text-[10px] font-mono font-semibold text-zinc-400">
+                          {session.code}
+                        </span>
                       </div>
-                      <div className="flex flex-col min-w-0">
-                        <Link
-                          href={`/student/${student.id}`}
-                          className="text-xs font-semibold text-zinc-900 truncate hover:text-brand-orange transition-colors"
-                        >
-                          {student.fullName || "Student"}
-                        </Link>
-                        <span className="text-[11px] text-zinc-400 truncate">
-                          {student.email ||
-                            (metaParts.length > 0 ? metaParts.join(" • ") : "General")}
+                      <p className="text-[11px] text-zinc-500 mt-0.5 truncate">
+                        {session.teacher} • {session.audience}
+                      </p>
+                      <div className="flex flex-wrap items-center gap-3 mt-1.5 text-[10px] font-semibold text-zinc-400">
+                        <span className="inline-flex items-center gap-1">
+                          <Clock className="size-3 text-[#F59E0B]" />
+                          {session.timeSlot}
+                        </span>
+                        <span className="inline-flex items-center gap-1">
+                          <Users className="size-3 text-[#243B53]" />
+                          {session.participants} joined
+                        </span>
+                        <span className="px-1.5 py-0.5 rounded bg-zinc-100 text-zinc-600">
+                          {session.type}
                         </span>
                       </div>
                     </div>
-
-                    <div className="flex items-center gap-3 shrink-0">
-                      {metaParts.length > 0 && (
-                        <div className="hidden sm:flex flex-col items-end text-right">
-                          <span className="text-xs font-medium text-zinc-700">
-                            {student.grade || student.academicStage}
-                          </span>
-                          <span className="text-[10px] text-zinc-400">
-                            {student.educationSystem || "Standard"}
-                          </span>
-                        </div>
-                      )}
-
-                      <span
-                        className={cn(
-                          "text-[11px] font-semibold px-2.5 py-0.5 rounded-full border",
-                          student.isActive
-                            ? "text-emerald-700 bg-emerald-50 border-emerald-200/80"
-                            : "text-zinc-500 bg-zinc-50 border-zinc-200"
-                        )}
-                      >
-                        {student.isActive ? "Active" : "Inactive"}
-                      </span>
-                    </div>
                   </div>
-                )
-              })
-            )}
+
+                  <div className="flex sm:flex-col items-center sm:items-end justify-between gap-1.5 shrink-0">
+                    <span
+                      className={cn(
+                        "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-extrabold border",
+                        isLive &&
+                          "bg-emerald-50 text-emerald-700 border-emerald-200",
+                        isSoon &&
+                          "bg-amber-50 text-[#B45309] border-amber-200/80",
+                        !isLive &&
+                          !isSoon &&
+                          "bg-[#243B53]/8 text-[#243B53] border-[#243B53]/15"
+                      )}
+                    >
+                      {isLive && (
+                        <span className="size-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                      )}
+                      {session.status}
+                    </span>
+
+                    {session.paid && (
+                      <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-[#0D9488]">
+                        <CheckCircle2 className="size-3" />
+                        Paid
+                      </span>
+                    )}
+                  </div>
+                </Link>
+              )
+            })}
           </div>
         </div>
 
-        <div className="mt-4 pt-3 border-t border-zinc-100 flex items-center justify-between text-xs text-zinc-400">
-          <span>Showing latest {studentsList.length} enrolled students</span>
+        <div className="pt-3 border-t border-zinc-100 flex items-center justify-between text-xs text-zinc-400">
+          <span>2 LiveKit rooms active right now</span>
           <Link
-            href="/student/add"
-            className="text-xs font-medium text-zinc-700 hover:text-brand-orange flex items-center gap-1 transition-colors"
+            href="/sessions"
+            className="font-semibold text-[#243B53] hover:text-[#D97706] transition-colors"
           >
-            <span>Add Student</span>
-            <ExternalLink className="size-3" />
+            Open Schedule →
           </Link>
         </div>
       </div>
 
-      {/* Active Teachers Card */}
-      <div className="p-6 rounded-2xl bg-white border border-zinc-200/80 shadow-2xs flex flex-col justify-between">
+      {/* RIGHT (6 cols): Tabbed Activity Hub (Students / Teachers / Invoices) */}
+      <div className="xl:col-span-6 p-5 sm:p-6 rounded-2xl bg-white border border-zinc-200/80 shadow-2xs flex flex-col justify-between gap-4">
         <div>
-          <div className="flex items-center justify-between pb-4 border-b border-zinc-100">
+          {/* Header + Tabs */}
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-zinc-100">
             <div>
-              <h2 className="text-base font-bold text-[#243B53] flex items-center gap-2">
-                <Calendar className="size-4.5 text-[#243B53]" />
-                <span>Active Teachers</span>
+              <h2 className="text-sm sm:text-base font-bold text-[#243B53] leading-tight">
+                Recent Directory &amp; Billing
               </h2>
-              <p className="text-xs text-zinc-400 mt-0.5">
-                Faculty members and availability status
+              <p className="text-[11px] sm:text-xs text-zinc-400">
+                Latest activity across users &amp; subscription payments
               </p>
             </div>
-            <Link
-              href="/teacher/teacher_list"
-              className="text-xs font-semibold text-brand-orange hover:text-brand-orange/80 flex items-center gap-1 transition-colors"
-            >
-              <span>View Directory</span>
-              <ChevronRight className="size-3.5" />
-            </Link>
+
+            <div className="inline-flex items-center p-1 rounded-xl bg-zinc-100/90 border border-zinc-200/70 self-start sm:self-auto">
+              <button
+                type="button"
+                onClick={() => setActiveTab("students")}
+                className={cn(
+                  "inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[11px] font-bold transition-all cursor-pointer",
+                  activeTab === "students"
+                    ? "bg-[#243B53] text-white shadow-2xs"
+                    : "text-zinc-500 hover:text-[#243B53]"
+                )}
+              >
+                <GraduationCap className="size-3.5" />
+                <span>Students</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setActiveTab("teachers")}
+                className={cn(
+                  "inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[11px] font-bold transition-all cursor-pointer",
+                  activeTab === "teachers"
+                    ? "bg-[#243B53] text-white shadow-2xs"
+                    : "text-zinc-500 hover:text-[#243B53]"
+                )}
+              >
+                <UserCheck className="size-3.5" />
+                <span>Teachers</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setActiveTab("invoices")}
+                className={cn(
+                  "inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[11px] font-bold transition-all cursor-pointer",
+                  activeTab === "invoices"
+                    ? "bg-[#243B53] text-white shadow-2xs"
+                    : "text-zinc-500 hover:text-[#243B53]"
+                )}
+              >
+                <CreditCard className="size-3.5" />
+                <span>Invoices</span>
+              </button>
+            </div>
           </div>
 
+          {/* Tab Body */}
           <div className="divide-y divide-zinc-100 mt-2">
-            {teachersList.length === 0 ? (
-              <div className="py-10 text-center flex flex-col items-center justify-center gap-1.5 text-zinc-400">
-                <Calendar className="size-7 stroke-[1.5]" />
-                <p className="text-xs font-medium">No active teachers found</p>
-              </div>
-            ) : (
-              teachersList.map((teacher) => {
-                const initials = getAvatarInitials(teacher.fullName, "TC")
-                const colorClass = getAvatarColor(teacher.id || teacher.fullName || "")
-                const availabilityText = teacher.isAvailable
-                  ? "Available"
-                  : !teacher.isActive
-                    ? "Inactive"
-                    : "Busy / In Session"
-
-                return (
-                  <div
-                    key={teacher.id}
-                    className="py-3 flex items-center justify-between gap-3 group hover:bg-zinc-50/70 -mx-2 px-2 rounded-xl transition-colors"
-                  >
-                    <div className="flex items-center gap-3 min-w-0">
-                      {teacher.profilePhotoUrl ? (
-                        <img
-                          src={teacher.profilePhotoUrl}
-                          alt={teacher.fullName || "Teacher"}
-                          className="size-9.5 rounded-full object-cover shrink-0 border border-zinc-200"
-                        />
-                      ) : (
-                        <div
-                          className={cn(
-                            "size-9.5 rounded-full flex items-center justify-center font-bold text-xs shrink-0 shadow-2xs",
-                            colorClass
-                          )}
-                        >
-                          {initials}
-                        </div>
+            {activeTab === "students" &&
+              RECENT_STUDENTS_DATA.map((student, idx) => (
+                <div
+                  key={student.id}
+                  className="py-3.5 flex items-center justify-between gap-3 hover:bg-zinc-50/70 -mx-2 px-2 rounded-xl transition-colors"
+                >
+                  <div className="flex items-center gap-3 min-w-0">
+                    <div
+                      className={cn(
+                        "size-9.5 rounded-full flex items-center justify-center font-bold text-xs shrink-0",
+                        AVATAR_TONES[idx % AVATAR_TONES.length]
                       )}
-                      <div className="flex flex-col min-w-0">
-                        <Link
-                          href={`/teacher/${teacher.id}`}
-                          className="text-xs font-semibold text-zinc-900 truncate hover:text-brand-orange transition-colors"
-                        >
-                          {teacher.fullName || "Teacher"}
-                        </Link>
-                        <span className="text-[11px] text-zinc-400 truncate">
-                          {teacher.email || "Faculty Member"}
-                        </span>
-                      </div>
+                    >
+                      {getInitials(student.name)}
                     </div>
-
-                    <div className="flex items-center gap-3 shrink-0">
-                      <span
-                        className={cn(
-                          "text-[11px] font-semibold px-2.5 py-0.5 rounded-full border",
-                          teacher.isAvailable
-                            ? "text-emerald-700 bg-emerald-50 border-emerald-200/80"
-                            : "text-amber-700 bg-amber-50 border-amber-200/80"
-                        )}
-                      >
-                        {availabilityText}
+                    <div className="min-w-0">
+                      <span className="text-xs font-bold text-[#243B53] block truncate">
+                        {student.name}
+                      </span>
+                      <span className="text-[11px] text-zinc-400 block truncate">
+                        {student.stage} • {student.system}
                       </span>
                     </div>
                   </div>
-                )
-              })
-            )}
+
+                  <div className="flex items-center gap-2.5 shrink-0">
+                    <div className="hidden sm:flex flex-col items-end">
+                      <span className="text-[11px] font-semibold text-zinc-700">
+                        {student.plan}
+                      </span>
+                      <span className="text-[10px] font-mono text-zinc-400">
+                        {student.code}
+                      </span>
+                    </div>
+                    <span
+                      className={cn(
+                        "px-2.5 py-0.5 rounded-full text-[10px] font-bold border",
+                        student.status === "Active"
+                          ? "bg-emerald-50 text-emerald-700 border-emerald-200/80"
+                          : "bg-amber-50 text-[#B45309] border-amber-200/80"
+                      )}
+                    >
+                      {student.status}
+                    </span>
+                  </div>
+                </div>
+              ))}
+
+            {activeTab === "teachers" &&
+              TOP_TEACHERS_DATA.map((teacher, idx) => (
+                <div
+                  key={teacher.id}
+                  className="py-3.5 flex items-center justify-between gap-3 hover:bg-zinc-50/70 -mx-2 px-2 rounded-xl transition-colors"
+                >
+                  <div className="flex items-center gap-3 min-w-0">
+                    <div
+                      className={cn(
+                        "size-9.5 rounded-full flex items-center justify-center font-bold text-xs shrink-0",
+                        AVATAR_TONES[idx % AVATAR_TONES.length]
+                      )}
+                    >
+                      {getInitials(teacher.name)}
+                    </div>
+                    <div className="min-w-0">
+                      <span className="text-xs font-bold text-[#243B53] block truncate">
+                        {teacher.name}
+                      </span>
+                      <span className="text-[11px] text-zinc-400 block truncate">
+                        {teacher.subject} • {teacher.stage}
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center gap-3 shrink-0">
+                    <div className="hidden sm:flex flex-col items-end">
+                      <span className="text-xs font-extrabold text-[#243B53] inline-flex items-center gap-1">
+                        <Star className="size-3 fill-[#FFB543] text-[#FFB543]" />
+                        {teacher.rating.toFixed(1)}
+                      </span>
+                      <span className="text-[10px] text-zinc-400">
+                        {teacher.sessionsWeek} sessions/wk
+                      </span>
+                    </div>
+                    <span
+                      className={cn(
+                        "px-2.5 py-0.5 rounded-full text-[10px] font-bold border",
+                        teacher.status === "Available"
+                          ? "bg-emerald-50 text-emerald-700 border-emerald-200/80"
+                          : "bg-amber-50 text-[#B45309] border-amber-200/80"
+                      )}
+                    >
+                      {teacher.status}
+                    </span>
+                  </div>
+                </div>
+              ))}
+
+            {activeTab === "invoices" &&
+              RECENT_TRANSACTIONS_DATA.map((tx) => (
+                <div
+                  key={tx.id}
+                  className="py-3.5 flex items-center justify-between gap-3 hover:bg-zinc-50/70 -mx-2 px-2 rounded-xl transition-colors"
+                >
+                  <div className="min-w-0">
+                    <div className="flex items-center gap-2">
+                      <span className="text-xs font-bold text-[#243B53] truncate">
+                        {tx.payer}
+                      </span>
+                      <span className="text-[10px] font-mono text-zinc-400 hidden sm:inline">
+                        {tx.invoiceNo}
+                      </span>
+                    </div>
+                    <span className="text-[11px] text-zinc-400 block truncate mt-0.5">
+                      {tx.plan} • {tx.method} • {tx.date}
+                    </span>
+                  </div>
+
+                  <div className="flex items-center gap-2.5 shrink-0">
+                    <span className="text-xs font-extrabold text-[#243B53] tabular-nums">
+                      {tx.amountEgp.toLocaleString()} EGP
+                    </span>
+                    <span
+                      className={cn(
+                        "px-2.5 py-0.5 rounded-full text-[10px] font-bold border",
+                        tx.status === "Paid"
+                          ? "bg-emerald-50 text-emerald-700 border-emerald-200/80"
+                          : "bg-amber-50 text-[#B45309] border-amber-200/80"
+                      )}
+                    >
+                      {tx.status}
+                    </span>
+                  </div>
+                </div>
+              ))}
           </div>
         </div>
 
-        <div className="mt-4 pt-3 border-t border-zinc-100 flex items-center justify-between text-xs text-zinc-400">
-          <span>Showing {teachersList.length} faculty instructors</span>
+        {/* Footer */}
+        <div className="pt-3 border-t border-zinc-100 flex items-center justify-between text-xs text-zinc-400">
+          <span className="truncate">{footerMeta[activeTab].label}</span>
           <Link
-            href="/teacher/add"
-            className="text-xs font-medium text-zinc-700 hover:text-brand-orange flex items-center gap-1 transition-colors"
+            href={footerMeta[activeTab].href}
+            className="font-semibold text-[#D97706] hover:text-[#B45309] inline-flex items-center gap-1 shrink-0 transition-colors"
           >
-            <span>Add Teacher</span>
-            <ExternalLink className="size-3" />
+            <span>{footerMeta[activeTab].cta}</span>
+            <ChevronRight className="size-3.5" />
           </Link>
         </div>
       </div>

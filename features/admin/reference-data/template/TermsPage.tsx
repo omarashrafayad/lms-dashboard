@@ -90,7 +90,7 @@ export default function TermsPage() {
         description="Define and manage academic semesters and terms (e.g. Term 1, Term 2, Summer Term)."
       />
 
-      <main className="flex-1 p-6 md:p-8 flex flex-col gap-6 max-w-[1300px] w-full mx-auto pb-20">
+      <main className="flex-1 p-4 sm:p-6 lg:p-8 flex flex-col gap-6 max-w-[1300px] w-full mx-auto pb-20">
         {/* Navigation Tabs */}
         <ReferenceDataTabs
           counts={{

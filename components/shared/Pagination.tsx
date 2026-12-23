@@ -83,15 +83,15 @@ export function Pagination({
     const endItem = Math.min(currentPage * pageSize, totalItems)
 
     return (
-        <div className="flex flex-wrap items-center justify-between gap-4 w-full p-4 md:p-6 bg-white dark:bg-zinc-900 border-t border-divider">
+        <div className="flex flex-col sm:flex-row sm:flex-wrap items-center justify-between gap-3 sm:gap-4 w-full p-3.5 sm:p-4 md:p-5 bg-white dark:bg-zinc-900 border-t border-divider">
             {/* Page Info & Size Selector */}
-            <div className="flex items-center gap-3 text-sm font-medium text-muted-foreground whitespace-nowrap">
+            <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2.5 sm:gap-3 text-xs sm:text-sm font-medium text-muted-foreground text-center sm:text-left">
                 <span>
                     Showing {startItem}-{endItem} from {totalItems} {itemLabel}
                 </span>
 
                 {pageSizeOptions && onPageSizeChange && (
-                    <div className="flex items-center gap-1.5 ml-2 text-xs">
+                    <div className="flex items-center gap-1.5 sm:ml-2 text-xs">
                         <span className="text-zinc-400">Per page:</span>
                         <select
                             value={pageSize}
@@ -108,8 +108,8 @@ export function Pagination({
                 )}
             </div>
 
-            <UiPagination className="justify-end mx-0 w-auto">
-                <PaginationContent className="gap-2">
+            <UiPagination className="justify-center sm:justify-end mx-0 w-auto">
+                <PaginationContent className="flex-wrap justify-center gap-1.5 sm:gap-2">
                     {/* Previous Button */}
                     <PaginationItem>
                         <PaginationPrevious
@@ -119,7 +119,7 @@ export function Pagination({
                                 if (currentPage > 1) onPageChange(currentPage - 1)
                             }}
                             className={cn(
-                                "h-9 w-9 p-0 flex items-center justify-center rounded-lg bg-zinc-100 dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-colors border-none cursor-pointer",
+                                "h-8 w-8 sm:h-9 sm:w-9 p-0 flex items-center justify-center rounded-lg bg-zinc-100 dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-colors border-none cursor-pointer",
                                 currentPage <= 1 && "pointer-events-none opacity-50 cursor-not-allowed"
                             )}
                         />
@@ -130,7 +130,7 @@ export function Pagination({
                         if (page === "...") {
                             return (
                                 <PaginationItem key={`ellipsis-${index}`}>
-                                    <PaginationEllipsis className="h-9 w-9 flex items-center justify-center text-zinc-500" />
+                                    <PaginationEllipsis className="h-8 w-8 sm:h-9 sm:w-9 flex items-center justify-center text-zinc-500" />
                                 </PaginationItem>
                             )
                         }
@@ -144,7 +144,7 @@ export function Pagination({
                                     href="#"
                                     isActive={isActive}
                                     className={cn(
-                                        "flex h-9 w-9 items-center justify-center rounded-lg cursor-pointer text-sm font-semibold transition-all border-none shadow-none",
+                                        "flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-lg cursor-pointer text-xs sm:text-sm font-semibold transition-all border-none shadow-none",
                                         isActive
                                             ? "bg-primary text-white hover:bg-primary/90"
                                             : "bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-200 dark:hover:bg-zinc-700"
@@ -169,7 +169,7 @@ export function Pagination({
                                 if (currentPage < effectiveTotalPages) onPageChange(currentPage + 1)
                             }}
                             className={cn(
-                                "h-9 w-9 p-0 flex items-center justify-center rounded-lg bg-zinc-100 dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-colors border-none cursor-pointer",
+                                "h-8 w-8 sm:h-9 sm:w-9 p-0 flex items-center justify-center rounded-lg bg-zinc-100 dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-colors border-none cursor-pointer",
                                 currentPage >= effectiveTotalPages && "pointer-events-none opacity-50 cursor-not-allowed"
                             )}
                         />

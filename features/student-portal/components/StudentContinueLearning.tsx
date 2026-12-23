@@ -1,7 +1,8 @@
-﻿"use client"
+"use client"
 
 import * as React from "react"
 import Link from "next/link"
+import Image from "next/image"
 import {
   PlayCircle,
   Clock,
@@ -49,10 +50,12 @@ export function StudentContinueLearning({
           >
             {/* Thumbnail Header with Subject Tag */}
             <div className="relative h-40 w-full overflow-hidden bg-zinc-100">
-              <img
+              <Image
                 src={course.thumbnail}
                 alt={course.title}
-                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                fill
+                sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                className="object-cover group-hover:scale-105 transition-transform duration-300"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#1E3A54]/75 via-[#243B53]/25 to-transparent" />
               
@@ -79,11 +82,13 @@ export function StudentContinueLearning({
               {/* Teacher & Last Accessed info */}
               <div className="flex items-center justify-between text-xs text-zinc-500">
                 <div className="flex items-center gap-2">
-                  <div className="size-6 rounded-full overflow-hidden bg-zinc-200 border border-zinc-200">
-                    <img
+                  <div className="relative size-6 rounded-full overflow-hidden bg-zinc-200 border border-zinc-200">
+                    <Image
                       src={course.teacherAvatar}
                       alt={course.teacherName}
-                      className="w-full h-full object-cover"
+                      fill
+                      sizes="24px"
+                      className="object-cover"
                     />
                   </div>
                   <span className="font-medium text-zinc-700 truncate max-w-[120px]">

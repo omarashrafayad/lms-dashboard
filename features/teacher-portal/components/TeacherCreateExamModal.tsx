@@ -1,6 +1,7 @@
-﻿"use client"
+"use client"
 
 import * as React from "react"
+import { alertDialog } from "@/components/shared/ConfirmDialog"
 import {
   X,
   FileCheck2,
@@ -83,7 +84,11 @@ export function TeacherCreateExamModal({
 
   const handleSubmit = (publish = false) => {
     if (!title) {
-      alert("Please provide an exam title.")
+      void alertDialog({
+        title: "Missing Exam Title",
+        message: "Please provide an exam title before continuing.",
+        variant: "warning",
+      })
       return
     }
     const createdExam = {
@@ -106,7 +111,13 @@ export function TeacherCreateExamModal({
     if (onExamCreated) {
       onExamCreated(createdExam)
     }
-    alert(publish ? "Exam published and scheduled for students!" : "Exam saved as draft!")
+    void alertDialog({
+      title: publish ? "Exam Published" : "Draft Saved",
+      message: publish
+        ? "Exam published and scheduled for students!"
+        : "Exam saved as draft!",
+      variant: "success",
+    })
     onClose()
   }
 

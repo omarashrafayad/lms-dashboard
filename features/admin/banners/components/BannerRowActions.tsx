@@ -15,6 +15,7 @@ import { Banner } from "../types/banner.types"
 import { useDeleteBanner, useToggleBannerActive } from "../hooks/useBanners"
 import { toast } from "sonner"
 import { getErrorMessage } from "@/components/shared/globalErrorMessage"
+import { confirmDialog } from "@/components/shared/ConfirmDialog"
 
 export interface BannerRowActionsProps {
   banner: Banner
@@ -74,7 +75,13 @@ export function BannerRowActions({ banner, onEdit }: BannerRowActionsProps) {
   const handleDelete = async () => {
     setIsOpen(false)
     const displayName = banner.title || "Banner"
-    if (!confirm(`Are you sure you want to delete banner "${displayName}"?`)) {
+    const confirmed = await confirmDialog({
+      title: "Delete Banner",
+      message: `Are you sure you want to delete banner "${displayName}"? This action cannot be undone.`,
+      confirmText: "Delete Banner",
+      variant: "danger",
+    })
+    if (!confirmed) {
       return
     }
 

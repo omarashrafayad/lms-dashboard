@@ -9,7 +9,7 @@ export default function ParentProfilePage() {
         description="Manage your guardian personal information, linked children, and account security."
       />
 
-      <main className="p-6 md:p-8 flex flex-col gap-8 max-w-7xl w-full mx-auto pb-16">
+      <main className="p-4 sm:p-6 lg:p-8 flex flex-col gap-8 max-w-7xl w-full mx-auto pb-16">
         <ParentProfileView />
       </main>
     </div>

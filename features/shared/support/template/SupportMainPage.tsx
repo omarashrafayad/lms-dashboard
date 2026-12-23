@@ -169,7 +169,7 @@ export function SupportMainPage() {
       />
 
       {/* Main content body */}
-      <main className="flex-1 p-8 flex flex-col gap-6 max-w-[1400px] w-full">
+      <main className="flex-1 p-4 sm:p-6 lg:p-8 flex flex-col gap-6 max-w-[1400px] w-full">
         {/* KPI Stats Section */}
         <SupportStatsCards stats={stats} />
 

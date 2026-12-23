@@ -1,7 +1,8 @@
-﻿"use client"
+"use client"
 
 import * as React from "react"
 import Link from "next/link"
+import Image from "next/image"
 import {
   User,
   Mail,
@@ -326,12 +327,14 @@ export function ParentProfileView() {
                     className="p-3.5 rounded-2xl bg-zinc-50 border border-zinc-200/70 hover:border-brand-orange transition-all flex items-center justify-between gap-3 group"
                   >
                     <div className="flex items-center gap-3 min-w-0">
-                      <div className="size-10 rounded-xl overflow-hidden border border-zinc-200 shrink-0 bg-zinc-100 flex items-center justify-center">
+                      <div className="relative size-10 rounded-xl overflow-hidden border border-zinc-200 shrink-0 bg-zinc-100 flex items-center justify-center">
                         {child.profilePhotoUrl ? (
-                          <img
+                          <Image
                             src={child.profilePhotoUrl}
                             alt={child.fullName || "Child"}
-                            className="size-full object-cover"
+                            fill
+                            sizes="40px"
+                            className="object-cover"
                           />
                         ) : (
                           <User className="size-4 text-zinc-400" />

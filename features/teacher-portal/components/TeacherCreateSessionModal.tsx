@@ -1,6 +1,7 @@
-﻿"use client"
+"use client"
 
 import * as React from "react"
+import { alertDialog } from "@/components/shared/ConfirmDialog"
 import {
   X,
   Calendar,
@@ -40,7 +41,11 @@ export function TeacherCreateSessionModal({
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
     if (!title) {
-      alert("Please enter a session title.")
+      void alertDialog({
+        title: "Missing Session Title",
+        message: "Please enter a session title before scheduling.",
+        variant: "warning",
+      })
       return
     }
     if (onSave) {
@@ -57,7 +62,11 @@ export function TeacherCreateSessionModal({
         maxStudents,
       })
     }
-    alert("Live lecture session scheduled successfully!")
+    void alertDialog({
+      title: "Session Scheduled",
+      message: "Live lecture session scheduled successfully!",
+      variant: "success",
+    })
     onClose()
   }
 

@@ -1,6 +1,7 @@
-﻿"use client"
+"use client"
 
 import * as React from "react"
+import Image from "next/image"
 import {
   X,
   PlayCircle,
@@ -68,10 +69,12 @@ export function StudentCourseDetailModal({
         {/* Enhanced Hero Banner */}
         <div className="relative h-52 w-full bg-gradient-to-br from-[#243B53] via-[#2B4662] to-[#1E3A54] overflow-hidden shrink-0">
           {course?.coverImageUrl ? (
-            <img
+            <Image
               src={course.coverImageUrl}
               alt={course.name}
-              className="w-full h-full object-cover opacity-55"
+              fill
+              sizes="(max-width: 768px) 100vw, 896px"
+              className="object-cover opacity-55"
             />
           ) : (
             <div className="w-full h-full flex items-center justify-end pr-12 opacity-15">
@@ -200,12 +203,14 @@ export function StudentCourseDetailModal({
                     Lead Instructor
                   </span>
                   <div className="flex items-center gap-3">
-                    <div className="size-11 rounded-full bg-amber-50 border border-amber-200 text-brand-orange flex items-center justify-center font-bold shrink-0 overflow-hidden">
+                    <div className="relative size-11 rounded-full bg-amber-50 border border-amber-200 text-brand-orange flex items-center justify-center font-bold shrink-0 overflow-hidden">
                       {instructor?.profilePhotoUrl ? (
-                        <img
+                        <Image
                           src={instructor.profilePhotoUrl}
                           alt={instructor.fullName}
-                          className="size-full object-cover"
+                          fill
+                          sizes="44px"
+                          className="object-cover"
                         />
                       ) : (
                         <User className="size-5" />

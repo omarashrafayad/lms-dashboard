@@ -506,9 +506,9 @@ export function LandingPortalsShowcase({
     <section
       ref={sectionRef}
       id="portals"
-      className="py-24 bg-[#F7F9FC] border-b border-[#243B53]/10 scroll-mt-20"
+      className="py-16 sm:py-24 bg-[#F7F9FC] border-b border-[#243B53]/10 scroll-mt-20"
     >
-      <div className="max-w-7xl mx-auto px-6 flex flex-col gap-12">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col gap-8 sm:gap-12">
         {/* Section Header */}
         <div className="flex flex-col gap-3 max-w-2xl">
           <span className="portals-kicker inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#FFF4DE] text-[#B45309] border border-[#FFB543]/50 text-xs font-bold self-start">
@@ -517,7 +517,7 @@ export function LandingPortalsShowcase({
           </span>
           <h2
             ref={headingRef}
-            className="text-3xl sm:text-4xl font-extrabold text-[#243B53] tracking-tight"
+            className="text-2xl sm:text-4xl font-extrabold text-[#243B53] tracking-tight"
           >
             {sectionTitle}
           </h2>
@@ -527,7 +527,7 @@ export function LandingPortalsShowcase({
         </div>
 
         {/* Interactive Portal Tabs */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3.5">
           {portalsList.map((portal) => {
             const Icon = portal.icon
             const isSelected = portal.key === activePortal.key
@@ -536,31 +536,31 @@ export function LandingPortalsShowcase({
                 key={portal.key}
                 type="button"
                 onClick={() => setActiveKey(portal.key)}
-                className={`portal-tab-btn flex items-center gap-3.5 p-4 rounded-2xl border text-left transition-all duration-300 cursor-pointer ${
+                className={`portal-tab-btn flex items-center gap-2.5 sm:gap-3.5 p-3 sm:p-4 rounded-2xl border text-left transition-all duration-300 cursor-pointer ${
                   isSelected
                     ? "bg-[#243B53] text-white border-[#243B53] shadow-lg shadow-[#243B53]/20 -translate-y-0.5"
                     : "bg-white text-[#334E68] border-[#243B53]/12 hover:border-[#FFB543] hover:bg-[#FFF9EE]"
                 }`}
               >
                 <span
-                  className={`size-10 rounded-xl flex items-center justify-center shrink-0 transition-colors ${
+                  className={`size-8 sm:size-10 rounded-xl flex items-center justify-center shrink-0 transition-colors ${
                     isSelected
                       ? "bg-gradient-to-br from-[#FFB543] to-[#F59E0B] text-white shadow-xs"
                       : "bg-[#FFF4DE] text-[#D97706] border border-[#FFB543]/40"
                   }`}
                 >
-                  <Icon className="size-5" />
+                  <Icon className="size-4 sm:size-5" />
                 </span>
                 <div className="min-w-0">
                   <span
-                    className={`text-sm font-extrabold block truncate ${
+                    className={`text-xs sm:text-sm font-extrabold block truncate ${
                       isSelected ? "text-white" : "text-[#243B53]"
                     }`}
                   >
                     {portal.label}
                   </span>
                   <span
-                    className={`text-[11px] block truncate ${
+                    className={`text-[10px] sm:text-[11px] block truncate ${
                       isSelected ? "text-[#BCCCDC]" : "text-[#627D98]"
                     }`}
                   >
@@ -575,16 +575,16 @@ export function LandingPortalsShowcase({
         {/* Active Portal Showcase Stage */}
         <div
           ref={stageRef}
-          className="portal-stage-shell grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-white rounded-[2rem] border border-[#243B53]/12 p-6 sm:p-10 shadow-xl shadow-[#243B53]/[0.05]"
+          className="portal-stage-shell grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-center bg-white rounded-3xl sm:rounded-[2rem] border border-[#243B53]/12 p-4 sm:p-8 lg:p-10 shadow-xl shadow-[#243B53]/[0.05]"
         >
           {/* Left Info */}
-          <div className="lg:col-span-6 flex flex-col gap-5">
+          <div className="lg:col-span-6 flex flex-col gap-4 sm:gap-5">
             <div className="portal-info-stagger inline-flex items-center gap-2 text-xs font-bold text-[#B45309] bg-[#FFF4DE] border border-[#FFB543]/45 px-3 py-1 rounded-full self-start">
               <ActiveIcon className="size-3.5 text-[#F59E0B]" />
               <span>{activePortal.badge}</span>
             </div>
 
-            <h3 className="portal-info-stagger text-2xl sm:text-3xl font-extrabold text-[#243B53] tracking-tight leading-snug">
+            <h3 className="portal-info-stagger text-xl sm:text-3xl font-extrabold text-[#243B53] tracking-tight leading-snug">
               {activePortal.title}
             </h3>
 
@@ -592,11 +592,11 @@ export function LandingPortalsShowcase({
               {activePortal.description}
             </p>
 
-            <ul className="flex flex-col gap-3 pt-1">
+            <ul className="flex flex-col gap-2.5 sm:gap-3 pt-1">
               {activePortal.highlights.map((item) => (
                 <li
                   key={item}
-                  className="portal-info-stagger flex items-start gap-2.5 text-sm font-medium text-[#334E68]"
+                  className="portal-info-stagger flex items-start gap-2.5 text-xs sm:text-sm font-medium text-[#334E68]"
                 >
                   <CheckCircle2 className="size-4 text-[#0D9488] shrink-0 mt-0.5" />
                   <span>{item}</span>
@@ -608,7 +608,7 @@ export function LandingPortalsShowcase({
               <MagneticWrap strength={0.2}>
                 <Link
                   href={activePortal.ctaUrl}
-                  className="group inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-[#FFB543] to-[#F59E0B] hover:brightness-105 text-white font-bold text-xs shadow-md shadow-[#FFB543]/30 transition-all"
+                  className="group inline-flex w-full sm:w-auto items-center justify-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-[#FFB543] to-[#F59E0B] hover:brightness-105 text-white font-bold text-xs shadow-md shadow-[#FFB543]/30 transition-all"
                 >
                   <span>{activePortal.ctaText}</span>
                   <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
@@ -620,19 +620,19 @@ export function LandingPortalsShowcase({
           {/* Right Live Preview Mockup */}
           <div className="lg:col-span-6">
             <div
-              className={`portal-preview-card rounded-3xl bg-gradient-to-br ${activePortal.tintBg} border ${activePortal.tintBorder} p-5 sm:p-6 flex flex-col gap-4`}
+              className={`portal-preview-card rounded-2xl sm:rounded-3xl bg-gradient-to-br ${activePortal.tintBg} border ${activePortal.tintBorder} p-4 sm:p-6 flex flex-col gap-3.5 sm:gap-4`}
             >
-              <div className="flex items-center justify-between pb-3 border-b border-[#243B53]/10">
-                <div>
-                  <h4 className="text-sm font-extrabold text-[#243B53]">
+              <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#243B53]/10">
+                <div className="min-w-0">
+                  <h4 className="text-sm font-extrabold text-[#243B53] truncate">
                     {activePortal.previewTitle}
                   </h4>
-                  <p className="text-[11px] text-[#486581]">
+                  <p className="text-[11px] text-[#486581] truncate">
                     {activePortal.previewSubtitle}
                   </p>
                 </div>
                 <span
-                  className={`px-2.5 py-1 rounded-full text-[10px] font-bold ${activePortal.badgeClass}`}
+                  className={`px-2.5 py-1 rounded-full text-[10px] font-bold shrink-0 ${activePortal.badgeClass}`}
                 >
                   {activePortal.previewBadge}
                 </span>
@@ -640,18 +640,18 @@ export function LandingPortalsShowcase({
 
               {/* Metrics */}
               {activePortal.metrics.length > 0 && (
-                <div className="grid grid-cols-3 gap-3">
+                <div className="grid grid-cols-1 min-[420px]:grid-cols-3 gap-2.5 sm:gap-3">
                   {activePortal.metrics.map((m) => (
                     <div
                       key={`${m.label}-${m.value}`}
-                      className="portal-metric-tile p-3.5 rounded-2xl bg-white/95 border border-white shadow-xs"
+                      className="portal-metric-tile p-3 sm:p-3.5 rounded-xl sm:rounded-2xl bg-white/95 border border-white shadow-xs"
                     >
                       <span
-                        className={`text-base sm:text-lg font-extrabold block ${m.accent}`}
+                        className={`text-sm sm:text-lg font-extrabold block truncate ${m.accent}`}
                       >
                         {m.value}
                       </span>
-                      <span className="text-[10px] font-semibold text-[#627D98]">
+                      <span className="text-[10px] font-semibold text-[#627D98] block truncate">
                         {m.label}
                       </span>
                     </div>
@@ -660,11 +660,11 @@ export function LandingPortalsShowcase({
               )}
 
               {/* Interactive List */}
-              <div className="flex flex-col gap-2.5">
+              <div className="flex flex-col gap-2 sm:gap-2.5">
                 {activePortal.listItems.map((row) => (
                   <div
                     key={`${row.title}-${row.status}`}
-                    className="portal-row-item p-3.5 rounded-2xl bg-white/95 border border-white shadow-xs flex items-center justify-between gap-3"
+                    className="portal-row-item p-3 sm:p-3.5 rounded-xl sm:rounded-2xl bg-white/95 border border-white shadow-xs flex flex-col min-[420px]:flex-row min-[420px]:items-center justify-between gap-2 min-[420px]:gap-3"
                   >
                     <div className="min-w-0">
                       <p className="text-xs font-extrabold text-[#243B53] truncate">
@@ -675,7 +675,7 @@ export function LandingPortalsShowcase({
                       </p>
                     </div>
                     <span
-                      className={`px-2.5 py-1 rounded-xl border text-[10px] font-bold shrink-0 ${row.statusClass}`}
+                      className={`px-2.5 py-1 rounded-xl border text-[10px] font-bold shrink-0 self-start min-[420px]:self-auto ${row.statusClass}`}
                     >
                       {row.status}
                     </span>

@@ -10,7 +10,7 @@ export default function TeacherSessionsRoute() {
         title="Live Sessions & Webinars"
         description="Schedule live interactive clinics, launch Google Meet / Zoom virtual rooms, and log attendance."
       />
-      <main className="p-6 md:p-8 max-w-7xl w-full mx-auto">
+      <main className="p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto">
         <TeacherSessionsPage />
       </main>
     </div>

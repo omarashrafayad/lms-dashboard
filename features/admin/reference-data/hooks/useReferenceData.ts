@@ -27,12 +27,18 @@ import {
   createTeachingLevel,
   updateTeachingLevel,
   deleteTeachingLevel,
+  getCourseCategories,
+  createCourseCategory,
+  updateCourseCategory,
+  deleteCourseCategory,
 } from "../api/referenceDataApi"
 import {
   CreateReferenceDataPayload,
   UpdateReferenceDataPayload,
   CreateGradePayload,
   UpdateGradePayload,
+  CreateCourseCategoryPayload,
+  UpdateCourseCategoryPayload,
 } from "../types/referenceData.types"
 
 // ==========================================
@@ -363,6 +369,60 @@ export const useDeleteTeachingLevel = () => {
     onSuccess: () => {
       queryClient.invalidateQueries({
         queryKey: ["reference-data", "teaching-levels"],
+      })
+    },
+  })
+}
+
+// ==========================================
+// Course Categories Hooks
+// ==========================================
+export const useCourseCategories = (includeInactive = true) => {
+  return useQuery({
+    queryKey: ["reference-data", "course-categories", { includeInactive }],
+    queryFn: () => getCourseCategories({ includeInactive }),
+    staleTime: 1000 * 60 * 5,
+  })
+}
+
+export const useCreateCourseCategory = () => {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: (data: CreateCourseCategoryPayload) =>
+      createCourseCategory(data),
+    onSuccess: () => {
+      queryClient.invalidateQueries({
+        queryKey: ["reference-data", "course-categories"],
+      })
+    },
+  })
+}
+
+export const useUpdateCourseCategory = () => {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: ({
+      id,
+      data,
+    }: {
+      id: string
+      data: UpdateCourseCategoryPayload
+    }) => updateCourseCategory(id, data),
+    onSuccess: () => {
+      queryClient.invalidateQueries({
+        queryKey: ["reference-data", "course-categories"],
+      })
+    },
+  })
+}
+
+export const useDeleteCourseCategory = () => {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: (id: string) => deleteCourseCategory(id),
+    onSuccess: () => {
+      queryClient.invalidateQueries({
+        queryKey: ["reference-data", "course-categories"],
       })
     },
   })

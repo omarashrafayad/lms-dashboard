@@ -35,7 +35,7 @@ export default function CurriculumLessonPage({
     return (
       <div className="flex flex-col min-h-full">
         <PageHeader title="Lesson" description="Loading content..." />
-        <main className="flex-1 p-8 flex items-center justify-center">
+        <main className="flex-1 p-4 sm:p-6 lg:p-8 flex items-center justify-center">
           <Loader2 className="size-6 text-brand-orange animate-spin" />
         </main>
       </div>
@@ -46,7 +46,7 @@ export default function CurriculumLessonPage({
     return (
       <div className="flex flex-col min-h-full">
         <PageHeader title="Lesson Not Found" description="Could not load lesson details." />
-        <main className="flex-1 p-8 flex flex-col items-center justify-center gap-4 text-center">
+        <main className="flex-1 p-4 sm:p-6 lg:p-8 flex flex-col items-center justify-center gap-4 text-center">
           <p className="text-sm text-zinc-500">
             The requested lesson could not be found or failed to load.
           </p>
@@ -69,7 +69,7 @@ export default function CurriculumLessonPage({
         description="Lesson content, videos, PDF, quiz, and access settings for this lesson."
       />
 
-      <main className="flex-1 p-6 md:p-8 flex flex-col gap-6 max-w-[1400px] w-full">
+      <main className="flex-1 p-4 sm:p-6 lg:p-8 flex flex-col gap-6 max-w-[1400px] w-full">
         {/* Breadcrumb row */}
         <div className="flex items-center gap-2 text-xs font-medium text-[#243B53]/70">
           <Link
@@ -114,21 +114,6 @@ export default function CurriculumLessonPage({
 
             {/* Right Action buttons */}
             <div className="flex items-center gap-2.5">
-              <button
-                type="button"
-                className="inline-flex items-center gap-2 h-10 px-4 rounded-xl bg-gradient-to-r from-[#FFB543] to-[#F59E0B] hover:brightness-105 text-[#1E3348] text-xs font-bold shadow-sm transition-all cursor-pointer"
-              >
-                <Pencil className="size-3.5" />
-                <span>Edit Lesson</span>
-              </button>
-
-              <button
-                type="button"
-                className="inline-flex items-center gap-1.5 h-10 px-4 rounded-xl bg-white/10 hover:bg-rose-500/20 border border-white/20 hover:border-rose-300/40 text-rose-200 text-xs font-semibold transition-all cursor-pointer"
-              >
-                <Archive className="size-3.5" />
-                <span>Archive</span>
-              </button>
             </div>
           </div>
 

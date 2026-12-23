@@ -58,16 +58,10 @@ export default function SessionListPage() {
   const sessions = response?.items || []
   const totalCount = response?.totalCount ?? 0
   const totalPages = response?.totalPages ?? 1
-
-  const upcomingCount = sessions.filter(
-    (s) => (s.status || s.sessionStatus) === "Upcoming"
-  ).length
-  const inProgressCount = sessions.filter(
-    (s) => (s.status || s.sessionStatus) === "In Progress"
-  ).length
-  const completedCount = sessions.filter(
-    (s) => (s.status || s.sessionStatus) === "Completed"
-  ).length
+  const totalSessions = response?.totalSessions ?? totalCount
+  const upcomingCount = response?.upcoming ?? 0
+  const inProgressCount = response?.inProgress ?? 0
+  const completedCount = response?.completed ?? 0
 
   return (
     <div className="flex flex-col min-h-full">
@@ -76,16 +70,16 @@ export default function SessionListPage() {
         description="Manage scheduled sessions, monitor session status, and view student, teacher, booking, and payment details."
       />
 
-      <main className="flex-1 p-6 md:p-8 flex flex-col gap-6 max-w-[1300px] w-full mx-auto pb-20">
+      <main className="flex-1 p-4 sm:p-6 lg:p-8 flex flex-col gap-6 max-w-[1300px] w-full mx-auto pb-20">
         <div className="flex items-center justify-between">
           <span className="text-xs font-medium text-zinc-500">
-            Showing <strong className="font-bold text-zinc-800">{totalCount}</strong> sessions
+            Showing <strong className="font-bold text-[#243B53]">{totalCount}</strong> sessions
           </span>
 
           <PermissionGate permission="curriculum.session.create">
             <Link
               href="/sessions/schedule"
-              className="h-10 px-5 rounded-xl bg-[#F59E0B] hover:bg-amber-500 text-xs font-semibold text-white shadow-2xs transition-all flex items-center gap-1.5 cursor-pointer active:scale-[0.98]"
+              className="h-10 px-5 rounded-xl bg-gradient-to-r from-[#FFB543] to-[#F59E0B] hover:brightness-105 text-xs font-bold text-[#1E3348] shadow-2xs transition-all flex items-center gap-1.5 cursor-pointer active:scale-[0.98]"
             >
               <Plus className="size-4 stroke-[2.5]" />
               <span>Schedule Session</span>
@@ -94,7 +88,7 @@ export default function SessionListPage() {
         </div>
 
         <SessionMetricsCards
-          total={totalCount}
+          total={totalSessions}
           upcoming={upcomingCount}
           inProgress={inProgressCount}
           completed={completedCount}

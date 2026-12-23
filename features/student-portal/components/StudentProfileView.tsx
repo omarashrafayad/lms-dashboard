@@ -1,7 +1,8 @@
-﻿"use client"
+"use client"
 
 import * as React from "react"
 import Link from "next/link"
+import Image from "next/image"
 import {
   User,
   GraduationCap,
@@ -269,12 +270,14 @@ export function StudentProfileView() {
         <div className="absolute -right-12 -top-12 size-56 rounded-full bg-brand-orange/15 blur-3xl pointer-events-none" />
 
         <div className="relative z-10 flex items-center gap-5">
-          <div className="size-20 rounded-2xl overflow-hidden bg-[#2F4B68] border-2 border-brand-orange shadow-md flex items-center justify-center shrink-0">
+          <div className="relative size-20 rounded-2xl overflow-hidden bg-[#2F4B68] border-2 border-brand-orange shadow-md flex items-center justify-center shrink-0">
             {profilePhoto ? (
-              <img
+              <Image
                 src={profilePhoto}
                 alt={displayFullName}
-                className="w-full h-full object-cover"
+                fill
+                sizes="80px"
+                className="object-cover"
               />
             ) : (
               <User className="size-9 text-brand-orange" />

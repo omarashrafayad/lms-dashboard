@@ -10,7 +10,7 @@ export default function TeacherEarningsRoute() {
         title="Financial Center & Teacher Earnings"
         description="Review course enrollment revenues, your 70% net commission payouts, and request direct bank or InstaPay transfers."
       />
-      <main className="p-6 md:p-8 max-w-7xl w-full mx-auto">
+      <main className="p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto">
         <TeacherEarningsPage />
       </main>
     </div>

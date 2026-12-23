@@ -109,7 +109,7 @@ export default function BannerListPage() {
         description="Manage promotional display banners, carousel slides, and featured announcements."
       />
 
-      <main className="flex-1 p-8 flex flex-col gap-6 max-w-[1400px] w-full mx-auto">
+      <main className="flex-1 p-4 sm:p-6 lg:p-8 flex flex-col gap-6 max-w-[1400px] w-full mx-auto">
         {/* Metric Cards and Add Button */}
         <BannerStats
           totalCount={totalCount}

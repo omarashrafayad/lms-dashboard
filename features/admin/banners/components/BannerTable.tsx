@@ -1,6 +1,7 @@
 "use client"
 
 import * as React from "react"
+import Image from "next/image"
 import UniTable, { UniTableColumn } from "@/components/shared/uniTable"
 import { Banner } from "../types/banner.types"
 import { BannerRowActions } from "./BannerRowActions"
@@ -65,14 +66,14 @@ export function BannerTable({
             <div className="flex items-center gap-3 py-1">
               {/* Thumbnail */}
               <div className="relative size-12 sm:w-20 sm:h-12 rounded-xl bg-zinc-100 border border-zinc-200/80 overflow-hidden shrink-0 flex items-center justify-center">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
+                <Image
                   src={imgSrc}
                   alt={banner.title || "Banner"}
-                  className="size-full object-cover"
+                  fill
+                  sizes="80px"
+                  className="object-cover"
                   onError={(e) => {
-                    // Fallback if image fails to load
-                    (e.currentTarget as HTMLElement).style.display = "none"
+                    ;(e.currentTarget as HTMLElement).style.display = "none"
                   }}
                 />
                 <ImageIcon className="size-5 text-zinc-300 absolute -z-10" />

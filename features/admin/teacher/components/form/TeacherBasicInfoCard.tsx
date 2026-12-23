@@ -1,6 +1,7 @@
 "use client"
 
 import * as React from "react"
+import Image from "next/image"
 import { Camera, UploadCloud, User, X } from "lucide-react"
 import { Control, FieldPath, FieldValues } from "react-hook-form"
 import { UniInput } from "@/components/shared/UniInput"
@@ -61,10 +62,12 @@ export function TeacherBasicInfoCard<TFieldValues extends FieldValues = any>({
           <div className="flex items-center gap-4">
             <div className="relative size-16 rounded-2xl overflow-hidden bg-white border-2 border-amber-300/70 shadow-2xs flex items-center justify-center shrink-0">
               {displayedPhoto ? (
-                <img
+                <Image
                   src={displayedPhoto}
                   alt="Profile preview"
-                  className="size-full object-cover"
+                  fill
+                  sizes="64px"
+                  className="object-cover"
                 />
               ) : (
                 <User className="size-7 text-zinc-400" />

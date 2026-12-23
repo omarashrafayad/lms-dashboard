@@ -4,7 +4,10 @@ import * as React from "react"
 import { Search, SlidersHorizontal, RotateCcw } from "lucide-react"
 import { FilterDropdown, FilterOption } from "@/components/shared/FilterDropdown"
 import { CourseFilterState } from "../../types/course.types"
-import { useTeachingLevels } from "@/features/admin/reference-data/hooks/useReferenceData"
+import {
+  useTeachingLevels,
+  useCourseCategories,
+} from "@/features/admin/reference-data/hooks/useReferenceData"
 
 export interface CourseFiltersProps {
   filters: CourseFilterState
@@ -15,17 +18,16 @@ export interface CourseFiltersProps {
 export function CourseFilters({ filters, onChange, onReset }: CourseFiltersProps) {
   const [openDropdown, setOpenDropdown] = React.useState<string | null>(null)
   const { data: teachingLevelsData } = useTeachingLevels()
+  const { data: categoriesData = [] } = useCourseCategories(false)
   const teachingLevels = Array.isArray(teachingLevelsData) ? teachingLevelsData : []
 
-  const categoryOptions: FilterOption[] = [
-    { label: "All Categories", value: "all" },
-    { label: "Computer Science", value: "Computer Science" },
-    { label: "Mathematics", value: "Mathematics" },
-    { label: "Sciences", value: "Sciences" },
-    { label: "Languages", value: "Languages" },
-    { label: "Design & Arts", value: "Design & Arts" },
-    { label: "Humanities", value: "Humanities" },
-  ]
+  const categoryOptions: FilterOption[] = React.useMemo(() => {
+    const activeCats = categoriesData
+      .filter((c) => c.isActive !== false && c.name)
+      .map((c) => ({ label: c.name, value: c.name }))
+
+    return [{ label: "All Categories", value: "all" }, ...activeCats]
+  }, [categoriesData])
 
   const levelOptions: FilterOption[] = React.useMemo(() => {
     const dynamicOptions = teachingLevels
@@ -66,7 +68,7 @@ export function CourseFilters({ filters, onChange, onReset }: CourseFiltersProps
       {/* Left: Search input + dropdowns */}
       <div className="flex flex-wrap items-center gap-3">
         {/* Search Courses input */}
-        <div className="relative w-64 md:w-72">
+        <div className="relative w-full sm:w-64 md:w-72">
           <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 size-4 text-zinc-400 pointer-events-none" />
           <input
             type="text"

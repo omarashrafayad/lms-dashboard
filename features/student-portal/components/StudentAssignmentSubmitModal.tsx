@@ -1,4 +1,4 @@
-﻿"use client"
+"use client"
 
 import * as React from "react"
 import {
@@ -12,6 +12,7 @@ import {
   Send,
 } from "lucide-react"
 import { Assignment } from "../types/studentPortal.types"
+import { alertDialog } from "@/components/shared/ConfirmDialog"
 
 interface StudentAssignmentSubmitModalProps {
   assignment: Assignment | null
@@ -55,7 +56,11 @@ export function StudentAssignmentSubmitModal({
       setIsSubmitted(false)
       if (onSubmitSuccess) onSubmitSuccess()
       onClose()
-      alert("Assignment submitted successfully to your teacher for review!")
+      void alertDialog({
+        title: "Assignment Submitted",
+        message: "Assignment submitted successfully to your teacher for review!",
+        variant: "success",
+      })
     }, 800)
   }
 
@@ -177,7 +182,13 @@ export function StudentAssignmentSubmitModal({
             <div className="flex items-center gap-2">
               <button
                 type="button"
-                onClick={() => alert("Assignment draft saved locally!")}
+                onClick={() =>
+                  void alertDialog({
+                    title: "Draft Saved",
+                    message: "Assignment draft saved locally!",
+                    variant: "info",
+                  })
+                }
                 className="px-4 py-2.5 rounded-xl border border-zinc-200 bg-white font-semibold text-zinc-700 hover:bg-zinc-50 cursor-pointer"
               >
                 Save Draft

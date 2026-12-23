@@ -1,6 +1,7 @@
 "use client"
 
 import * as React from "react"
+import Image from "next/image"
 import { Upload, Copy, Check, Loader2, Image as ImageIcon } from "lucide-react"
 import { toast } from "sonner"
 import { getErrorMessage } from "@/components/shared/globalErrorMessage"
@@ -83,12 +84,14 @@ export function MediaManager() {
               key={`${item.path}-${idx}`}
               className="rounded-3xl bg-white border border-zinc-200/80 overflow-hidden shadow-2xs flex flex-col"
             >
-              <div className="h-40 bg-zinc-100 overflow-hidden">
+              <div className="relative h-40 bg-zinc-100 overflow-hidden">
                 {item.previewUrl && (
-                  <img
+                  <Image
                     src={item.previewUrl}
                     alt={item.name}
-                    className="w-full h-full object-cover"
+                    fill
+                    sizes="(max-width: 768px) 100vw, 400px"
+                    className="object-cover"
                   />
                 )}
               </div>

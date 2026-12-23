@@ -1,6 +1,7 @@
-﻿"use client"
+"use client"
 
 import * as React from "react"
+import Image from "next/image"
 import {
   X,
   User,
@@ -16,6 +17,7 @@ import {
   GraduationCap,
 } from "lucide-react"
 import { TeacherStudent } from "../types/teacherPortal.types"
+import { alertDialog } from "@/components/shared/ConfirmDialog"
 
 interface TeacherStudentDetailModalProps {
   student: TeacherStudent | null
@@ -40,7 +42,11 @@ export function TeacherStudentDetailModal({
     setTimeout(() => {
       setFeedbackSent(false)
       setFeedbackText("")
-      alert("Feedback note successfully logged and delivered to student!")
+      void alertDialog({
+        title: "Feedback Sent",
+        message: "Feedback note successfully logged and delivered to student!",
+        variant: "success",
+      })
     }, 800)
   }
 
@@ -71,8 +77,8 @@ export function TeacherStudentDetailModal({
         <div className="p-6 overflow-y-auto flex flex-col gap-6 text-xs text-zinc-700">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 rounded-2xl bg-zinc-50 border border-zinc-200">
             <div className="flex items-center gap-4">
-              <div className="size-16 rounded-2xl overflow-hidden bg-zinc-200 border-2 border-zinc-300 shrink-0">
-                <img src={student.avatar} alt={student.fullName} className="w-full h-full object-cover" />
+              <div className="relative size-16 rounded-2xl overflow-hidden bg-zinc-200 border-2 border-zinc-300 shrink-0">
+                <Image src={student.avatar} alt={student.fullName} fill sizes="64px" className="object-cover" />
               </div>
               <div className="flex flex-col">
                 <div className="flex items-center gap-2">

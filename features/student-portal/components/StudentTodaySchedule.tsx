@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import Link from "next/link"
+import Image from "next/image"
 import {
   Calendar,
   Clock,
@@ -103,11 +104,13 @@ export function StudentTodaySchedule({
 
                   <div className="flex items-center gap-3 text-xs text-zinc-500 flex-wrap">
                     <div className="flex items-center gap-1.5">
-                      <div className="size-5 rounded-full overflow-hidden bg-zinc-200 border border-zinc-200">
-                        <img
+                      <div className="relative size-5 rounded-full overflow-hidden bg-zinc-200 border border-zinc-200">
+                        <Image
                           src={session.teacherAvatar}
                           alt={session.teacherName}
-                          className="w-full h-full object-cover"
+                          fill
+                          sizes="20px"
+                          className="object-cover"
                         />
                       </div>
                       <span className="font-medium text-zinc-700">

@@ -10,7 +10,7 @@ export default function TeacherCommunicationRoute() {
         title="Communication & Support Hub"
         description="Answer student lesson inquiries, broadcast course announcements, moderate discussions, and chat directly."
       />
-      <main className="p-6 md:p-8 max-w-7xl w-full mx-auto">
+      <main className="p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto">
         <TeacherCommunicationPage />
       </main>
     </div>

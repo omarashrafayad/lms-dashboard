@@ -111,7 +111,7 @@ export default function ExamListPage() {
         description="Manage monthly, subject, and course exams, including questions, duration, access, and student results."
       />
 
-      <main className="flex-1 p-6 md:p-8 flex flex-col gap-6 max-w-[1400px] w-full mx-auto pb-20">
+      <main className="flex-1 p-4 sm:p-6 lg:p-8 flex flex-col gap-6 max-w-[1400px] w-full mx-auto pb-20">
         <div className="flex items-center justify-between">
           <span className="text-xs font-medium text-zinc-500">
             Showing{" "}

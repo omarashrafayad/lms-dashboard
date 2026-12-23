@@ -256,7 +256,7 @@ export function SubscribersTable({
     <div className="flex flex-col gap-4">
       {/* Search and Filters toolbar */}
       <div className="flex flex-wrap items-center justify-between gap-3 bg-white p-3.5 rounded-2xl border border-zinc-200/80 shadow-2xs">
-        <div className="relative w-64 md:w-80">
+        <div className="relative w-full sm:w-64 md:w-80">
           <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 size-4 text-zinc-400 pointer-events-none" />
           <input
             type="text"
@@ -267,7 +267,7 @@ export function SubscribersTable({
           />
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}

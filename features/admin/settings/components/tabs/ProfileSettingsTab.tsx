@@ -1,6 +1,7 @@
 "use client"
 
 import * as React from "react"
+import Image from "next/image"
 import { User, Camera, Lock, CheckCircle2, Eye, EyeOff } from "lucide-react"
 import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
@@ -72,11 +73,13 @@ export function ProfileSettingsTab({
         {/* Avatar Upload Banner */}
         <div className="flex flex-col sm:flex-row items-center gap-6 py-6 border-b border-zinc-100">
           <div className="relative group shrink-0">
-            <div className="size-24 rounded-full overflow-hidden border-2 border-zinc-200 shadow-sm">
-              <img
+            <div className="relative size-24 rounded-full overflow-hidden border-2 border-zinc-200 shadow-sm">
+              <Image
                 src={settings.avatarUrl || "/dina-farouk.jpg"}
                 alt={settings.fullName}
-                className="w-full h-full object-cover"
+                fill
+                sizes="96px"
+                className="object-cover"
               />
             </div>
             <button

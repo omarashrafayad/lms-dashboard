@@ -62,7 +62,7 @@ export default function ParentListPage() {
         description="Manage parent accounts, linked children, subscriptions, and payments."
       />
 
-      <main className="flex-1 p-6 md:p-8 flex flex-col gap-6 max-w-[1400px] w-full">
+      <main className="flex-1 p-4 sm:p-6 lg:p-8 flex flex-col gap-6 max-w-[1400px] w-full">
         <ParentStats
           totalCount={totalCount}
           activeCount={activeCount}

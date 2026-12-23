@@ -21,6 +21,7 @@ import { CancelSessionModal } from "../booking/CancelSessionModal"
 import { toast } from "sonner"
 import { getErrorMessage } from "@/components/shared/globalErrorMessage"
 import { PermissionGate } from "@/components/shared/PermissionGate"
+import { confirmDialog } from "@/components/shared/ConfirmDialog"
 
 export interface SessionRowActionsProps {
   session: SessionItem
@@ -52,7 +53,13 @@ export function SessionRowActions({ session }: SessionRowActionsProps) {
 
   const handleDelete = async () => {
     setOpen(false)
-    if (!confirm("Are you sure you want to delete this session?")) return
+    const confirmed = await confirmDialog({
+      title: "Delete Session",
+      message: "Are you sure you want to delete this session? This action cannot be undone.",
+      confirmText: "Delete Session",
+      variant: "danger",
+    })
+    if (!confirmed) return
     try {
       await deleteMutation.mutateAsync(session.id)
       toast.success(

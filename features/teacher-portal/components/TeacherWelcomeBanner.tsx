@@ -1,7 +1,8 @@
-﻿"use client"
+"use client"
 
 import * as React from "react"
 import Link from "next/link"
+import Image from "next/image"
 import {
   Sparkles,
   Plus,
@@ -46,10 +47,12 @@ export function TeacherWelcomeBanner({
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="flex flex-col sm:flex-row sm:items-center gap-5">
             <div className="relative size-20 rounded-2xl overflow-hidden border-2 border-brand-orange/60 shadow-lg shadow-brand-orange/15 shrink-0 bg-[#243B53]">
-              <img
+              <Image
                 src={profile.avatar}
                 alt={profile.fullName}
-                className="w-full h-full object-cover"
+                fill
+                sizes="80px"
+                className="object-cover"
               />
               <span className="absolute bottom-1 right-1 size-3 rounded-full bg-brand-orange ring-2 ring-[#243B53]" />
             </div>

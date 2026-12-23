@@ -1,7 +1,8 @@
-﻿"use client"
+"use client"
 
 import * as React from "react"
 import Link from "next/link"
+import Image from "next/image"
 import { useRouter, useSearchParams } from "next/navigation"
 import {
   ChevronLeft,
@@ -116,7 +117,7 @@ export function StudentSubjectDetailView({ subjectId }: StudentSubjectDetailView
         }
       />
 
-      <main className="p-6 md:p-8 max-w-7xl w-full mx-auto flex flex-col gap-6 pb-16">
+      <main className="p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto flex flex-col gap-6 pb-16">
         {/* Top Back Button */}
         <div className="flex flex-wrap items-center justify-between gap-3">
           <Link
@@ -269,12 +270,14 @@ export function StudentSubjectDetailView({ subjectId }: StudentSubjectDetailView
               {/* Teacher Card */}
               <div className="p-6 rounded-3xl bg-white border border-zinc-200/80 shadow-2xs flex flex-col justify-between gap-4">
                 <div className="flex items-center gap-3">
-                  <div className="size-13 rounded-full bg-amber-50 border border-amber-200 text-brand-orange flex items-center justify-center overflow-hidden shrink-0">
+                  <div className="relative size-13 rounded-full bg-amber-50 border border-amber-200 text-brand-orange flex items-center justify-center overflow-hidden shrink-0">
                     {teacher?.profilePhotoUrl ? (
-                      <img
+                      <Image
                         src={teacher.profilePhotoUrl}
                         alt={teacher.fullName}
-                        className="size-full object-cover"
+                        fill
+                        sizes="52px"
+                        className="object-cover"
                       />
                     ) : (
                       <User className="size-6" />

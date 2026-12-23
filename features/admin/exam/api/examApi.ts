@@ -5,6 +5,9 @@ import {
   UpdateExamPayload,
   ApiExamQuestion,
   ExamQueryParams,
+  ExamResultsQueryParams,
+  ApiExamStudentResult,
+  ApiExamAnalytics,
 } from "../types/exam.types"
 import { PaginatedResponse, normalizePaginatedResponse } from "@/types/pagination"
 
@@ -72,4 +75,31 @@ export const getExamQuestions = async (
     return res.data.data
   }
   return []
+}
+
+export const getExamResults = async (
+  examId: string,
+  params: ExamResultsQueryParams = {}
+): Promise<PaginatedResponse<ApiExamStudentResult>> => {
+  const queryParams: Record<string, any> = {}
+  if (params.page !== undefined) queryParams.page = params.page
+  if (params.pageSize !== undefined) queryParams.pageSize = params.pageSize
+  if (params.search && params.search.trim()) queryParams.search = params.search.trim()
+  if (params.status && params.status !== "all") queryParams.status = params.status
+
+  const res = await clientAxios.get(`/curriculum/exams/${examId}/results`, {
+    params: Object.keys(queryParams).length > 0 ? queryParams : undefined,
+  })
+  return normalizePaginatedResponse<ApiExamStudentResult>(
+    res.data,
+    params.page,
+    params.pageSize
+  )
+}
+
+export const getExamAnalytics = async (
+  examId: string
+): Promise<ApiExamAnalytics> => {
+  const res = await clientAxios.get(`/curriculum/exams/${examId}/analytics`)
+  return res.data?.data || res.data?.value || res.data
 }

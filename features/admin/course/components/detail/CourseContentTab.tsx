@@ -22,6 +22,7 @@ import { AddLessonModal } from "@/features/admin/curriculum/components/structure
 import { AddVideoModal } from "@/features/admin/curriculum/components/lesson/AddVideoModal"
 import { CreateLessonPayload } from "@/features/admin/curriculum/types/curriculum.types"
 import { getErrorMessage } from "@/components/shared/globalErrorMessage"
+import { confirmDialog } from "@/components/shared/ConfirmDialog"
 import LoadingSpinner from "@/components/shared/LoadingSpinner"
 
 export interface CourseContentTabProps {
@@ -73,7 +74,13 @@ export function CourseContentTab({
   }, [serverLessons, initialLessons])
 
   const handleDelete = async (id: string) => {
-    if (!window.confirm("Are you sure you want to delete this lesson?")) return
+    const confirmed = await confirmDialog({
+      title: "Delete Lesson",
+      message: "Are you sure you want to delete this lesson? This action cannot be undone.",
+      confirmText: "Delete Lesson",
+      variant: "danger",
+    })
+    if (!confirmed) return
     try {
       setDeletingLessonId(id)
       await deleteLessonMutation.mutateAsync(id)

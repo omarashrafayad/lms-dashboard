@@ -5,10 +5,16 @@ import { toast } from "sonner"
 import { PageHeader } from "@/components/layout/PageHeader"
 import { ContentCurriculumTabs } from "../components/ContentCurriculumTabs"
 import { VideosTable } from "../components/VideosTable"
-import { useVideos, useDeleteVideo } from "../hooks/useContentCurriculum"
+import {
+  useVideos,
+  useDeleteVideo,
+  useToggleVideoStatus,
+} from "../hooks/useContentCurriculum"
+import { ContentVideoItem } from "../types/contentCurriculum.types"
 import LoadingSpinner from "@/components/shared/LoadingSpinner"
 import GlobalError from "@/components/shared/globalerror"
 import { getErrorMessage } from "@/components/shared/globalErrorMessage"
+import { confirmDialog } from "@/components/shared/ConfirmDialog"
 import { useDebounce } from "@/hooks/useDebounce"
 import { Search, FilterX } from "lucide-react"
 
@@ -24,6 +30,8 @@ export default function VideosListPage() {
   })
 
   const deleteMutation = useDeleteVideo()
+  const toggleStatusMutation = useToggleVideoStatus()
+  const [togglingId, setTogglingId] = React.useState<string | null>(null)
 
   const rawItems = response?.items || []
   const totalCount = response?.totalCount ?? 0
@@ -37,12 +45,30 @@ export default function VideosListPage() {
       (item) =>
         item.title?.toLowerCase().includes(q) ||
         item.lessonName?.toLowerCase().includes(q) ||
-        item.status?.toLowerCase().includes(q)
+        String(item.status ?? "").toLowerCase().includes(q)
     )
   }, [rawItems, debouncedSearch])
 
+  const handleToggleStatus = async (item: ContentVideoItem, nextStatus: boolean) => {
+    setTogglingId(item.id)
+    try {
+      await toggleStatusMutation.mutateAsync({ item, status: nextStatus })
+      toast.success(nextStatus ? "Video activated" : "Video set to inactive")
+    } catch (err) {
+      toast.error(getErrorMessage(err) || "Failed to update video status")
+    } finally {
+      setTogglingId(null)
+    }
+  }
+
   const handleDelete = async (id: string) => {
-    if (!window.confirm("Are you sure you want to delete this video?")) {
+    const confirmed = await confirmDialog({
+      title: "Delete Video",
+      message: "Are you sure you want to delete this video? This action cannot be undone.",
+      confirmText: "Delete Video",
+      variant: "danger",
+    })
+    if (!confirmed) {
       return
     }
     try {
@@ -60,7 +86,7 @@ export default function VideosListPage() {
         description="Stream, preview, and manage all recorded class lectures, video lessons, and media assets."
       />
 
-      <main className="flex-1 p-6 md:p-8 flex flex-col gap-6 max-w-[1400px] w-full">
+      <main className="flex-1 p-4 sm:p-6 lg:p-8 flex flex-col gap-6 max-w-[1400px] w-full">
         {/* Navigation Tabs */}
         <ContentCurriculumTabs activeTab="videos" totalCount={totalCount} />
 
@@ -115,6 +141,8 @@ export default function VideosListPage() {
               },
             }}
             onDelete={handleDelete}
+            onToggleStatus={handleToggleStatus}
+            togglingId={togglingId}
           />
         )}
       </main>

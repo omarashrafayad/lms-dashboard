@@ -17,6 +17,7 @@ import {
 import { MOCK_STUDENT_RESULTS, MOCK_SUBJECT_PERFORMANCES, MOCK_STUDENT_EXAMS } from "../data/mockStudentData"
 import { StudentExamResultModal } from "./StudentExamResultModal"
 import { Exam } from "../types/studentPortal.types"
+import { alertDialog } from "@/components/shared/ConfirmDialog"
 
 export function StudentResultsView() {
   const [selectedExam, setSelectedExam] = React.useState<Exam | null>(null)
@@ -57,7 +58,13 @@ export function StudentResultsView() {
 
         <button
           type="button"
-          onClick={() => alert("Downloading full official semester transcript PDF...")}
+          onClick={() =>
+            void alertDialog({
+              title: "Downloading Transcript",
+              message: "Downloading full official semester transcript PDF...",
+              variant: "info",
+            })
+          }
           className="flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-brand-orange hover:bg-brand-orange/90 text-white font-bold text-xs shadow-sm shadow-brand-orange/20 transition-all cursor-pointer"
         >
           <Download className="size-3.5" />

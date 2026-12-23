@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import Link from "next/link"
+import Image from "next/image"
 import {
   ChevronLeft,
   ChevronRight,
@@ -200,11 +201,11 @@ export function LandingInstructorsSection({
       onMouseLeave={() => {
         isHoveredRef.current = false
       }}
-      className="py-24 bg-gradient-to-b from-white via-[#FFFBF3]/60 to-[#F7F9FC] border-b border-[#243B53]/10 scroll-mt-20 overflow-hidden"
+      className="py-16 sm:py-24 bg-gradient-to-b from-white via-[#FFFBF3]/60 to-[#F7F9FC] border-b border-[#243B53]/10 scroll-mt-20 overflow-hidden"
     >
-      <div className="max-w-7xl mx-auto px-6 flex flex-col gap-12">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col gap-8 sm:gap-12">
         {/* Header + Slider Controls */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 sm:gap-6">
           <div className="flex flex-col gap-3 max-w-2xl">
             <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#FFF4DE] text-[#B45309] border border-[#FFB543]/50 text-xs font-bold self-start">
               <GraduationCap className="size-3.5 text-[#F59E0B]" />
@@ -212,7 +213,7 @@ export function LandingInstructorsSection({
             </span>
             <h2
               ref={headingRef}
-              className="text-3xl sm:text-4xl font-extrabold text-[#243B53] tracking-tight"
+              className="text-2xl sm:text-4xl font-extrabold text-[#243B53] tracking-tight"
             >
               {titleText}
             </h2>
@@ -223,7 +224,7 @@ export function LandingInstructorsSection({
 
           {/* Slider Arrows & Counter */}
           {totalSlides > 1 && (
-            <div className="flex items-center gap-3 self-start md:self-auto">
+            <div className="flex items-center gap-2.5 sm:gap-3 self-start md:self-auto">
               <span className="text-xs font-extrabold text-[#627D98] tabular-nums mr-1">
                 {String(safeSlideIndex + 1).padStart(2, "0")} /{" "}
                 {String(totalSlides).padStart(2, "0")}
@@ -232,7 +233,7 @@ export function LandingInstructorsSection({
                 type="button"
                 onClick={goPrev}
                 aria-label="Previous instructors"
-                className="size-11 rounded-2xl bg-white border border-[#243B53]/15 hover:border-[#FFB543] hover:bg-[#FFF8EB] text-[#243B53] flex items-center justify-center shadow-2xs transition-all cursor-pointer"
+                className="size-10 sm:size-11 rounded-xl sm:rounded-2xl bg-white border border-[#243B53]/15 hover:border-[#FFB543] hover:bg-[#FFF8EB] text-[#243B53] flex items-center justify-center shadow-2xs transition-all cursor-pointer"
               >
                 <ChevronLeft className="size-5" />
               </button>
@@ -240,7 +241,7 @@ export function LandingInstructorsSection({
                 type="button"
                 onClick={goNext}
                 aria-label="Next instructors"
-                className="size-11 rounded-2xl bg-[#243B53] hover:bg-[#1D3145] text-white flex items-center justify-center shadow-md shadow-[#243B53]/15 transition-all cursor-pointer"
+                className="size-10 sm:size-11 rounded-xl sm:rounded-2xl bg-[#243B53] hover:bg-[#1D3145] text-white flex items-center justify-center shadow-md shadow-[#243B53]/15 transition-all cursor-pointer"
               >
                 <ChevronRight className="size-5 text-[#FFB543]" />
               </button>
@@ -251,26 +252,28 @@ export function LandingInstructorsSection({
         {/* Exactly 2 Instructor Cards Slider */}
         <div
           ref={sliderTrackRef}
-          className="grid grid-cols-1 md:grid-cols-2 gap-6"
+          className="grid grid-cols-1 lg:grid-cols-2 gap-5 sm:gap-6"
         >
           {visibleInstructors.map((inst) => (
             <Link
               key={inst.id}
               href={`/instructors/${inst.id}`}
-              className="inst-slide-card group rounded-[2rem] bg-white border border-[#243B53]/12 hover:border-[#FFB543] shadow-sm hover:shadow-xl hover:shadow-[#243B53]/[0.08] transition-all duration-300 overflow-hidden flex flex-col sm:flex-row"
+              className="inst-slide-card group rounded-3xl sm:rounded-[2rem] bg-white border border-[#243B53]/12 hover:border-[#FFB543] shadow-sm hover:shadow-xl hover:shadow-[#243B53]/[0.08] transition-all duration-300 overflow-hidden flex flex-col sm:flex-row"
             >
               {/* Instructor Portrait */}
-              <div className="relative sm:w-52 md:w-48 lg:w-56 shrink-0 aspect-[4/3] sm:aspect-auto bg-[#FFF4DE] overflow-hidden">
-                <img
+              <div className="relative sm:w-48 lg:w-52 shrink-0 aspect-[16/10] sm:aspect-auto bg-[#FFF4DE] overflow-hidden">
+                <Image
                   src={inst.avatar}
                   alt={inst.name}
+                  fill
+                  sizes="(max-width: 640px) 100vw, 224px"
                   onError={(e) => {
                     const target = e.currentTarget
                     if (target.dataset.fallbackApplied) return
                     target.dataset.fallbackApplied = "true"
                     target.src = "/landing-hero-2.jpg"
                   }}
-                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  className="object-cover transition-transform duration-500 group-hover:scale-105"
                 />
                 <div className="absolute top-3 left-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/92 backdrop-blur-md text-[11px] font-extrabold text-[#243B53] shadow-xs">
                   <Star className="size-3.5 fill-[#FFB543] text-[#FFB543]" />
@@ -279,7 +282,7 @@ export function LandingInstructorsSection({
               </div>
 
               {/* Instructor Info */}
-              <div className="p-6 flex flex-col justify-between gap-4 flex-1 min-w-0">
+              <div className="p-4 sm:p-6 flex flex-col justify-between gap-4 flex-1 min-w-0">
                 <div className="flex flex-col gap-2">
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="px-2.5 py-0.5 rounded-full bg-[#FFF4DE] text-[#B45309] border border-[#FFB543]/40 text-[10px] font-extrabold uppercase tracking-wider">
@@ -292,7 +295,7 @@ export function LandingInstructorsSection({
                     </span>
                   </div>
 
-                  <h3 className="text-xl font-extrabold text-[#243B53] group-hover:text-[#D97706] transition-colors truncate">
+                  <h3 className="text-lg sm:text-xl font-extrabold text-[#243B53] group-hover:text-[#D97706] transition-colors truncate">
                     {inst.name}
                   </h3>
                   <p className="text-xs font-semibold text-[#627D98] truncate">
@@ -305,7 +308,7 @@ export function LandingInstructorsSection({
 
                 {/* Metrics + View Details */}
                 <div className="pt-3.5 border-t border-[#243B53]/10 flex flex-wrap items-center justify-between gap-3">
-                  <div className="flex items-center gap-3 text-[11px] font-bold text-[#334E68]">
+                  <div className="flex flex-wrap items-center gap-3 text-[11px] font-bold text-[#334E68]">
                     {inst.isFromApi ? (
                       <>
                         <span className="flex items-center gap-1">
@@ -343,7 +346,7 @@ export function LandingInstructorsSection({
         </div>
 
         {/* Bottom Dots + Show More CTA */}
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-5 pt-2">
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 sm:gap-5 pt-2">
           <div className="flex items-center gap-2">
             {Array.from({ length: totalSlides }).map((_, idx) => (
               <button
@@ -360,16 +363,18 @@ export function LandingInstructorsSection({
             ))}
           </div>
 
-          <MagneticWrap strength={0.2}>
-            <Link
-              href="/instructors"
-              className="group inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-gradient-to-r from-[#FFB543] to-[#F59E0B] hover:brightness-105 text-white font-extrabold text-xs shadow-md shadow-[#FFB543]/30 transition-all"
-            >
-              <Award className="size-4" />
-              <span>Show More Instructors ({instructorsList.length})</span>
-              <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
-            </Link>
-          </MagneticWrap>
+          <div className="w-full sm:w-auto">
+            <MagneticWrap strength={0.2}>
+              <Link
+                href="/instructors"
+                className="group inline-flex w-full sm:w-auto items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-gradient-to-r from-[#FFB543] to-[#F59E0B] hover:brightness-105 text-white font-extrabold text-xs shadow-md shadow-[#FFB543]/30 transition-all"
+              >
+                <Award className="size-4" />
+                <span>Show More Instructors ({instructorsList.length})</span>
+                <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
+              </Link>
+            </MagneticWrap>
+          </div>
         </div>
       </div>
     </section>

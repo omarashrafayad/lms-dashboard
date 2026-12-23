@@ -1,6 +1,7 @@
 "use client"
 
 import * as React from "react"
+import Image from "next/image"
 import { useRouter } from "next/navigation"
 import { PageHeader } from "@/components/layout/PageHeader"
 import { useForm } from "react-hook-form"
@@ -78,7 +79,7 @@ export default function BannerAddPage() {
         description="Upload a new promotional banner graphic for the student portal."
       />
 
-      <main className="flex-1 p-8 flex flex-col gap-6 max-w-4xl w-full mx-auto pb-20">
+      <main className="flex-1 p-4 sm:p-6 lg:p-8 flex flex-col gap-6 max-w-4xl w-full mx-auto pb-20">
         <div className="flex items-center gap-2">
           <Link
             href="/banners"
@@ -100,11 +101,12 @@ export default function BannerAddPage() {
 
                 {previewUrl ? (
                   <div className="relative w-full h-56 rounded-xl border border-zinc-200 overflow-hidden bg-zinc-50 group">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
+                    <Image
                       src={previewUrl}
                       alt="Preview"
-                      className="size-full object-cover"
+                      fill
+                      sizes="(max-width: 768px) 100vw, 768px"
+                      className="object-cover"
                     />
                     <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-3">
                       <button

@@ -3,6 +3,7 @@
 import * as React from "react"
 import { MoreHorizontal, Pencil, Trash2, Loader2 } from "lucide-react"
 import { Button } from "@/components/ui/button"
+import { confirmDialog } from "@/components/shared/ConfirmDialog"
 
 interface ReferenceDataRowActionsProps {
   onEdit: () => void
@@ -35,7 +36,13 @@ export function ReferenceDataRowActions({
   const handleDelete = async (e: React.MouseEvent) => {
     e.stopPropagation()
     setOpen(false)
-    if (!window.confirm("Are you sure you want to delete this record?")) {
+    const confirmed = await confirmDialog({
+      title: "Delete Record",
+      message: "Are you sure you want to delete this record? This action cannot be undone.",
+      confirmText: "Delete",
+      variant: "danger",
+    })
+    if (!confirmed) {
       return
     }
     await onDelete()

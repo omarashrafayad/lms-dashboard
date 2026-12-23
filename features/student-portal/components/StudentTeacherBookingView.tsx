@@ -1,6 +1,7 @@
-﻿"use client"
+"use client"
 
 import * as React from "react"
+import Image from "next/image"
 import { useRouter } from "next/navigation"
 import {
   ChevronLeft,
@@ -173,7 +174,7 @@ export function StudentTeacherBookingView({
         description="Inspect teacher rates, select an open time slot, and calculate a session quote."
       />
 
-      <main className="p-6 md:p-8 max-w-6xl w-full mx-auto flex flex-col gap-6 pb-16">
+      <main className="p-4 sm:p-6 lg:p-8 max-w-6xl w-full mx-auto flex flex-col gap-6 pb-16">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <button
             type="button"
@@ -226,12 +227,14 @@ export function StudentTeacherBookingView({
               {/* Teacher Summary */}
               <div className="p-6 rounded-3xl bg-white border border-zinc-200/80 shadow-2xs flex flex-wrap items-center justify-between gap-4">
                 <div className="flex items-center gap-4">
-                  <div className="size-16 rounded-2xl bg-amber-50 border border-amber-200 text-brand-orange flex items-center justify-center overflow-hidden shrink-0">
+                  <div className="relative size-16 rounded-2xl bg-amber-50 border border-amber-200 text-brand-orange flex items-center justify-center overflow-hidden shrink-0">
                     {offer.profilePhotoUrl ? (
-                      <img
+                      <Image
                         src={offer.profilePhotoUrl}
                         alt={offer.teacherName}
-                        className="size-full object-cover"
+                        fill
+                        sizes="64px"
+                        className="object-cover"
                       />
                     ) : (
                       <User className="size-8" />

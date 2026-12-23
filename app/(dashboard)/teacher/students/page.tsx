@@ -10,7 +10,7 @@ export default function TeacherStudentsRoute() {
         title="My Students & Academic Roster"
         description="Track student attendance records, exam performance trajectories, and identify at-risk learners early."
       />
-      <main className="p-6 md:p-8 max-w-7xl w-full mx-auto">
+      <main className="p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto">
         <TeacherStudentsPage />
       </main>
     </div>

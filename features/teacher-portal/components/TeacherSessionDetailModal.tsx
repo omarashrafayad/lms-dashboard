@@ -1,4 +1,4 @@
-﻿"use client"
+"use client"
 
 import * as React from "react"
 import {
@@ -14,6 +14,7 @@ import {
   Edit,
 } from "lucide-react"
 import { TeacherSession } from "../types/teacherPortal.types"
+import { alertDialog } from "@/components/shared/ConfirmDialog"
 
 interface AttendanceRecord {
   id: string
@@ -160,7 +161,13 @@ export function TeacherSessionDetailModal({
               </h3>
               <button
                 type="button"
-                onClick={() => alert("Exporting attendance spreadsheet (XLSX)...")}
+                onClick={() =>
+                  void alertDialog({
+                    title: "Exporting Attendance",
+                    message: "Exporting attendance spreadsheet (XLSX)...",
+                    variant: "info",
+                  })
+                }
                 className="flex items-center gap-1 text-[11px] font-semibold text-purple-700 hover:text-purple-800 cursor-pointer"
               >
                 <Download className="size-3.5" />

@@ -5,6 +5,8 @@ import {
   getCourses,
   getCourseById,
   getCourseLessons,
+  getCourseStudents,
+  getCourseAnalysis,
   createCourse,
   updateCourse,
   deleteCourse,
@@ -13,6 +15,7 @@ import {
   CreateCoursePayload,
   UpdateCoursePayload,
   CourseQueryParams,
+  CourseStudentsQueryParams,
 } from "../types/course.types"
 
 export const useCourses = (
@@ -44,10 +47,34 @@ export const useCourseLessons = (courseId: string) => {
   })
 }
 
+export const useCourseStudents = (
+  courseId: string,
+  params: CourseStudentsQueryParams = {},
+  options?: { enabled?: boolean }
+) => {
+  return useQuery({
+    queryKey: ["course-students", courseId, params],
+    queryFn: () => getCourseStudents(courseId, params),
+    enabled: options?.enabled !== undefined ? options.enabled && !!courseId : !!courseId,
+  })
+}
+
+export const useCourseAnalysis = (
+  courseId: string,
+  recentLimit = 10,
+  options?: { enabled?: boolean }
+) => {
+  return useQuery({
+    queryKey: ["course-analysis", courseId, recentLimit],
+    queryFn: () => getCourseAnalysis(courseId, recentLimit),
+    enabled: options?.enabled !== undefined ? options.enabled && !!courseId : !!courseId,
+  })
+}
+
 export const useCreateCourse = () => {
   const queryClient = useQueryClient()
   return useMutation({
-    mutationFn: (data: CreateCoursePayload) => createCourse(data),
+    mutationFn: (data: CreateCoursePayload | FormData) => createCourse(data),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["courses"] })
     },
@@ -62,7 +89,7 @@ export const useUpdateCourse = (defaultCourseId?: string) => {
       data,
     }: {
       courseId?: string
-      data: UpdateCoursePayload
+      data: UpdateCoursePayload | FormData
     }) => {
       const id = courseId || defaultCourseId
       if (!id) throw new Error("Course ID is required for update")
@@ -73,6 +100,7 @@ export const useUpdateCourse = (defaultCourseId?: string) => {
       queryClient.invalidateQueries({ queryKey: ["courses"] })
       if (id) {
         queryClient.invalidateQueries({ queryKey: ["course", id] })
+        queryClient.invalidateQueries({ queryKey: ["course-analysis", id] })
       }
     },
   })

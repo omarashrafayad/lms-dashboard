@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import Link from "next/link"
+import Image from "next/image"
 import { ArrowRight, Menu, X } from "lucide-react"
 import {
   gsap,
@@ -111,42 +112,54 @@ export function LandingNavbar({ config }: LandingNavbarProps = {}) {
     { dependencies: [mobileOpen] }
   )
 
+  React.useEffect(() => {
+    if (!mobileOpen) return
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMobileOpen(false)
+    }
+    window.addEventListener("keydown", onKeyDown)
+    return () => window.removeEventListener("keydown", onKeyDown)
+  }, [mobileOpen])
+
   return (
     <header
       ref={headerRef}
       className={`fixed top-0 inset-x-0 z-50 transition-[background-color,padding,box-shadow,border-color] duration-300 ${
         scrolled
           ? "bg-white/95 backdrop-blur-xl border-b border-[#243B53]/10 shadow-sm shadow-[#243B53]/[0.06] py-2.5"
-          : "bg-[#FFF9EE]/85 backdrop-blur-md border-b border-[#FFB543]/25 py-4"
+          : "bg-[#FFF9EE]/85 backdrop-blur-md border-b border-[#FFB543]/25 py-3 sm:py-4"
       }`}
     >
-      <div className="max-w-7xl mx-auto px-6 flex items-center justify-between gap-4">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between gap-3 sm:gap-4">
         {/* Brand Logo */}
-        <Link href="/" className="nav-brand flex items-center gap-3 group">
-          <div className="size-10 rounded-xl bg-white p-1.5 shadow-xs border border-[#FFB543]/50 flex items-center justify-center shrink-0 group-hover:border-[#243B53] transition-colors">
-            <img
+        <Link href="/" className="nav-brand flex items-center gap-2.5 sm:gap-3 group min-w-0">
+          <div className="size-9 sm:size-10 rounded-xl bg-white p-1.5 shadow-xs border border-[#FFB543]/50 flex items-center justify-center shrink-0 group-hover:border-[#243B53] transition-colors">
+            <Image
               src="/INNOVATION LOGO.png"
               alt="Innovation LMS"
+              width={36}
+              height={36}
+              priority
               className="h-full w-auto object-contain"
             />
           </div>
-          <div className="flex flex-col">
-            <span className="font-extrabold text-base text-[#243B53] tracking-tight leading-none">
+          <div className="flex flex-col min-w-0">
+            <span className="font-extrabold text-sm sm:text-base text-[#243B53] tracking-tight leading-none truncate">
               Innovation LMS
             </span>
-            <span className="text-[11px] font-semibold text-[#D97706] mt-0.5">
+            <span className="hidden min-[380px]:block text-[10px] sm:text-[11px] font-semibold text-[#D97706] mt-0.5 truncate">
               Smart Education Ecosystem
             </span>
           </div>
         </Link>
 
         {/* Desktop Nav */}
-        <nav className="hidden md:flex items-center gap-1 bg-white/85 border border-[#243B53]/12 p-1 rounded-2xl shadow-2xs">
+        <nav className="hidden lg:flex items-center gap-1 bg-white/85 border border-[#243B53]/12 p-1 rounded-2xl shadow-2xs">
           {NAV_LINKS.map((link) => (
             <Link
               key={link.href}
               href={link.href}
-              className="nav-link-item relative px-3.5 py-1.5 rounded-xl text-xs font-semibold text-[#334E68] hover:text-[#243B53] hover:bg-[#FFF4DE] transition-colors"
+              className="nav-link-item relative px-3.5 py-1.5 rounded-xl text-xs font-semibold text-[#334E68] hover:text-[#243B53] hover:bg-[#FFF4DE] transition-colors whitespace-nowrap"
             >
               {link.label}
             </Link>
@@ -154,7 +167,7 @@ export function LandingNavbar({ config }: LandingNavbarProps = {}) {
         </nav>
 
         {/* Desktop Actions: Sign In + Orange Sign Up (both link to /login) */}
-        <div className="hidden md:flex items-center gap-2.5 shrink-0">
+        <div className="hidden lg:flex items-center gap-2.5 shrink-0">
           <MagneticWrap strength={0.18}>
             <Link
               href="/login"
@@ -174,22 +187,31 @@ export function LandingNavbar({ config }: LandingNavbarProps = {}) {
           </MagneticWrap>
         </div>
 
-        {/* Mobile Toggle */}
-        <button
-          type="button"
-          onClick={() => setMobileOpen((v) => !v)}
-          aria-label="Toggle menu"
-          className="md:hidden size-10 rounded-xl flex items-center justify-center bg-white border border-[#243B53]/15 text-[#243B53] shadow-2xs cursor-pointer"
-        >
-          {mobileOpen ? <X className="size-5" /> : <Menu className="size-5" />}
-        </button>
+        {/* Mobile / Tablet Toggle */}
+        <div className="flex lg:hidden items-center gap-2 shrink-0">
+          <Link
+            href="/login"
+            className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-gradient-to-r from-[#FFB543] to-[#F59E0B] text-white font-extrabold text-xs shadow-sm whitespace-nowrap"
+          >
+            <span>Sign Up</span>
+          </Link>
+          <button
+            type="button"
+            onClick={() => setMobileOpen((v) => !v)}
+            aria-label="Toggle menu"
+            aria-expanded={mobileOpen}
+            className="size-10 rounded-xl flex items-center justify-center bg-[#243B53] text-[#FFB543] border border-[#243B53] shadow-xs cursor-pointer hover:bg-[#1D3145] transition-colors"
+          >
+            {mobileOpen ? <X className="size-5" /> : <Menu className="size-5" />}
+          </button>
+        </div>
       </div>
 
-      {/* Mobile Dropdown */}
+      {/* Mobile / Tablet Dropdown */}
       {mobileOpen && (
         <div
           ref={drawerRef}
-          className="md:hidden mt-3 mx-4 p-4 rounded-2xl bg-white border border-[#243B53]/15 shadow-xl flex flex-col gap-1.5"
+          className="lg:hidden mt-2.5 mx-4 p-4 rounded-2xl bg-white border border-[#243B53]/15 shadow-xl flex flex-col gap-1.5 max-h-[calc(100dvh-5.5rem)] overflow-y-auto"
         >
           {NAV_LINKS.map((link) => (
             <Link

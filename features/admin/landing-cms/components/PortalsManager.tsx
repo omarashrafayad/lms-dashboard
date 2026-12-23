@@ -15,6 +15,11 @@ import {
   PortalPreviewItemDto,
   PortalPreviewMetricDto,
 } from "../types/landingCms.types"
+import { UniInput } from "@/components/shared/UniInput"
+import {
+  ADMIN_MODAL_CANCEL_BTN,
+  ADMIN_MODAL_PRIMARY_BTN,
+} from "@/components/shared/AdminModal"
 import {
   CmsDeleteConfirm,
   CmsErrorState,
@@ -150,12 +155,12 @@ export function PortalsManager() {
         {items.map((item) => (
           <div
             key={item.id}
-            className="p-6 rounded-3xl bg-white border border-zinc-200/80 shadow-2xs flex flex-col justify-between gap-4"
+            className="group p-6 rounded-2xl bg-zinc-50/60 hover:bg-white border border-zinc-200/80 hover:border-[#F59E0B]/55 shadow-2xs hover:shadow-sm transition-all flex flex-col justify-between gap-4"
           >
             <div className="flex flex-col gap-2">
               <div className="flex items-center justify-between gap-2">
-                <span className="px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 text-[10px] font-bold">
-                  #{item.order} • {item.key || "portal"}
+                <span className="px-2.5 py-1 rounded-lg bg-[#243B53] text-[#FFD27D] text-[10px] font-bold uppercase tracking-wider">
+                  #{item.order} · {item.key || "portal"}
                 </span>
                 <CmsStatusBadge active={item.isActive} />
               </div>
@@ -309,36 +314,36 @@ export function PortalsManager() {
               </button>
             </div>
             {form.previewMetrics.map((m, idx) => (
-              <div key={idx} className="grid grid-cols-12 gap-2">
-                <input
+              <div key={idx} className="grid grid-cols-12 gap-2 items-center">
+                <UniInput
                   value={m.value || ""}
-                  onChange={(e) => {
+                  onValueChange={(v) => {
                     const next = [...form.previewMetrics]
-                    next[idx] = { ...next[idx], value: e.target.value }
+                    next[idx] = { ...next[idx], value: v }
                     setForm({ ...form, previewMetrics: next })
                   }}
                   placeholder="Value (91.5%)"
-                  className="col-span-4 px-3 py-2 rounded-xl bg-zinc-50 border border-zinc-200 text-xs"
+                  className="col-span-4"
                 />
-                <input
+                <UniInput
                   value={m.label || ""}
-                  onChange={(e) => {
+                  onValueChange={(v) => {
                     const next = [...form.previewMetrics]
-                    next[idx] = { ...next[idx], label: e.target.value }
+                    next[idx] = { ...next[idx], label: v }
                     setForm({ ...form, previewMetrics: next })
                   }}
                   placeholder="Label (Avg. Score)"
-                  className="col-span-4 px-3 py-2 rounded-xl bg-zinc-50 border border-zinc-200 text-xs"
+                  className="col-span-4"
                 />
-                <input
+                <UniInput
                   value={m.color || ""}
-                  onChange={(e) => {
+                  onValueChange={(v) => {
                     const next = [...form.previewMetrics]
-                    next[idx] = { ...next[idx], color: e.target.value }
+                    next[idx] = { ...next[idx], color: v }
                     setForm({ ...form, previewMetrics: next })
                   }}
                   placeholder="Color"
-                  className="col-span-3 px-3 py-2 rounded-xl bg-zinc-50 border border-zinc-200 text-xs"
+                  className="col-span-3"
                 />
                 <button
                   type="button"
@@ -361,7 +366,7 @@ export function PortalsManager() {
           {/* Preview Items Editor */}
           <div className="flex flex-col gap-2.5 pt-3 border-t border-zinc-100">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-bold text-zinc-700">
+              <span className="text-xs font-bold text-[#243B53]">
                 Preview List Items
               </span>
               <button
@@ -380,42 +385,42 @@ export function PortalsManager() {
                     ],
                   })
                 }
-                className="px-3 py-1 rounded-xl bg-zinc-100 hover:bg-zinc-200 text-xs font-bold text-zinc-700 cursor-pointer"
+                className="px-3 py-1 rounded-xl bg-zinc-100 hover:bg-zinc-200 text-xs font-bold text-[#243B53] cursor-pointer"
               >
                 + Item
               </button>
             </div>
             {form.previewItems.map((it, idx) => (
-              <div key={idx} className="grid grid-cols-12 gap-2">
-                <input
+              <div key={idx} className="grid grid-cols-12 gap-2 items-center">
+                <UniInput
                   value={it.title || ""}
-                  onChange={(e) => {
+                  onValueChange={(v) => {
                     const next = [...form.previewItems]
-                    next[idx] = { ...next[idx], title: e.target.value }
+                    next[idx] = { ...next[idx], title: v }
                     setForm({ ...form, previewItems: next })
                   }}
                   placeholder="Title"
-                  className="col-span-4 px-3 py-2 rounded-xl bg-zinc-50 border border-zinc-200 text-xs"
+                  className="col-span-4"
                 />
-                <input
+                <UniInput
                   value={it.subtitle || ""}
-                  onChange={(e) => {
+                  onValueChange={(v) => {
                     const next = [...form.previewItems]
-                    next[idx] = { ...next[idx], subtitle: e.target.value }
+                    next[idx] = { ...next[idx], subtitle: v }
                     setForm({ ...form, previewItems: next })
                   }}
                   placeholder="Subtitle"
-                  className="col-span-4 px-3 py-2 rounded-xl bg-zinc-50 border border-zinc-200 text-xs"
+                  className="col-span-4"
                 />
-                <input
+                <UniInput
                   value={it.statusText || ""}
-                  onChange={(e) => {
+                  onValueChange={(v) => {
                     const next = [...form.previewItems]
-                    next[idx] = { ...next[idx], statusText: e.target.value }
+                    next[idx] = { ...next[idx], statusText: v }
                     setForm({ ...form, previewItems: next })
                   }}
                   placeholder="Status"
-                  className="col-span-3 px-3 py-2 rounded-xl bg-zinc-50 border border-zinc-200 text-xs"
+                  className="col-span-3"
                 />
                 <button
                   type="button"
@@ -441,18 +446,18 @@ export function PortalsManager() {
             onChange={(v) => setForm({ ...form, isActive: v })}
           />
 
-          <div className="flex justify-end gap-2 pt-3 border-t border-zinc-100">
+          <div className="flex justify-end gap-2.5 pt-4 border-t border-zinc-100">
             <button
               type="button"
               onClick={() => setModalOpen(false)}
-              className="px-4 py-2 rounded-xl border border-zinc-200 text-xs font-bold text-zinc-600 cursor-pointer"
+              className={ADMIN_MODAL_CANCEL_BTN}
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={createMut.isPending || updateMut.isPending}
-              className="inline-flex items-center gap-1.5 px-5 py-2 rounded-xl bg-brand-orange text-white text-xs font-bold cursor-pointer"
+              className={ADMIN_MODAL_PRIMARY_BTN}
             >
               {(createMut.isPending || updateMut.isPending) && (
                 <Loader2 className="size-3.5 animate-spin" />

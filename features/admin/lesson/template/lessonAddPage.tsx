@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import Link from "next/link"
+import Image from "next/image"
 import { useRouter } from "next/navigation"
 import { useForm } from "react-hook-form"
 import {
@@ -263,7 +264,7 @@ export default function LessonAddPage() {
         description="Create a new lesson and its content step by step."
       />
 
-      <main className="flex-1 p-6 md:p-8 flex flex-col gap-6 max-w-[1200px] w-full mx-auto pb-20">
+      <main className="flex-1 p-4 sm:p-6 lg:p-8 flex flex-col gap-6 max-w-[1200px] w-full mx-auto pb-20">
         {/* Back link */}
         <div>
           <Link
@@ -610,10 +611,12 @@ export default function LessonAddPage() {
                   className="w-full h-32 rounded-2xl border border-dashed border-zinc-300 bg-zinc-50/50 hover:bg-zinc-50 p-6 flex flex-col items-center justify-center gap-2 cursor-pointer transition-colors group relative overflow-hidden"
                 >
                   {thumbnailPreview ? (
-                    <img
+                    <Image
                       src={thumbnailPreview}
                       alt="Thumbnail Preview"
-                      className="absolute inset-0 w-full h-full object-cover"
+                      fill
+                      sizes="(max-width: 768px) 100vw, 600px"
+                      className="object-cover"
                     />
                   ) : (
                     <>

@@ -14,7 +14,7 @@ export default async function ParentInvoiceDetailPage({ params }: PageProps) {
         description="Itemized tuition breakdown, billing summary, and online payment settlement."
       />
 
-      <main className="p-6 md:p-8 flex flex-col gap-8 max-w-7xl w-full mx-auto pb-16">
+      <main className="p-4 sm:p-6 lg:p-8 flex flex-col gap-8 max-w-7xl w-full mx-auto pb-16">
         <ParentInvoiceDetailView invoiceId={invoiceId} />
       </main>
     </div>

@@ -6,6 +6,7 @@ import Link from "next/link"
 import { Parent } from "../types/parent.types"
 import { useDeleteParent } from "../hooks/useParents"
 import { toast } from "sonner"
+import { confirmDialog } from "@/components/shared/ConfirmDialog"
 
 export interface ParentRowActionsProps {
   parent: Parent
@@ -33,7 +34,13 @@ export function ParentRowActions({ parent }: ParentRowActionsProps) {
 
   const handleDelete = async () => {
     setIsOpen(false)
-    if (!confirm(`Are you sure you want to delete parent ${parent.name}?`)) {
+    const confirmed = await confirmDialog({
+      title: "Delete Parent",
+      message: `Are you sure you want to delete parent "${parent.name}"? This action cannot be undone.`,
+      confirmText: "Delete Parent",
+      variant: "danger",
+    })
+    if (!confirmed) {
       return
     }
 

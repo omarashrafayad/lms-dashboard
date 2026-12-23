@@ -115,7 +115,7 @@ export default function ParentDetailPage({ parentId }: ParentDetailPageProps) {
 
   if (isLoading) {
     return (
-      <main className="flex-1 p-6 md:p-8 flex flex-col items-center justify-center min-h-[400px]">
+      <main className="flex-1 p-4 sm:p-6 lg:p-8 flex flex-col items-center justify-center min-h-[400px]">
         <LoadingSpinner title="Loading parent details..." />
       </main>
     )
@@ -123,7 +123,7 @@ export default function ParentDetailPage({ parentId }: ParentDetailPageProps) {
 
   if (isError || !apiParent) {
     return (
-      <main className="flex-1 p-6 md:p-8 flex flex-col items-center justify-center min-h-[400px]">
+      <main className="flex-1 p-4 sm:p-6 lg:p-8 flex flex-col items-center justify-center min-h-[400px]">
         <div className="text-center max-w-md flex flex-col items-center bg-white rounded-2xl border border-zinc-200/80 p-8 shadow-2xs">
           <div className="size-12 rounded-2xl bg-rose-50 text-rose-500 flex items-center justify-center mb-3">
             <AlertCircle className="size-6" />

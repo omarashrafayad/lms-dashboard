@@ -322,9 +322,9 @@ export function LandingFeaturesBento({
     <section
       ref={sectionRef}
       id="features"
-      className="py-20 lg:py-24 bg-white overflow-hidden scroll-mt-16"
+      className="py-16 lg:py-24 bg-white overflow-hidden scroll-mt-16"
     >
-      <div className="max-w-7xl mx-auto px-6 flex flex-col gap-10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col gap-8 sm:gap-10">
         {/* Header + Desktop Horizontal Progress Indicator */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div className="flex flex-col gap-3 max-w-2xl">
@@ -334,7 +334,7 @@ export function LandingFeaturesBento({
             </span>
             <h2
               ref={headingRef}
-              className="text-3xl sm:text-4xl font-extrabold text-[#243B53] tracking-tight"
+              className="text-2xl sm:text-4xl font-extrabold text-[#243B53] tracking-tight"
             >
               {titleText}
             </h2>
@@ -420,7 +420,7 @@ export function LandingFeaturesBento({
                   key={feat.id}
                   onMouseEnter={handleCardEnter}
                   onMouseLeave={handleCardLeave}
-                  className={`h-feature-card lg:w-[400px] xl:w-[430px] shrink-0 p-7 sm:p-8 rounded-[2rem] bg-gradient-to-br ${feat.cardBg} border ${feat.borderStyle} shadow-sm hover:shadow-xl hover:shadow-[#243B53]/[0.07] transition-shadow flex flex-col justify-between gap-7 group`}
+                  className={`h-feature-card lg:w-[400px] xl:w-[430px] shrink-0 p-5 sm:p-7 lg:p-8 rounded-3xl sm:rounded-[2rem] bg-gradient-to-br ${feat.cardBg} border ${feat.borderStyle} shadow-sm hover:shadow-xl hover:shadow-[#243B53]/[0.07] transition-shadow flex flex-col justify-between gap-5 sm:gap-7 group`}
                 >
                   {cardContent}
                 </div>

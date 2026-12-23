@@ -14,6 +14,7 @@ import {
 } from "lucide-react"
 import { SubscriptionPlan } from "../../types/subscriptions.types"
 import { Button } from "@/components/ui/button"
+import { confirmDialog } from "@/components/shared/ConfirmDialog"
 import { cn } from "@/lib/utils"
 
 interface PlansGridViewProps {
@@ -146,8 +147,14 @@ export function PlansGridView({
                     <button
                       type="button"
                       title="Delete Plan"
-                      onClick={() => {
-                        if (confirm(`Are you sure you want to delete "${plan.name}"?`)) {
+                      onClick={async () => {
+                        const confirmed = await confirmDialog({
+                          title: "Delete Subscription Plan",
+                          message: `Are you sure you want to delete "${plan.name}"? This action cannot be undone.`,
+                          confirmText: "Delete Plan",
+                          variant: "danger",
+                        })
+                        if (confirmed) {
                           onDeletePlan(plan.id)
                         }
                       }}

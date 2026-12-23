@@ -110,7 +110,7 @@ export default function LessonListPage() {
         description="Manage lesson content, videos, PDFs, quizzes, and student access."
       />
 
-      <main className="flex-1 p-8 flex flex-col gap-6 max-w-[1400px] w-full">
+      <main className="flex-1 p-4 sm:p-6 lg:p-8 flex flex-col gap-6 max-w-[1400px] w-full">
         {/* Action and Count Bar */}
         <div className="flex items-center justify-between">
           <div className="flex flex-col">

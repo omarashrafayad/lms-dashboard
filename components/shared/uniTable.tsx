@@ -325,7 +325,7 @@ function UniTable<TData>({
                                         <th
                                             key={header.id}
                                             className={cn(
-                                                "h-12 px-4 py-3 align-middle font-semibold text-zinc-600 dark:text-zinc-400 first:pl-6 last:pr-6 whitespace-nowrap",
+                                                "h-11 sm:h-12 px-3 sm:px-4 py-2.5 sm:py-3 align-middle font-semibold text-zinc-600 dark:text-zinc-400 first:pl-4 sm:first:pl-6 last:pr-4 sm:last:pr-6 whitespace-nowrap",
                                                 column?.headerClassName
                                             )}
                                         >
@@ -356,7 +356,7 @@ function UniTable<TData>({
                                             <td
                                                 key={cell.id}
                                                 className={cn(
-                                                    "p-4 align-middle first:pl-6 last:pr-6",
+                                                    "px-3 py-3 sm:p-4 align-middle first:pl-4 sm:first:pl-6 last:pr-4 sm:last:pr-6",
                                                     column?.className
                                                 )}
                                             >

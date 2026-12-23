@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import Link from "next/link"
+import Image from "next/image"
 import { ChevronRight } from "lucide-react"
 import { ParentLinkedChild } from "../../types/parentProfile.types"
 
@@ -64,11 +65,12 @@ export function ParentChildrenTab({ childrenList }: ParentChildrenTabProps) {
                       >
                         <div className="relative size-9 rounded-full overflow-hidden shrink-0 border border-zinc-200/60 bg-zinc-100 flex items-center justify-center">
                           {child.avatarUrl ? (
-                            // eslint-disable-next-line @next/next/no-img-element
-                            <img
+                            <Image
                               src={child.avatarUrl}
                               alt={child.name}
-                              className="size-full object-cover"
+                              fill
+                              sizes="36px"
+                              className="object-cover"
                             />
                           ) : (
                             <span

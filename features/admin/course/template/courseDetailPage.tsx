@@ -2,17 +2,32 @@
 
 import * as React from "react"
 import Link from "next/link"
+import Image from "next/image"
 import { useRouter } from "next/navigation"
-import { ChevronLeft, Eye, Pencil, BookOpen, Clock, User } from "lucide-react"
+import {
+  ChevronLeft,
+  Eye,
+  Pencil,
+  BookOpen,
+  Clock,
+  User,
+  Globe,
+  PlayCircle,
+  CheckCircle2,
+} from "lucide-react"
 import { CourseOverviewTab } from "../components/detail/CourseOverviewTab"
 import { CourseContentTab } from "../components/detail/CourseContentTab"
 import { CourseStudentsTab } from "../components/detail/CourseStudentsTab"
 import { CourseAnalyticsTab } from "../components/detail/CourseAnalyticsTab"
 import { CourseActivityTab } from "../components/detail/CourseActivityTab"
-import { useCourseDetail } from "../hooks/useCourses"
-import { toast } from "sonner"
+import {
+  useCourseDetail,
+  useCourseAnalysis,
+  useCourseLessons,
+} from "../hooks/useCourses"
 import LoadingSpinner from "@/components/shared/LoadingSpinner"
 import GlobalError from "@/components/shared/globalerror"
+import { AdminModal } from "@/components/shared/AdminModal"
 import { CourseDetail, CourseLevel } from "../types/course.types"
 import { cn } from "@/lib/utils"
 
@@ -31,7 +46,11 @@ export interface CourseDetailPageProps {
 export default function CourseDetailPage({ courseId }: CourseDetailPageProps) {
   const router = useRouter()
   const [activeTab, setActiveTab] = React.useState<CourseDetailTab>("Overview")
+  const [previewOpen, setPreviewOpen] = React.useState(false)
+
   const { data: rawCourse, isLoading, isError } = useCourseDetail(courseId)
+  const { data: analysis } = useCourseAnalysis(courseId, 10)
+  const { data: lessonsList = [] } = useCourseLessons(courseId)
 
   const course: CourseDetail | null = React.useMemo(() => {
     if (!rawCourse) return null
@@ -44,26 +63,30 @@ export default function CourseDetailPage({ courseId }: CourseDetailPageProps) {
         ? `${rawCourse.estimatedDurationHours} Hours`
         : rawCourse.duration || "—",
       lessons: rawCourse.lessons || [],
-      stats: rawCourse.stats || {
-        totalLessons: rawCourse.lessons?.length || 0,
-        totalVideos: 0,
+      stats: {
+        totalLessons: analysis?.totalLessons ?? lessonsList.length ?? 0,
+        totalVideos: rawCourse.stats?.totalVideos ?? 0,
         estimatedDuration: rawCourse.estimatedDurationHours
           ? `${rawCourse.estimatedDurationHours}h`
           : "0h",
-        totalStudents: 0,
-        completionRate: "0%",
+        totalStudents: analysis?.totalStudents ?? 0,
+        completionRate:
+          analysis?.completionRate !== undefined
+            ? `${Math.round(analysis.completionRate)}%`
+            : "0%",
       },
       exam: rawCourse.exam || null,
       students: rawCourse.students || [],
-      analytics: rawCourse.analytics || {
-        completionRate: "0%",
-        avgWatchTime: "0m",
-        activeLearners: 0,
-        lessonEngagement: [],
-      },
-      activityHistory: rawCourse.activityHistory || [],
+      activityHistory: (analysis?.lastActivity || []).map((a, idx) => ({
+        id: a.id || `act-${idx}`,
+        action: a.title || a.action || a.description || "Course update",
+        date:
+          a.timestamp || a.createdAt
+            ? new Date(a.timestamp || a.createdAt || "").toLocaleDateString()
+            : "—",
+      })),
     } as CourseDetail
-  }, [rawCourse])
+  }, [rawCourse, analysis, lessonsList])
 
   if (isLoading) {
     return (
@@ -91,7 +114,7 @@ export default function CourseDetailPage({ courseId }: CourseDetailPageProps) {
 
   return (
     <div className="flex flex-col min-h-full">
-      <main className="flex-1 p-6 md:p-8 flex flex-col gap-6 max-w-[1300px] w-full mx-auto pb-20">
+      <main className="flex-1 p-4 sm:p-6 lg:p-8 flex flex-col gap-6 max-w-[1300px] w-full mx-auto pb-20">
         {/* Back Link */}
         <div>
           <Link
@@ -110,12 +133,13 @@ export default function CourseDetailPage({ courseId }: CourseDetailPageProps) {
 
           <div className="relative z-10 flex flex-wrap items-start justify-between gap-5">
             <div className="flex flex-col gap-3">
-              {/* Badges row */}
               <div className="flex items-center gap-2 flex-wrap">
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-[#F59E0B]/20 text-[#FFD27D] border border-[#FFB543]/35">
-                  <BookOpen className="size-3.5 text-[#FFB543]" />
-                  {course.category}
-                </span>
+                {course.category && (
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-[#F59E0B]/20 text-[#FFD27D] border border-[#FFB543]/35">
+                    <BookOpen className="size-3.5 text-[#FFB543]" />
+                    {course.category}
+                  </span>
+                )}
 
                 <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-white/12 text-white border border-white/15">
                   {course.level}
@@ -131,7 +155,6 @@ export default function CourseDetailPage({ courseId }: CourseDetailPageProps) {
                 {course.title}
               </h1>
 
-              {/* Quick Meta */}
               <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 text-xs text-slate-200/85">
                 <span className="inline-flex items-center gap-1.5">
                   <User className="size-3.5 text-[#FFB543]" />
@@ -148,7 +171,7 @@ export default function CourseDetailPage({ courseId }: CourseDetailPageProps) {
             <div className="flex items-center gap-2.5 shrink-0">
               <button
                 type="button"
-                onClick={() => toast.info("Opening Course Preview...")}
+                onClick={() => setPreviewOpen(true)}
                 className="h-10 px-4 rounded-xl border border-white/20 bg-white/10 hover:bg-white/20 text-xs font-semibold text-white transition-colors flex items-center gap-1.5 cursor-pointer"
               >
                 <Eye className="size-3.5 text-[#FFB543]" />
@@ -197,18 +220,124 @@ export default function CourseDetailPage({ courseId }: CourseDetailPageProps) {
         )}
         {activeTab === "Students" && (
           <CourseStudentsTab
-            students={course.students || []}
-            totalEnrolled={course.stats?.totalStudents || 0}
-            avgCompletion={course.stats?.completionRate || "0%"}
+            courseId={course.id}
+            totalEnrolled={analysis?.totalStudents}
+            avgCompletion={
+              analysis?.averageProgressPercentage !== undefined
+                ? `${Math.round(analysis.averageProgressPercentage)}%`
+                : undefined
+            }
           />
         )}
-        {activeTab === "Analytics" && (
-          <CourseAnalyticsTab analytics={course.analytics} />
-        )}
+        {activeTab === "Analytics" && <CourseAnalyticsTab courseId={course.id} />}
         {activeTab === "Activity History" && (
           <CourseActivityTab activities={course.activityHistory} />
         )}
       </main>
+
+      {/* Live Student-Facing Course Preview Modal */}
+      <AdminModal
+        open={previewOpen}
+        onClose={() => setPreviewOpen(false)}
+        maxWidth="max-w-2xl"
+        icon={<Eye className="size-5" />}
+        title={course.title}
+        subtitle={`Led by ${course.instructor} · ${course.duration} · ${lessonsList.length} ${lessonsList.length === 1 ? "Lesson" : "Lessons"}`}
+      >
+        <div className="flex flex-col gap-5">
+          {course.coverImageUrl && (
+            <div className="relative w-full h-48 rounded-2xl overflow-hidden border border-zinc-200">
+              <Image
+                src={course.coverImageUrl}
+                alt={course.title || "Course cover"}
+                fill
+                sizes="(max-width: 768px) 100vw, 672px"
+                className="object-cover"
+              />
+            </div>
+          )}
+
+          <div className="flex flex-wrap items-center gap-2">
+            {course.category && (
+              <span className="px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-50 text-[#F59E0B] border border-amber-200/80">
+                {course.category}
+              </span>
+            )}
+            <span className="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#243B53]/10 text-[#243B53]">
+              {course.level}
+            </span>
+            <span className="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-zinc-100 text-zinc-700 inline-flex items-center gap-1">
+              <Globe className="size-3 text-[#F59E0B]" />
+              {course.instructionLanguage || "English"}
+            </span>
+          </div>
+
+          {course.description && (
+            <div>
+              <h4 className="text-xs font-bold text-[#243B53] uppercase tracking-wider mb-1.5">
+                About This Course
+              </h4>
+              <p className="text-xs text-zinc-600 leading-relaxed whitespace-pre-line">
+                {course.description}
+              </p>
+            </div>
+          )}
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+            {course.targetAudience && (
+              <div className="p-3.5 rounded-xl bg-zinc-50 border border-zinc-200/70">
+                <span className="text-[11px] font-semibold text-zinc-400 block mb-0.5">
+                  Target Audience
+                </span>
+                <span className="font-semibold text-[#243B53]">
+                  {course.targetAudience}
+                </span>
+              </div>
+            )}
+            {course.prerequisites && (
+              <div className="p-3.5 rounded-xl bg-zinc-50 border border-zinc-200/70">
+                <span className="text-[11px] font-semibold text-zinc-400 block mb-0.5">
+                  Prerequisites
+                </span>
+                <span className="font-semibold text-[#243B53]">
+                  {course.prerequisites}
+                </span>
+              </div>
+            )}
+          </div>
+
+          <div>
+            <h4 className="text-xs font-bold text-[#243B53] uppercase tracking-wider mb-2.5">
+              Curriculum Lessons ({lessonsList.length})
+            </h4>
+            {lessonsList.length === 0 ? (
+              <div className="p-6 rounded-xl border border-dashed border-zinc-200 text-center text-xs text-zinc-400">
+                No lessons added to this course yet.
+              </div>
+            ) : (
+              <div className="flex flex-col gap-2">
+                {lessonsList.map((lesson: any, idx: number) => (
+                  <div
+                    key={lesson.id || idx}
+                    className="p-3 rounded-xl border border-zinc-200/80 bg-zinc-50/60 flex items-center justify-between gap-3 text-xs"
+                  >
+                    <div className="flex items-center gap-2.5 min-w-0">
+                      <PlayCircle className="size-4 text-[#F59E0B] shrink-0" />
+                      <span className="font-semibold text-[#243B53] truncate">
+                        {idx + 1}. {lesson.title || lesson.name || "Lesson"}
+                      </span>
+                    </div>
+                    <span className="inline-flex items-center gap-1 text-[11px] text-zinc-500 shrink-0">
+                      <CheckCircle2 className="size-3 text-emerald-500" />
+                      {lesson.duration || "Included"}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
+      </AdminModal>
     </div>
   )
 }

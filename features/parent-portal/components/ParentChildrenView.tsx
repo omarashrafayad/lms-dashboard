@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import Link from "next/link"
+import Image from "next/image"
 import {
   Users,
   GraduationCap,
@@ -161,12 +162,14 @@ export function ParentChildrenView() {
                 {/* Card Header */}
                 <div className="p-6 flex flex-col gap-5">
                   <div className="flex items-start gap-4">
-                    <div className="size-16 rounded-2xl overflow-hidden border-2 border-brand-orange/70 shrink-0 bg-zinc-100 flex items-center justify-center">
+                    <div className="relative size-16 rounded-2xl overflow-hidden border-2 border-brand-orange/70 shrink-0 bg-zinc-100 flex items-center justify-center">
                       {child.profilePhotoUrl ? (
-                        <img
+                        <Image
                           src={child.profilePhotoUrl}
                           alt={displayName}
-                          className="size-full object-cover"
+                          fill
+                          sizes="64px"
+                          className="object-cover"
                         />
                       ) : (
                         <User className="size-7 text-zinc-400" />

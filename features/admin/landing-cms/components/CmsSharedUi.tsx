@@ -8,12 +8,18 @@ import {
   Loader2,
   AlertCircle,
   CheckCircle2,
+  Sparkles,
 } from "lucide-react"
+import { AdminModal } from "@/components/shared/AdminModal"
+import { ConfirmDialog } from "@/components/shared/ConfirmDialog"
+import { UniInput } from "@/components/shared/UniInput"
+import { Switch } from "@/components/ui/switch"
 
 export function CmsModal({
   open,
   title,
   subtitle,
+  icon,
   onClose,
   children,
   maxWidth = "max-w-2xl",
@@ -21,34 +27,22 @@ export function CmsModal({
   open: boolean
   title: string
   subtitle?: string
+  icon?: React.ReactNode
   onClose: () => void
   children: React.ReactNode
   maxWidth?: string
 }) {
-  if (!open) return null
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/45 backdrop-blur-xs">
-      <div
-        className={`w-full ${maxWidth} max-h-[90vh] bg-white rounded-3xl border border-zinc-200/90 shadow-2xl flex flex-col overflow-hidden`}
-      >
-        <div className="px-6 py-4 border-b border-zinc-100 flex items-center justify-between gap-4 shrink-0">
-          <div>
-            <h3 className="text-base font-extrabold text-zinc-900">{title}</h3>
-            {subtitle && (
-              <p className="text-xs text-zinc-500 mt-0.5">{subtitle}</p>
-            )}
-          </div>
-          <button
-            type="button"
-            onClick={onClose}
-            className="size-8 rounded-xl bg-zinc-100 hover:bg-zinc-200 text-zinc-600 flex items-center justify-center cursor-pointer"
-          >
-            <X className="size-4" />
-          </button>
-        </div>
-        <div className="p-6 overflow-y-auto flex-1">{children}</div>
-      </div>
-    </div>
+    <AdminModal
+      open={open}
+      onClose={onClose}
+      title={title}
+      subtitle={subtitle}
+      icon={icon ?? <Sparkles className="size-5" />}
+      maxWidth={maxWidth}
+    >
+      {children}
+    </AdminModal>
   )
 }
 
@@ -65,45 +59,24 @@ export function CmsDeleteConfirm({
   onCancel: () => void
   onConfirm: () => void
 }) {
-  if (!open) return null
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/45 backdrop-blur-xs">
-      <div className="w-full max-w-md bg-white rounded-3xl border border-zinc-200 p-6 shadow-2xl flex flex-col gap-4">
-        <div className="flex items-start gap-3">
-          <div className="size-10 rounded-2xl bg-rose-50 text-rose-600 border border-rose-200/70 flex items-center justify-center shrink-0">
-            <Trash2 className="size-5" />
-          </div>
-          <div>
-            <h3 className="text-base font-extrabold text-zinc-900">
-              Confirm Delete
-            </h3>
-            <p className="text-xs text-zinc-500 mt-1 leading-relaxed">
-              Are you sure you want to permanently delete{" "}
-              <strong className="text-zinc-900">{label}</strong>? This action
-              cannot be undone.
-            </p>
-          </div>
-        </div>
-        <div className="flex items-center justify-end gap-2 pt-2">
-          <button
-            type="button"
-            onClick={onCancel}
-            className="px-4 py-2 rounded-xl border border-zinc-200 text-xs font-bold text-zinc-600 hover:bg-zinc-50 cursor-pointer"
-          >
-            Cancel
-          </button>
-          <button
-            type="button"
-            onClick={onConfirm}
-            disabled={isPending}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold cursor-pointer disabled:opacity-60"
-          >
-            {isPending && <Loader2 className="size-3.5 animate-spin" />}
-            <span>Delete</span>
-          </button>
-        </div>
-      </div>
-    </div>
+    <ConfirmDialog
+      open={open}
+      title="Confirm Delete"
+      subtitle="Permanent removal cannot be undone."
+      message={
+        <>
+          Are you sure you want to permanently delete{" "}
+          <strong className="text-[#243B53]">{label}</strong>? This action
+          cannot be undone.
+        </>
+      }
+      confirmText="Delete"
+      variant="danger"
+      isPending={isPending}
+      onCancel={onCancel}
+      onConfirm={onConfirm}
+    />
   )
 }
 
@@ -125,7 +98,7 @@ export function CmsStatusBadge({ active }: { active: boolean }) {
 export function CmsLoadingState({ label = "Loading..." }: { label?: string }) {
   return (
     <div className="p-14 rounded-3xl bg-white border border-zinc-200/80 flex items-center justify-center gap-2.5 text-xs font-semibold text-zinc-500">
-      <Loader2 className="size-5 animate-spin text-brand-orange" />
+      <Loader2 className="size-5 animate-spin text-[#F59E0B]" />
       <span>{label}</span>
     </div>
   )
@@ -141,11 +114,11 @@ export function CmsErrorState({
   return (
     <div className="p-12 rounded-3xl bg-white border border-rose-200 text-center flex flex-col items-center gap-3">
       <AlertCircle className="size-9 text-rose-500" />
-      <p className="text-sm font-bold text-zinc-900">{message}</p>
+      <p className="text-sm font-bold text-[#243B53]">{message}</p>
       <button
         type="button"
         onClick={onRetry}
-        className="px-4 py-2 rounded-xl bg-brand-orange text-white text-xs font-bold cursor-pointer"
+        className="px-4 py-2 rounded-xl bg-gradient-to-r from-[#FFB543] to-[#F59E0B] text-white text-xs font-bold cursor-pointer"
       >
         Retry
       </button>
@@ -169,19 +142,14 @@ export function FieldInput({
   required?: boolean
 }) {
   return (
-    <div className="flex flex-col gap-1.5">
-      <label className="text-xs font-bold text-zinc-700">
-        {label} {required && <span className="text-rose-500">*</span>}
-      </label>
-      <input
-        type={type}
-        value={value}
-        onChange={(e) => onChange(e.target.value)}
-        placeholder={placeholder}
-        required={required}
-        className="w-full px-3.5 py-2.5 rounded-xl bg-zinc-50 border border-zinc-200 text-xs font-medium text-zinc-900 focus:bg-white focus:outline-none focus:border-brand-orange focus:ring-2 focus:ring-brand-orange/15"
-      />
-    </div>
+    <UniInput
+      label={label}
+      type={type}
+      value={value}
+      onValueChange={onChange}
+      placeholder={placeholder}
+      required={required}
+    />
   )
 }
 
@@ -199,16 +167,14 @@ export function FieldTextarea({
   rows?: number
 }) {
   return (
-    <div className="flex flex-col gap-1.5">
-      <label className="text-xs font-bold text-zinc-700">{label}</label>
-      <textarea
-        rows={rows}
-        value={value}
-        onChange={(e) => onChange(e.target.value)}
-        placeholder={placeholder}
-        className="w-full px-3.5 py-2.5 rounded-xl bg-zinc-50 border border-zinc-200 text-xs font-medium text-zinc-900 focus:bg-white focus:outline-none focus:border-brand-orange focus:ring-2 focus:ring-brand-orange/15"
-      />
-    </div>
+    <UniInput
+      label={label}
+      multiline
+      rows={rows}
+      value={value}
+      onValueChange={onChange}
+      placeholder={placeholder}
+    />
   )
 }
 
@@ -222,15 +188,10 @@ export function FieldToggle({
   onChange: (val: boolean) => void
 }) {
   return (
-    <label className="inline-flex items-center gap-2.5 cursor-pointer select-none">
-      <input
-        type="checkbox"
-        checked={checked}
-        onChange={(e) => onChange(e.target.checked)}
-        className="size-4 rounded border-zinc-300 accent-amber-500 cursor-pointer"
-      />
-      <span className="text-xs font-bold text-zinc-700">{label}</span>
-    </label>
+    <div className="inline-flex items-center gap-2.5 select-none">
+      <Switch checked={checked} onCheckedChange={onChange} />
+      <span className="text-xs font-semibold text-[#243B53]">{label}</span>
+    </div>
   )
 }
 
@@ -256,12 +217,11 @@ export function StringListEditor({
 
   return (
     <div className="flex flex-col gap-2">
-      <label className="text-xs font-bold text-zinc-700">{label}</label>
+      <label className="text-xs font-semibold text-[#243B53]">{label}</label>
       <div className="flex gap-2">
-        <input
-          type="text"
+        <UniInput
           value={draft}
-          onChange={(e) => setDraft(e.target.value)}
+          onValueChange={setDraft}
           onKeyDown={(e) => {
             if (e.key === "Enter") {
               e.preventDefault()
@@ -269,12 +229,12 @@ export function StringListEditor({
             }
           }}
           placeholder={placeholder}
-          className="flex-1 px-3.5 py-2 rounded-xl bg-zinc-50 border border-zinc-200 text-xs font-medium text-zinc-900 focus:bg-white focus:outline-none focus:border-brand-orange"
+          className="flex-1"
         />
         <button
           type="button"
           onClick={handleAdd}
-          className="inline-flex items-center gap-1 px-3.5 py-2 rounded-xl bg-[#243B53] hover:bg-brand-orange text-white text-xs font-bold cursor-pointer"
+          className="inline-flex items-center gap-1 h-10 px-3.5 rounded-xl bg-[#243B53] hover:bg-[#F59E0B] text-white text-xs font-bold cursor-pointer transition-colors shrink-0"
         >
           <Plus className="size-3.5" />
           <span>Add</span>
@@ -285,7 +245,7 @@ export function StringListEditor({
           {items.map((item, idx) => (
             <div
               key={`${item}-${idx}`}
-              className="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-zinc-50 border border-zinc-200/80 text-xs text-zinc-800"
+              className="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-zinc-50 border border-zinc-200/80 text-xs text-[#243B53]"
             >
               <span className="truncate">{item}</span>
               <button

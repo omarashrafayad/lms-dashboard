@@ -3,8 +3,10 @@ import { z } from "zod"
 export const createCourseSchema = z.object({
   name: z.string().min(2, "Course name must be at least 2 characters"),
   description: z.string().min(3, "Description must be at least 3 characters"),
-  category: z.string().min(1, "Category is required"),
+  categoryId: z.string().min(1, "Category is required"),
+  category: z.string().optional(),
   difficultyLevel: z.string().min(1, "Difficulty level is required"),
+  leadInstructorId: z.string().optional().or(z.literal("")),
   leadInstructor: z.string().min(2, "Lead instructor is required"),
   instructionLanguage: z.string().min(1, "Instruction language is required"),
   targetAudience: z.string().min(1, "Target audience is required"),
@@ -17,7 +19,7 @@ export const createCourseSchema = z.object({
     .number()
     .min(0, "Order must be 0 or more")
     .optional()
-    .default(0),
+    .default(1),
 })
 
 export type CreateCourseFormData = z.infer<typeof createCourseSchema>
@@ -35,8 +37,10 @@ export const updateCourseSchema = z.object({
     .refine((val) => !val || val.length >= 3, {
       message: "Description must be at least 3 characters",
     }),
+  categoryId: z.string().optional(),
   category: z.string().optional(),
   difficultyLevel: z.string().optional(),
+  leadInstructorId: z.string().optional().or(z.literal("")),
   leadInstructor: z
     .string()
     .optional()

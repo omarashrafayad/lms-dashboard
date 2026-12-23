@@ -411,7 +411,7 @@ export default function TeacherEditPage({ teacherId }: TeacherEditPageProps) {
         description="Update teacher details, teaching setup, documents, and weekly schedule."
       />
 
-      <main className="flex-1 p-6 md:p-8 max-w-[1100px] w-full mx-auto flex flex-col gap-6">
+      <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-[1100px] w-full mx-auto flex flex-col gap-6">
         <div className="flex items-center">
           <Link
             href={`/teacher/${teacherId}`}

@@ -1,4 +1,4 @@
-﻿"use client"
+"use client"
 
 import * as React from "react"
 import {
@@ -12,6 +12,7 @@ import {
   ShieldCheck,
 } from "lucide-react"
 import { Certificate } from "../types/studentPortal.types"
+import { alertDialog } from "@/components/shared/ConfirmDialog"
 
 interface StudentCertificateModalProps {
   certificate: Certificate | null
@@ -125,7 +126,11 @@ export function StudentCertificateModal({
               type="button"
               onClick={() => {
                 navigator.clipboard.writeText(`https://lms.edu/verify/${certificate.credentialId}`)
-                alert("Credential verification link copied to clipboard!")
+                void alertDialog({
+                  title: "Link Copied",
+                  message: "Credential verification link copied to clipboard!",
+                  variant: "success",
+                })
               }}
               className="flex items-center gap-1.5 px-4 py-2 rounded-xl border border-zinc-200 bg-white hover:bg-zinc-100 text-zinc-700 text-xs font-semibold cursor-pointer"
             >
@@ -135,7 +140,13 @@ export function StudentCertificateModal({
 
             <button
               type="button"
-              onClick={() => alert(`Downloading high-resolution PDF for certificate ${certificate.credentialId}...`)}
+              onClick={() =>
+                void alertDialog({
+                  title: "Downloading Certificate",
+                  message: `Downloading high-resolution PDF for certificate ${certificate.credentialId}...`,
+                  variant: "info",
+                })
+              }
               className="flex items-center gap-1.5 px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-md cursor-pointer"
             >
               <Download className="size-3.5" />

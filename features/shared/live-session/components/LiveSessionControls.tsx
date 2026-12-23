@@ -160,7 +160,7 @@ export function LiveSessionControls({
           </button>
 
           {openMenu === "audio" && (
-            <div className="absolute bottom-14 left-0 w-72 rounded-2xl bg-zinc-900 border border-zinc-700 shadow-2xl p-2 flex flex-col gap-2 z-50">
+            <div className="absolute bottom-14 left-0 w-72 max-w-[calc(100vw-2rem)] rounded-2xl bg-zinc-900 border border-zinc-700 shadow-2xl p-2 flex flex-col gap-2 z-50">
               <div className="px-2 pt-1 text-[10px] font-extrabold uppercase tracking-wider text-zinc-400">
                 Microphone
               </div>
@@ -249,7 +249,7 @@ export function LiveSessionControls({
           </button>
 
           {openMenu === "video" && (
-            <div className="absolute bottom-14 left-0 w-72 rounded-2xl bg-zinc-900 border border-zinc-700 shadow-2xl p-2 flex flex-col gap-1 z-50">
+            <div className="absolute bottom-14 left-0 w-72 max-w-[calc(100vw-2rem)] rounded-2xl bg-zinc-900 border border-zinc-700 shadow-2xl p-2 flex flex-col gap-1 z-50">
               <div className="px-2 pt-1 text-[10px] font-extrabold uppercase tracking-wider text-zinc-400">
                 Camera
               </div>

@@ -2,14 +2,7 @@ export type CourseLevel = "Beginner" | "Intermediate" | "Advanced"
 export type CourseStatus = "Published" | "Draft" | "Archived"
 export type CourseLessonType = "Video" | "Reading" | "Quiz"
 
-export type CourseCategory =
-  | "Computer Science"
-  | "Mathematics"
-  | "Sciences"
-  | "Languages"
-  | "Business & Management"
-  | "Design & Arts"
-  | "Other"
+export type CourseCategory = string
 
 import { QuizQuestion } from "@/features/admin/lesson/types/lesson.types"
 
@@ -44,6 +37,48 @@ export interface StudentProgressItem {
   wrongAnswers: string
 }
 
+export interface CourseEnrolledStudent {
+  studentId: string
+  studentName?: string | null
+  email?: string | null
+  enrollmentId: string
+  enrolledAt: string
+  status?: string | null
+  progressPercentage: number
+}
+
+export interface CourseAnalysisActivityItem {
+  id?: string
+  title?: string | null
+  action?: string | null
+  description?: string | null
+  timestamp?: string | null
+  createdAt?: string | null
+}
+
+export interface CourseAnalysisResponse {
+  courseId: string
+  courseName?: string | null
+  status?: string | null
+  totalLessons: number
+  publishedLessons: number
+  totalSessions: number
+  upcomingSessions: number
+  completedSessions: number
+  totalStudents: number
+  activeStudents: number
+  completedStudents: number
+  averageProgressPercentage: number
+  completionRate: number
+  hasExam: boolean
+  examAttempts: number
+  examPassedCount: number
+  examPassRate: number
+  averageExamScore?: number | null
+  lastActivityAt?: string | null
+  lastActivity?: CourseAnalysisActivityItem[] | null
+}
+
 export interface CourseAnalyticsData {
   completionRate: string
   avgWatchTime: string
@@ -62,14 +97,16 @@ export interface ApiCourse {
   name: string
   description: string
   category: string
+  categoryId?: string | null
   difficultyLevel: string
   leadInstructor: string
+  leadInstructorId?: string | null
   instructionLanguage: string
   targetAudience: string
   prerequisites: string
   estimatedDurationHours: number
   status: string
-  coverImageUrl?: string
+  coverImageUrl?: string | null
   order?: number
   settings?: any
   createdAt?: string
@@ -104,8 +141,10 @@ export type CourseListItem = ApiCourse
 export interface CreateCoursePayload {
   name: string
   description: string
-  category: string
+  category?: string
+  categoryId?: string
   difficultyLevel: string
+  leadInstructorId?: string
   leadInstructor: string
   instructionLanguage: string
   targetAudience: string
@@ -113,13 +152,17 @@ export interface CreateCoursePayload {
   estimatedDurationHours: number
   coverImageUrl?: string
   order?: number
+  image?: File | null
 }
 
 export interface UpdateCoursePayload {
+  courseId?: string
   name?: string
   description?: string
   category?: string
+  categoryId?: string
   difficultyLevel?: string
+  leadInstructorId?: string
   leadInstructor?: string
   instructionLanguage?: string
   targetAudience?: string
@@ -128,6 +171,7 @@ export interface UpdateCoursePayload {
   coverImageUrl?: string
   order?: number
   status?: string
+  image?: File | null
 }
 
 export interface CourseDetail extends ApiCourse {
@@ -152,6 +196,13 @@ export interface CourseQueryParams {
   category?: string
   level?: string
   status?: string
+}
+
+export interface CourseStudentsQueryParams {
+  search?: string
+  status?: string
+  page?: number
+  pageSize?: number
 }
 
 export interface CreateCourseLessonPayload {

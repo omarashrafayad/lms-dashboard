@@ -1,7 +1,8 @@
-﻿"use client"
+"use client"
 
 import * as React from "react"
 import Link from "next/link"
+import Image from "next/image"
 import {
   ArrowLeft,
   BookOpen,
@@ -137,12 +138,14 @@ export function ParentChildDetailView({ childId }: ParentChildDetailViewProps) {
 
         <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="flex items-center gap-5">
-            <div className="size-20 rounded-2xl overflow-hidden border-2 border-brand-orange shadow-md shrink-0 bg-[#2F4B68] flex items-center justify-center">
+            <div className="relative size-20 rounded-2xl overflow-hidden border-2 border-brand-orange shadow-md shrink-0 bg-[#2F4B68] flex items-center justify-center">
               {child.profilePhotoUrl ? (
-                <img
+                <Image
                   src={child.profilePhotoUrl}
                   alt={displayName}
-                  className="size-full object-cover"
+                  fill
+                  sizes="80px"
+                  className="object-cover"
                 />
               ) : (
                 <User className="size-8 text-brand-orange" />

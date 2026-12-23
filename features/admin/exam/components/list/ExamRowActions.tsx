@@ -8,6 +8,7 @@ import { ApiExam } from "../../types/exam.types"
 import { useDeleteExam, useDuplicateExam } from "../../hooks/useExams"
 import { toast } from "sonner"
 import { getErrorMessage } from "@/components/shared/globalErrorMessage"
+import { confirmDialog } from "@/components/shared/ConfirmDialog"
 
 export interface ExamRowActionsProps {
   exam: ApiExam
@@ -67,7 +68,13 @@ export function ExamRowActions({ exam, onEdit }: ExamRowActionsProps) {
   const handleDelete = async () => {
     setIsOpen(false)
     const displayName = exam.title || "Exam"
-    if (!confirm(`Are you sure you want to delete exam "${displayName}"?`)) {
+    const confirmed = await confirmDialog({
+      title: "Delete Exam",
+      message: `Are you sure you want to delete exam "${displayName}"? This action cannot be undone.`,
+      confirmText: "Delete Exam",
+      variant: "danger",
+    })
+    if (!confirmed) {
       return
     }
 

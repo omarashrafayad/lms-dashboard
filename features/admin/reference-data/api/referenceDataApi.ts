@@ -6,6 +6,9 @@ import {
   Grade,
   Term,
   TeachingLevel,
+  CourseCategoryItem,
+  CreateCourseCategoryPayload,
+  UpdateCourseCategoryPayload,
   CreateReferenceDataPayload,
   UpdateReferenceDataPayload,
   CreateGradePayload,
@@ -191,4 +194,56 @@ export const updateTeachingLevel = async (
 
 export const deleteTeachingLevel = async (id: string): Promise<void> => {
   await clientAxios.delete(`/teaching-levels/${id}`)
+}
+
+// ==========================================
+// Course Categories (/api/v1/curriculum/categories)
+// ==========================================
+export const getCourseCategories = async (params?: {
+  includeInactive?: boolean
+  search?: string
+  page?: number
+  pageSize?: number
+}): Promise<CourseCategoryItem[]> => {
+  const res = await clientAxios.get("/curriculum/categories", {
+    params: {
+      includeInactive: params?.includeInactive ?? true,
+      page: params?.page ?? 1,
+      pageSize: params?.pageSize ?? 200,
+      ...(params?.search?.trim() ? { search: params.search.trim() } : {}),
+    },
+  })
+  const raw = res.data?.data ?? res.data
+  if (Array.isArray(raw)) return raw
+  if (Array.isArray(raw?.items)) return raw.items
+  if (Array.isArray(raw?.value)) return raw.value
+  return []
+}
+
+export const getCourseCategoryById = async (
+  categoryId: string
+): Promise<CourseCategoryItem> => {
+  const res = await clientAxios.get(`/curriculum/categories/${categoryId}`)
+  return res.data?.data ?? res.data
+}
+
+export const createCourseCategory = async (
+  data: CreateCourseCategoryPayload
+): Promise<CourseCategoryItem> => {
+  const res = await clientAxios.post("/curriculum/categories", data)
+  return res.data?.data ?? res.data
+}
+
+export const updateCourseCategory = async (
+  categoryId: string,
+  data: UpdateCourseCategoryPayload
+): Promise<CourseCategoryItem> => {
+  const res = await clientAxios.put(`/curriculum/categories/${categoryId}`, data)
+  return res.data?.data ?? res.data
+}
+
+export const deleteCourseCategory = async (
+  categoryId: string
+): Promise<void> => {
+  await clientAxios.delete(`/curriculum/categories/${categoryId}`)
 }

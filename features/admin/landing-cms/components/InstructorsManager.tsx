@@ -1,6 +1,7 @@
 "use client"
 
 import * as React from "react"
+import Image from "next/image"
 import {
   Plus,
   Edit3,
@@ -20,6 +21,11 @@ import {
   useUpdateLandingInstructor,
   useUploadLandingInstructorImage,
 } from "../hooks/useLandingCms"
+import { UniInput } from "@/components/shared/UniInput"
+import {
+  ADMIN_MODAL_CANCEL_BTN,
+  ADMIN_MODAL_PRIMARY_BTN,
+} from "@/components/shared/AdminModal"
 import { getLandingMediaUrl } from "../api/landingCmsApi"
 import {
   InstructorAvailabilitySlotDto,
@@ -211,10 +217,12 @@ export function InstructorsManager() {
               <div>
                 <div className="relative h-40 bg-zinc-100 flex items-center justify-center overflow-hidden">
                   {imgSrc ? (
-                    <img
+                    <Image
                       src={imgSrc}
                       alt={item.name || "Instructor"}
-                      className="w-full h-full object-cover"
+                      fill
+                      sizes="(max-width: 768px) 100vw, 400px"
+                      className="object-cover"
                     />
                   ) : (
                     <User className="size-10 text-zinc-300" />
@@ -415,24 +423,24 @@ export function InstructorsManager() {
               </button>
             </div>
             {form.availability.map((av, idx) => (
-              <div key={idx} className="grid grid-cols-12 gap-2">
-                <input
+              <div key={idx} className="grid grid-cols-12 gap-2 items-center">
+                <UniInput
                   value={av.day || ""}
-                  onChange={(e) => {
+                  onValueChange={(v) => {
                     const next = [...form.availability]
-                    next[idx] = { ...next[idx], day: e.target.value }
+                    next[idx] = { ...next[idx], day: v }
                     setForm({ ...form, availability: next })
                   }}
                   placeholder="Day (e.g. Sunday)"
-                  className="col-span-4 px-3 py-2 rounded-xl bg-zinc-50 border border-zinc-200 text-xs"
+                  className="col-span-4"
                 />
-                <input
+                <UniInput
                   value={(av.slots ?? []).join(", ")}
-                  onChange={(e) => {
+                  onValueChange={(v) => {
                     const next = [...form.availability]
                     next[idx] = {
                       ...next[idx],
-                      slots: e.target.value
+                      slots: v
                         .split(",")
                         .map((s) => s.trim())
                         .filter(Boolean),
@@ -440,7 +448,7 @@ export function InstructorsManager() {
                     setForm({ ...form, availability: next })
                   }}
                   placeholder="Comma-separated slots: 04:00 PM, 06:30 PM"
-                  className="col-span-7 px-3 py-2 rounded-xl bg-zinc-50 border border-zinc-200 text-xs"
+                  className="col-span-7"
                 />
                 <button
                   type="button"
@@ -473,18 +481,18 @@ export function InstructorsManager() {
             />
           </div>
 
-          <div className="flex justify-end gap-2 pt-3 border-t border-zinc-100">
+          <div className="flex justify-end gap-2.5 pt-4 border-t border-zinc-100">
             <button
               type="button"
               onClick={() => setModalOpen(false)}
-              className="px-4 py-2 rounded-xl border border-zinc-200 text-xs font-bold text-zinc-600 cursor-pointer"
+              className={ADMIN_MODAL_CANCEL_BTN}
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={createMut.isPending || updateMut.isPending}
-              className="inline-flex items-center gap-1.5 px-5 py-2 rounded-xl bg-brand-orange text-white text-xs font-bold cursor-pointer"
+              className={ADMIN_MODAL_PRIMARY_BTN}
             >
               {(createMut.isPending || updateMut.isPending) && (
                 <Loader2 className="size-3.5 animate-spin" />

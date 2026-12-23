@@ -2,7 +2,11 @@
 
 import * as React from "react"
 import UniTable, { UniTableColumn } from "@/components/shared/uniTable"
-import { ContentQuizItem } from "../types/contentCurriculum.types"
+import {
+  ContentQuizItem,
+  isContentStatusActive,
+} from "../types/contentCurriculum.types"
+import { Switch } from "@/components/ui/switch"
 import {
   HelpCircle,
   Clock,
@@ -24,6 +28,8 @@ export interface QuizzesTableProps {
     onPageSizeChange?: (pageSize: number) => void
   }
   onDelete: (id: string) => void
+  onToggleStatus?: (item: ContentQuizItem, nextStatus: boolean) => void
+  togglingId?: string | null
 }
 
 function formatDate(dateStr?: string): string {
@@ -44,6 +50,8 @@ export function QuizzesTable({
   pageSize = 10,
   serverPagination,
   onDelete,
+  onToggleStatus,
+  togglingId,
 }: QuizzesTableProps) {
   const columns: UniTableColumn<ContentQuizItem>[] = [
     {
@@ -114,21 +122,35 @@ export function QuizzesTable({
     },
     {
       id: "status",
-      header: "Published",
-      cell: (_, row) => (
-        <div className="py-1">
-          <span
-            className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${
-              row.isPublished
-                ? "bg-emerald-50 text-emerald-700 border-emerald-200"
-                : "bg-amber-50 text-amber-700 border-amber-200"
-            }`}
-          >
-            <CheckCircle2 className="size-3" />
-            <span>{row.isPublished ? "Published" : "Draft"}</span>
-          </span>
-        </div>
-      ),
+      header: "Status",
+      cell: (_, row) => {
+        const active =
+          row.status !== undefined && row.status !== null
+            ? isContentStatusActive(row.status)
+            : Boolean(row.isPublished)
+        const busy = togglingId === row.id
+        return (
+          <div className="py-1 flex items-center gap-2.5">
+            {onToggleStatus && (
+              <Switch
+                checked={active}
+                disabled={busy}
+                onCheckedChange={(checked) => onToggleStatus(row, checked)}
+              />
+            )}
+            <span
+              className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${
+                active
+                  ? "bg-emerald-50 text-emerald-700 border-emerald-200/70"
+                  : "bg-zinc-100 text-zinc-500 border-zinc-200"
+              }`}
+            >
+              <CheckCircle2 className="size-3" />
+              <span>{active ? "Active" : "Inactive"}</span>
+            </span>
+          </div>
+        )
+      },
     },
     {
       id: "createdAt",

@@ -234,22 +234,22 @@ export function LandingFaqAndFooter({
       {/* FAQ Section */}
       <section
         id="faq"
-        className="faq-section py-24 bg-[#F7F9FC] border-t border-[#243B53]/10 scroll-mt-20 overflow-hidden"
+        className="faq-section py-16 sm:py-24 bg-[#F7F9FC] border-t border-[#243B53]/10 scroll-mt-20 overflow-hidden"
       >
-        <div className="max-w-4xl mx-auto px-6 flex flex-col gap-12">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 flex flex-col gap-8 sm:gap-12">
           <div className="text-center flex flex-col items-center gap-3">
             <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#FFF4DE] text-[#B45309] border border-[#FFB543]/50 text-xs font-bold">
               {faqBadge}
             </span>
             <h2
               ref={faqHeadingRef}
-              className="text-3xl sm:text-4xl font-extrabold text-[#243B53] tracking-tight"
+              className="text-2xl sm:text-4xl font-extrabold text-[#243B53] tracking-tight"
             >
               {faqTitle}
             </h2>
           </div>
 
-          <div className="flex flex-col gap-3.5">
+          <div className="flex flex-col gap-3 sm:gap-3.5">
             {faqsList.map((item, idx) => {
               const isOpen = openIdx === idx
               return (
@@ -264,9 +264,9 @@ export function LandingFaqAndFooter({
                   <button
                     type="button"
                     onClick={() => setOpenIdx(isOpen ? null : idx)}
-                    className="w-full px-6 py-4.5 flex items-center justify-between gap-4 text-left cursor-pointer"
+                    className="w-full px-4 sm:px-6 py-4 sm:py-4.5 flex items-center justify-between gap-3 sm:gap-4 text-left cursor-pointer"
                   >
-                    <span className="text-sm font-extrabold text-[#243B53]">
+                    <span className="text-xs sm:text-sm font-extrabold text-[#243B53]">
                       {item.q}
                     </span>
                     <span
@@ -294,7 +294,7 @@ export function LandingFaqAndFooter({
                     }}
                     className="overflow-hidden"
                   >
-                    <p className="px-6 pb-5 text-sm text-[#486581] leading-relaxed">
+                    <p className="px-4 sm:px-6 pb-4 sm:pb-5 text-xs sm:text-sm text-[#486581] leading-relaxed">
                       {item.a}
                     </p>
                   </div>
@@ -306,9 +306,9 @@ export function LandingFaqAndFooter({
       </section>
 
       {/* Final Orange + Navy (#243B53) CTA Curtain Banner */}
-      <section className="cta-section py-16 bg-white overflow-hidden">
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="cta-banner-shell relative overflow-hidden rounded-[2.25rem] bg-gradient-to-r from-[#243B53] via-[#2D4A68] to-[#243B53] border border-[#334E68] p-8 sm:p-14 shadow-2xl shadow-[#243B53]/20 flex flex-col lg:flex-row lg:items-center justify-between gap-8 text-white will-change-transform">
+      <section className="cta-section py-12 sm:py-16 bg-white overflow-hidden">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6">
+          <div className="cta-banner-shell relative overflow-hidden rounded-3xl sm:rounded-[2.25rem] bg-gradient-to-r from-[#243B53] via-[#2D4A68] to-[#243B53] border border-[#334E68] p-6 sm:p-10 lg:p-14 shadow-2xl shadow-[#243B53]/20 flex flex-col lg:flex-row lg:items-center justify-between gap-6 sm:gap-8 text-white will-change-transform">
             <div className="cta-orb-orange absolute -right-12 -top-12 size-72 rounded-full bg-[#FFB543]/25 blur-3xl pointer-events-none will-change-transform" />
             <div className="cta-orb-teal absolute left-1/3 -bottom-16 size-60 rounded-full bg-[#0D9488]/20 blur-3xl pointer-events-none will-change-transform" />
 
@@ -317,24 +317,26 @@ export function LandingFaqAndFooter({
                 <Sparkles className="size-3.5" />
                 <span>{bottomCtaBadge}</span>
               </span>
-              <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+              <h2 className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
                 {bottomCtaTitle}
               </h2>
-              <p className="text-sm text-[#D9E2EC] leading-relaxed">
+              <p className="text-xs sm:text-sm text-[#D9E2EC] leading-relaxed">
                 {bottomCtaSubtitle}
               </p>
             </div>
 
-            <div className="relative z-10 flex flex-wrap items-center gap-3 shrink-0">
-              <MagneticWrap strength={0.24}>
-                <Link
-                  href={bottomCtaButtonUrl}
-                  className="group inline-flex items-center gap-2 px-7 py-4 rounded-2xl bg-gradient-to-r from-[#FFB543] to-[#F59E0B] hover:brightness-105 text-white font-extrabold text-sm shadow-lg shadow-[#FFB543]/30 transition-all"
-                >
-                  <span>{bottomCtaButtonText}</span>
-                  <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
-                </Link>
-              </MagneticWrap>
+            <div className="relative z-10 flex flex-wrap items-center gap-3 w-full sm:w-auto shrink-0">
+              <div className="w-full sm:w-auto">
+                <MagneticWrap strength={0.24}>
+                  <Link
+                    href={bottomCtaButtonUrl}
+                    className="group inline-flex w-full sm:w-auto items-center justify-center gap-2 px-7 py-3.5 sm:py-4 rounded-2xl bg-gradient-to-r from-[#FFB543] to-[#F59E0B] hover:brightness-105 text-white font-extrabold text-sm shadow-lg shadow-[#FFB543]/30 transition-all"
+                  >
+                    <span>{bottomCtaButtonText}</span>
+                    <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
+                  </Link>
+                </MagneticWrap>
+              </div>
             </div>
           </div>
         </div>

@@ -225,58 +225,14 @@ export function SubscriptionsMainPage({
 
   return (
     <div className="flex flex-col min-h-full">
-      {/* Page Header */}
+      {/* Page Header (export, assign, create plan, record payment removed from header) */}
       <PageHeader
         title="Subscriptions & Payments"
         description="Manage curriculum subscription tiers, student enrollment status, transaction ledger, and offline wallet payments."
-        actions={
-          <div className="flex items-center gap-2.5">
-            <Button
-              variant="outline"
-              onClick={handleExportReport}
-              className="hidden sm:flex items-center gap-2 rounded-xl h-10 px-3.5 border-zinc-200/80 bg-white hover:bg-zinc-50 text-zinc-700 text-xs font-medium cursor-pointer shadow-2xs"
-            >
-              <Download className="size-3.5 text-zinc-400" />
-              <span>Export Ledger</span>
-            </Button>
-
-            <Button
-              onClick={() => setIsRecordPaymentOpen(true)}
-              variant="outline"
-              className="flex items-center gap-2 rounded-xl h-10 px-3.5 border-emerald-200/80 bg-emerald-50/60 hover:bg-emerald-50 text-emerald-800 text-xs font-semibold cursor-pointer shadow-2xs transition-all"
-            >
-              <CreditCard className="size-3.5 text-emerald-600" />
-              <span>Record Payment</span>
-            </Button>
-
-            <Button
-              onClick={() => {
-                setAssigningPlan(null)
-                setIsAssignModalOpen(true)
-              }}
-              variant="outline"
-              className="flex items-center gap-2 rounded-xl h-10 px-3.5 border-zinc-200/80 bg-white hover:bg-zinc-50 text-zinc-800 text-xs font-medium cursor-pointer shadow-2xs"
-            >
-              <UserPlus className="size-3.5 text-[#F59E0B]" />
-              <span>Assign Plan</span>
-            </Button>
-
-            <Button
-              onClick={() => {
-                setEditingPlan(null)
-                setIsCreatePlanOpen(true)
-              }}
-              className="bg-[#F59E0B] hover:bg-amber-500 text-white font-medium rounded-xl h-10 px-4 gap-2 text-xs shadow-2xs cursor-pointer transition-all hover:brightness-95 active:scale-[0.98]"
-            >
-              <Plus className="size-4 stroke-[2.5]" />
-              <span>Create Plan</span>
-            </Button>
-          </div>
-        }
       />
 
       {/* Main Content Hub */}
-      <main className="flex-1 p-6 md:p-8 flex flex-col gap-6 max-w-7xl w-full mx-auto pb-24">
+      <main className="flex-1 p-4 sm:p-6 lg:p-8 flex flex-col gap-6 max-w-7xl w-full mx-auto pb-24">
         {/* Top 4 KPI Metric Cards */}
         <SubscriptionsHeaderStats
           stats={stats}

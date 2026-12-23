@@ -4,18 +4,32 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query"
 import {
   getPdfsPaged,
   deletePdf,
+  updatePdfStatus,
   getQuizzesPaged,
   deleteQuiz,
+  updateQuizStatus,
   getVideosPaged,
   deleteVideo,
+  updateVideoStatus,
   getChaptersPaged,
   deleteChapter,
+  updateChapterStatus,
   getUnitsPaged,
   deleteUnit,
+  updateUnitStatus,
   getLessonsPaged,
   deleteLesson,
+  updateLessonStatus,
 } from "../api/contentCurriculumApi"
-import { ContentCurriculumQueryParams } from "../types/contentCurriculum.types"
+import {
+  ContentCurriculumQueryParams,
+  ContentPdfItem,
+  ContentQuizItem,
+  ContentVideoItem,
+  CurriculumChapterItem,
+  CurriculumUnitItem,
+  CurriculumLessonItem,
+} from "../types/contentCurriculum.types"
 
 // 1. PDFs
 export const usePdfs = (params?: ContentCurriculumQueryParams) => {
@@ -29,6 +43,17 @@ export const useDeletePdf = () => {
   const queryClient = useQueryClient()
   return useMutation({
     mutationFn: (pdfId: string) => deletePdf(pdfId),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["content-pdfs"] })
+    },
+  })
+}
+
+export const useTogglePdfStatus = () => {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: ({ item, status }: { item: ContentPdfItem; status: boolean }) =>
+      updatePdfStatus(item, status),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["content-pdfs"] })
     },
@@ -53,6 +78,17 @@ export const useDeleteQuiz = () => {
   })
 }
 
+export const useToggleQuizStatus = () => {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: ({ item, status }: { item: ContentQuizItem; status: boolean }) =>
+      updateQuizStatus(item, status),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["content-quizzes"] })
+    },
+  })
+}
+
 // 3. Videos
 export const useVideos = (params?: ContentCurriculumQueryParams) => {
   return useQuery({
@@ -65,6 +101,17 @@ export const useDeleteVideo = () => {
   const queryClient = useQueryClient()
   return useMutation({
     mutationFn: (videoId: string) => deleteVideo(videoId),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["content-videos"] })
+    },
+  })
+}
+
+export const useToggleVideoStatus = () => {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: ({ item, status }: { item: ContentVideoItem; status: boolean }) =>
+      updateVideoStatus(item, status),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["content-videos"] })
     },
@@ -91,6 +138,22 @@ export const useDeleteChapter = () => {
   })
 }
 
+export const useToggleChapterStatus = () => {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: ({
+      item,
+      status,
+    }: {
+      item: CurriculumChapterItem
+      status: boolean
+    }) => updateChapterStatus(item, status),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["curriculum-chapters"] })
+    },
+  })
+}
+
 // 5. Units
 export const useUnits = (params?: ContentCurriculumQueryParams) => {
   return useQuery({
@@ -103,6 +166,17 @@ export const useDeleteUnit = () => {
   const queryClient = useQueryClient()
   return useMutation({
     mutationFn: (unitId: string) => deleteUnit(unitId),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["curriculum-units"] })
+    },
+  })
+}
+
+export const useToggleUnitStatus = () => {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: ({ item, status }: { item: CurriculumUnitItem; status: boolean }) =>
+      updateUnitStatus(item, status),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["curriculum-units"] })
     },
@@ -128,3 +202,19 @@ export const useDeleteLesson = () => {
   })
 }
 
+export const useToggleLessonStatus = () => {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: ({
+      item,
+      status,
+    }: {
+      item: CurriculumLessonItem
+      status: boolean
+    }) => updateLessonStatus(item, status),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["curriculum-lessons"] })
+      queryClient.invalidateQueries({ queryKey: ["lessons-list"] })
+    },
+  })
+}

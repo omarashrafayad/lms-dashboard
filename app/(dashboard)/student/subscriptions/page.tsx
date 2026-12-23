@@ -10,7 +10,7 @@ export default function StudentSubscriptionsRoute() {
         title="Subscription & Plans"
         description="Manage your learning tier, explore package features, apply coupons, and download invoices."
       />
-      <main className="p-6 md:p-8 max-w-7xl w-full mx-auto">
+      <main className="p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto">
         <StudentSubscriptionsView />
       </main>
     </div>

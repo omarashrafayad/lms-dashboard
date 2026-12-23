@@ -10,7 +10,7 @@ export default function StudentExamsRoute() {
         title="Exams & Quizzes"
         description="Official examinations center, live question answering, and performance breakdown."
       />
-      <main className="p-6 md:p-8 max-w-7xl w-full mx-auto">
+      <main className="p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto">
         <StudentExamsView />
       </main>
     </div>

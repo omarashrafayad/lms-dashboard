@@ -91,13 +91,13 @@ export function PublicPaginationBar({
       </div>
 
       {/* Right: Page Controls */}
-      <div className="flex items-center gap-1.5">
+      <div className="flex flex-wrap items-center justify-center gap-1.5">
         <button
           type="button"
           disabled={currentPage <= 1 || isFetching}
           onClick={() => onPageChange(currentPage - 1)}
           aria-label="Previous page"
-          className="h-9 px-3 rounded-xl bg-white border border-[#243B53]/15 hover:border-[#FFB543] hover:bg-[#FFF9EE] text-xs font-bold text-[#243B53] inline-flex items-center gap-1 transition-all cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+          className="h-8 sm:h-9 px-2.5 sm:px-3 rounded-xl bg-white border border-[#243B53]/15 hover:border-[#FFB543] hover:bg-[#FFF9EE] text-xs font-bold text-[#243B53] inline-flex items-center gap-1 transition-all cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
         >
           <ChevronLeft className="size-4" />
           <span className="hidden sm:inline">Prev</span>
@@ -107,7 +107,7 @@ export function PublicPaginationBar({
           p === "ellipsis" ? (
             <span
               key={`ellipsis-${idx}`}
-              className="px-2 text-xs font-bold text-[#829AB1]"
+              className="px-1.5 sm:px-2 text-xs font-bold text-[#829AB1]"
             >
               …
             </span>
@@ -117,7 +117,7 @@ export function PublicPaginationBar({
               type="button"
               disabled={isFetching}
               onClick={() => onPageChange(p)}
-              className={`size-9 rounded-xl text-xs font-extrabold transition-all cursor-pointer ${
+              className={`size-8 sm:size-9 rounded-xl text-xs font-extrabold transition-all cursor-pointer ${
                 p === currentPage
                   ? "bg-gradient-to-r from-[#FFB543] to-[#F59E0B] text-white shadow-sm shadow-[#FFB543]/30"
                   : "bg-[#F7F9FC] hover:bg-[#FFF4DE] text-[#243B53] border border-[#243B53]/10"
@@ -133,7 +133,7 @@ export function PublicPaginationBar({
           disabled={currentPage >= safeTotalPages || isFetching}
           onClick={() => onPageChange(currentPage + 1)}
           aria-label="Next page"
-          className="h-9 px-3 rounded-xl bg-[#243B53] hover:bg-[#1D3145] text-xs font-bold text-white inline-flex items-center gap-1 shadow-xs transition-all cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+          className="h-8 sm:h-9 px-2.5 sm:px-3 rounded-xl bg-[#243B53] hover:bg-[#1D3145] text-xs font-bold text-white inline-flex items-center gap-1 shadow-xs transition-all cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
         >
           <span className="hidden sm:inline">Next</span>
           <ChevronRight className="size-4 text-[#FFB543]" />

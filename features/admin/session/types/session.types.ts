@@ -1,3 +1,5 @@
+import type { PaginatedResponse } from "@/types/pagination"
+
 export type SessionStatus = "In Progress" | "Upcoming" | "Completed" | "Missed" | "Cancelled"
 export type PaymentStatus = "Paid" | "Refunded" | "Unpaid" | "Pending"
 export type SessionType = "Private 1:1" | "Group"
@@ -160,6 +162,13 @@ export interface SessionQueryParams {
   teacher?: string
   student?: string
   statusTab?: string
+}
+
+export interface SessionsPaginatedResponse extends PaginatedResponse<SessionItem> {
+  totalSessions: number
+  upcoming: number
+  inProgress: number
+  completed: number
 }
 
 export interface ScheduleSessionPayload {

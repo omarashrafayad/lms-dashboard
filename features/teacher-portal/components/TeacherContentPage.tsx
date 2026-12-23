@@ -1,4 +1,4 @@
-﻿"use client"
+"use client"
 
 import * as React from "react"
 import {
@@ -19,6 +19,7 @@ import {
 import { TeacherContentItem } from "../types/teacherPortal.types"
 import { MOCK_CONTENT_LIBRARY } from "../data/mockTeacherData"
 import { TeacherCreateLessonModal } from "./TeacherCreateLessonModal"
+import { alertDialog, confirmDialog } from "@/components/shared/ConfirmDialog"
 
 export function TeacherContentPage() {
   const [activeCategory, setActiveCategory] = React.useState<string>("all")
@@ -176,7 +177,13 @@ export function TeacherContentPage() {
                     <div className="flex items-center justify-end gap-1">
                       <button
                         type="button"
-                        onClick={() => alert(`Previewing ${item.title}...`)}
+                        onClick={() =>
+                          void alertDialog({
+                            title: "Content Preview",
+                            message: `Previewing ${item.title}...`,
+                            variant: "info",
+                          })
+                        }
                         className="p-1.5 rounded-lg text-zinc-400 hover:text-zinc-800 hover:bg-zinc-100 transition-colors cursor-pointer"
                         title="Preview"
                       >
@@ -184,7 +191,13 @@ export function TeacherContentPage() {
                       </button>
                       <button
                         type="button"
-                        onClick={() => alert(`Editing ${item.title}...`)}
+                        onClick={() =>
+                          void alertDialog({
+                            title: "Edit Content",
+                            message: `Editing ${item.title}...`,
+                            variant: "info",
+                          })
+                        }
                         className="p-1.5 rounded-lg text-zinc-400 hover:text-blue-600 hover:bg-zinc-100 transition-colors cursor-pointer"
                         title="Edit"
                       >
@@ -192,9 +205,16 @@ export function TeacherContentPage() {
                       </button>
                       <button
                         type="button"
-                        onClick={() => {
-                          setContentItems(contentItems.filter((i) => i.id !== item.id))
-                          alert("Content archived/deleted!")
+                        onClick={async () => {
+                          const confirmed = await confirmDialog({
+                            title: "Delete Content",
+                            message: `Are you sure you want to archive/delete "${item.title}"?`,
+                            confirmText: "Delete",
+                            variant: "danger",
+                          })
+                          if (confirmed) {
+                            setContentItems(contentItems.filter((i) => i.id !== item.id))
+                          }
                         }}
                         className="p-1.5 rounded-lg text-zinc-400 hover:text-rose-600 hover:bg-zinc-100 transition-colors cursor-pointer"
                         title="Delete"

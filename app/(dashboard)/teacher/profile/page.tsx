@@ -10,7 +10,7 @@ export default function TeacherProfileRoute() {
         title="Teacher Profile & Operational Settings"
         description="Manage your academic credentials, qualifications, weekly live availability schedule, and account security."
       />
-      <main className="p-6 md:p-8 max-w-7xl w-full mx-auto">
+      <main className="p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto">
         <TeacherProfilePage />
       </main>
     </div>

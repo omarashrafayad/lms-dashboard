@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import Link from "next/link"
+import Image from "next/image"
 import {
   ArrowRight,
   Sparkles,
@@ -471,25 +472,25 @@ export function LandingHero({ config, stats }: LandingHeroProps = {}) {
   return (
     <section
       ref={sectionRef}
-      className="relative overflow-hidden bg-gradient-to-br from-[#FFF6E5] via-[#FFFBF2] to-[#F0F4F8] pt-28 pb-20 md:pt-36 md:pb-24 text-[#243B53]"
+      className="relative overflow-hidden bg-gradient-to-br from-[#FFF6E5] via-[#FFFBF2] to-[#F0F4F8] pt-24 pb-14 sm:pt-28 sm:pb-20 md:pt-36 md:pb-24 text-[#243B53]"
     >
       {/* Parallax Ambient Atmosphere (Zero Black) */}
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_1px_1px,rgba(36,59,83,0.07)_1px,transparent_0)] [background-size:28px_28px] pointer-events-none" />
-      <div className="hero-orb-orange absolute -top-24 left-1/4 size-[480px] rounded-full bg-[#FFB543]/25 blur-3xl pointer-events-none will-change-transform" />
-      <div className="hero-orb-navy absolute bottom-0 right-0 size-[420px] rounded-full bg-[#243B53]/10 blur-3xl pointer-events-none will-change-transform" />
+      <div className="hero-orb-orange absolute -top-24 left-1/4 size-[340px] sm:size-[480px] rounded-full bg-[#FFB543]/25 blur-3xl pointer-events-none will-change-transform" />
+      <div className="hero-orb-navy absolute bottom-0 right-0 size-[300px] sm:size-[420px] rounded-full bg-[#243B53]/10 blur-3xl pointer-events-none will-change-transform" />
 
-      <div className="relative z-10 max-w-7xl mx-auto px-6">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-10 items-center">
           {/* Left Column */}
-          <div className="lg:col-span-6 flex flex-col gap-6">
-            <div className="hero-eyebrow inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#243B53] text-white text-xs font-bold self-start shadow-md shadow-[#243B53]/15">
-              <Sparkles className="size-3.5 text-[#FFB543]" />
-              <span>All-in-One Multi-Portal Learning Platform</span>
+          <div className="lg:col-span-6 flex flex-col gap-5 sm:gap-6">
+            <div className="hero-eyebrow inline-flex items-center gap-2 px-3.5 sm:px-4 py-1.5 rounded-full bg-[#243B53] text-white text-[11px] sm:text-xs font-bold self-start shadow-md shadow-[#243B53]/15 max-w-full">
+              <Sparkles className="size-3.5 text-[#FFB543] shrink-0" />
+              <span className="truncate">All-in-One Multi-Portal Learning Platform</span>
             </div>
 
             <h1
               ref={headingRef}
-              className="text-4xl sm:text-5xl lg:text-[54px] font-extrabold tracking-tight leading-[1.1] text-[#243B53]"
+              className="text-3xl sm:text-5xl lg:text-[54px] font-extrabold tracking-tight leading-[1.12] sm:leading-[1.1] text-[#243B53]"
             >
               Empower Every{" "}
               <span className="text-[#EA8C14]">
@@ -508,12 +509,12 @@ export function LandingHero({ config, stats }: LandingHeroProps = {}) {
             </p>
 
             {/* Primary Orange (60%) + Secondary Navy (30%) Magnetic CTAs */}
-            <div className="flex flex-wrap items-center gap-3.5 pt-1">
-              <div className="hero-cta-item">
+            <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 sm:gap-3.5 pt-1">
+              <div className="hero-cta-item w-full sm:w-auto">
                 <MagneticWrap strength={0.22}>
                   <Link
                     href="/login"
-                    className="group relative overflow-hidden inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-gradient-to-r from-[#FFB543] to-[#F59E0B] text-white font-extrabold text-sm shadow-lg shadow-[#FFB543]/35 transition-shadow hover:shadow-xl hover:shadow-[#FFB543]/40"
+                    className="group relative overflow-hidden inline-flex w-full sm:w-auto items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-gradient-to-r from-[#FFB543] to-[#F59E0B] text-white font-extrabold text-sm shadow-lg shadow-[#FFB543]/35 transition-shadow hover:shadow-xl hover:shadow-[#FFB543]/40"
                   >
                     <span className="relative z-10">Sign In to Your Portal</span>
                     <ArrowRight className="relative z-10 size-4 transition-transform duration-300 group-hover:translate-x-1" />
@@ -521,11 +522,11 @@ export function LandingHero({ config, stats }: LandingHeroProps = {}) {
                 </MagneticWrap>
               </div>
 
-              <div className="hero-cta-item">
+              <div className="hero-cta-item w-full sm:w-auto">
                 <MagneticWrap strength={0.2}>
                   <a
                     href="#portals"
-                    className="group inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-[#243B53] hover:bg-[#1D3145] text-white font-bold text-sm shadow-md shadow-[#243B53]/20 transition-colors"
+                    className="group inline-flex w-full sm:w-auto items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-[#243B53] hover:bg-[#1D3145] text-white font-bold text-sm shadow-md shadow-[#243B53]/20 transition-colors"
                   >
                     <PlayCircle className="size-4 text-[#FFB543] transition-transform duration-300 group-hover:scale-110" />
                     <span>Explore 4 Portals</span>
@@ -535,13 +536,13 @@ export function LandingHero({ config, stats }: LandingHeroProps = {}) {
             </div>
 
             {/* 10% Teal Accent Checkmarks (Dynamic heroBullets) */}
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-2 text-xs font-semibold text-[#334E68]">
+            <div className="flex flex-wrap items-center gap-x-4 sm:gap-x-5 gap-y-2 pt-1 sm:pt-2 text-xs font-semibold text-[#334E68]">
               {heroBullets.map((bullet) => (
                 <span
                   key={bullet}
                   className="hero-trust-item flex items-center gap-1.5"
                 >
-                  <CheckCircle2 className="size-4 text-[#0D9488]" />
+                  <CheckCircle2 className="size-4 text-[#0D9488] shrink-0" />
                   {bullet}
                 </span>
               ))}
@@ -550,8 +551,8 @@ export function LandingHero({ config, stats }: LandingHeroProps = {}) {
 
           {/* Right Column: Dynamic Animated Showcase (3s interval) */}
           <div className="lg:col-span-6 relative">
-            <div className="hero-image-curtain relative rounded-[2.25rem] p-2.5 bg-white border-2 border-[#FFB543]/50 shadow-2xl shadow-[#243B53]/12 will-change-transform">
-              <div className="relative overflow-hidden rounded-[1.75rem] aspect-[4/3] bg-[#FFF4DE]">
+            <div className="hero-image-curtain relative rounded-3xl sm:rounded-[2.25rem] p-2 sm:p-2.5 bg-white border-2 border-[#FFB543]/50 shadow-2xl shadow-[#243B53]/12 will-change-transform">
+              <div className="relative overflow-hidden rounded-[1.25rem] sm:rounded-[1.75rem] aspect-[4/5] sm:aspect-[4/3] bg-[#FFF4DE]">
                 {/* Stacked GSAP Clip-Path Stage */}
                 <div className="hero-slides-parallax absolute inset-0 will-change-transform">
                   {heroSlides.map((slide, idx) => (
@@ -566,39 +567,42 @@ export function LandingHero({ config, stats }: LandingHeroProps = {}) {
                       }}
                       className="absolute inset-0 will-change-transform"
                     >
-                      <img
+                      <Image
                         ref={(el) => {
                           slideImgRefs.current[idx] = el
                         }}
                         src={slide.src}
                         alt={slide.alt}
+                        fill
+                        priority={idx === 0}
+                        sizes="(max-width: 1024px) 100vw, 50vw"
                         onError={(e) => {
                           const target = e.currentTarget
                           if (target.dataset.fallbackApplied) return
                           target.dataset.fallbackApplied = "true"
                           target.src = slide.fallbackSrc
                         }}
-                        className="w-full h-full object-cover will-change-transform"
+                        className="object-cover will-change-transform"
                       />
                     </div>
                   ))}
                 </div>
 
                 {/* Soft Navy Tint Gradient Scrim for Legible Caption Overlay */}
-                <div className="absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-[#243B53]/75 via-[#243B53]/25 to-transparent pointer-events-none z-30" />
+                <div className="absolute inset-x-0 bottom-0 h-48 sm:h-44 bg-gradient-to-t from-[#243B53]/80 via-[#243B53]/25 to-transparent pointer-events-none z-30" />
 
                 {/* Top-Left Live Pill Overlay */}
-                <div className="hero-overlay-pill absolute top-4 left-4 z-30 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/95 backdrop-blur-md border border-[#FFB543]/40 shadow-md">
-                  <span className="size-2 rounded-full bg-[#0D9488] animate-pulse" />
-                  <Radio className="size-3.5 text-[#F59E0B]" />
-                  <span className="text-[11px] font-extrabold text-[#243B53]">
+                <div className="hero-overlay-pill absolute top-3 left-3 sm:top-4 sm:left-4 z-30 inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-full bg-white/95 backdrop-blur-md border border-[#FFB543]/40 shadow-md max-w-[calc(100%-6.25rem)]">
+                  <span className="size-2 rounded-full bg-[#0D9488] animate-pulse shrink-0" />
+                  <Radio className="size-3.5 text-[#F59E0B] shrink-0 hidden min-[380px]:block" />
+                  <span className="text-[10px] sm:text-[11px] font-extrabold text-[#243B53] truncate">
                     {topPillText}
                   </span>
                 </div>
 
                 {/* Slide Progress Indicators */}
                 {heroSlides.length > 1 && (
-                  <div className="absolute top-4 right-4 z-30 flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-white/90 backdrop-blur-md border border-[#243B53]/10 shadow-sm">
+                  <div className="absolute top-3 right-3 sm:top-4 sm:right-4 z-30 flex items-center gap-1.5 px-2 sm:px-2.5 py-1.5 rounded-full bg-white/90 backdrop-blur-md border border-[#243B53]/10 shadow-sm">
                     {heroSlides.map((s, idx) => (
                       <button
                         key={`${s.src}-dot-${idx}`}
@@ -607,7 +611,7 @@ export function LandingHero({ config, stats }: LandingHeroProps = {}) {
                         aria-label={`Show slide ${idx + 1}: ${s.tag}`}
                         className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
                           idx === safeSlideIndex
-                            ? "w-6 bg-gradient-to-r from-[#FFB543] to-[#F59E0B]"
+                            ? "w-5 sm:w-6 bg-gradient-to-r from-[#FFB543] to-[#F59E0B]"
                             : "w-1.5 bg-[#243B53]/25 hover:bg-[#243B53]/50"
                         }`}
                       />
@@ -616,12 +620,12 @@ export function LandingHero({ config, stats }: LandingHeroProps = {}) {
                 )}
 
                 {/* Bottom Dynamic Caption Overlay on Image */}
-                <div className="hero-overlay-pill absolute inset-x-4 bottom-4 z-30 p-4 rounded-2xl bg-white/92 backdrop-blur-md border border-[#FFB543]/40 shadow-lg flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div className="hero-overlay-pill absolute inset-x-3 bottom-3 sm:inset-x-4 sm:bottom-4 z-30 p-3 sm:p-4 rounded-xl sm:rounded-2xl bg-white/94 backdrop-blur-md border border-[#FFB543]/40 shadow-lg flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3">
                   <div ref={captionRef} className="min-w-0">
                     <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#D97706] block">
                       {slideLabel}
                     </span>
-                    <p className="text-sm font-extrabold text-[#243B53] truncate">
+                    <p className="text-xs sm:text-sm font-extrabold text-[#243B53] line-clamp-2 sm:truncate">
                       {currentSlide.caption}
                     </p>
                   </div>
@@ -637,7 +641,7 @@ export function LandingHero({ config, stats }: LandingHeroProps = {}) {
             </div>
 
             {/* Parallax Layer 1 — Top Right Navy Pill */}
-            <div className="hero-overlay-pill hero-parallax-top-badge hidden sm:flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-[#243B53] text-white shadow-xl shadow-[#243B53]/25 border border-[#334E68] absolute -top-5 -right-3 z-40 will-change-transform">
+            <div className="hero-overlay-pill hero-parallax-top-badge hidden lg:flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-[#243B53] text-white shadow-xl shadow-[#243B53]/25 border border-[#334E68] absolute -top-5 -right-3 z-40 will-change-transform">
               <span className="size-9 rounded-xl bg-[#FFB543] text-[#243B53] flex items-center justify-center">
                 <Users className="size-5" />
               </span>
@@ -652,7 +656,7 @@ export function LandingHero({ config, stats }: LandingHeroProps = {}) {
             </div>
 
             {/* Parallax Layer 2 — Bottom Left Teal Pill */}
-            <div className="hero-overlay-pill hero-parallax-bottom-badge hidden sm:flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-white/95 backdrop-blur-md text-[#243B53] shadow-xl shadow-[#243B53]/10 border border-[#0D9488]/30 absolute -bottom-5 -left-4 z-40 will-change-transform">
+            <div className="hero-overlay-pill hero-parallax-bottom-badge hidden lg:flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-white/95 backdrop-blur-md text-[#243B53] shadow-xl shadow-[#243B53]/10 border border-[#0D9488]/30 absolute -bottom-5 -left-4 z-40 will-change-transform">
               <span className="size-9 rounded-xl bg-[#CCFBF1] text-[#0D9488] flex items-center justify-center">
                 <Award className="size-5" />
               </span>
@@ -669,21 +673,21 @@ export function LandingHero({ config, stats }: LandingHeroProps = {}) {
         </div>
 
         {/* Scroll-Triggered Animated Counter Strip */}
-        <div className="hero-stats-grid mt-16 grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div className="hero-stats-grid mt-10 sm:mt-16 grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
           {normalizedStats.map((stat, idx) => (
             <div
               key={stat.key}
-              className={`hero-stat-card p-5 rounded-2xl bg-white/95 border ${stat.borderAccent} shadow-xs flex flex-col gap-1`}
+              className={`hero-stat-card p-4 sm:p-5 rounded-2xl bg-white/95 border ${stat.borderAccent} shadow-xs flex flex-col gap-1`}
             >
               <span
                 ref={(el) => {
                   counterRefs.current[idx] = el
                 }}
-                className={`text-2xl sm:text-3xl font-extrabold tracking-tight tabular-nums ${stat.valueColor}`}
+                className={`text-xl sm:text-3xl font-extrabold tracking-tight tabular-nums ${stat.valueColor}`}
               >
                 {stat.initialDisplay}
               </span>
-              <span className="text-xs font-semibold text-[#486581]">
+              <span className="text-[11px] sm:text-xs font-semibold text-[#486581]">
                 {stat.label}
               </span>
             </div>

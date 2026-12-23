@@ -10,7 +10,7 @@ export default function TeacherAnalyticsRoute() {
         title="Curriculum & Performance Analytics"
         description="Track student retention, lesson completion rates, score distributions, and identify curriculum drop-off spots."
       />
-      <main className="p-6 md:p-8 max-w-7xl w-full mx-auto">
+      <main className="p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto">
         <TeacherAnalyticsPage />
       </main>
     </div>

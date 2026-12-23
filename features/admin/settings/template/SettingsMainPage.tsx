@@ -124,7 +124,7 @@ export function SettingsMainPage() {
       />
 
       {/* Main Content Area */}
-      <main className="flex-1 p-6 md:p-8 flex flex-col gap-6 max-w-[1400px] w-full">
+      <main className="flex-1 p-4 sm:p-6 lg:p-8 flex flex-col gap-6 max-w-[1400px] w-full">
         {/* Navigation Tabs */}
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
           <SettingsNavTabs

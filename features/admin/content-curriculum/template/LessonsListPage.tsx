@@ -5,10 +5,16 @@ import { toast } from "sonner"
 import { PageHeader } from "@/components/layout/PageHeader"
 import { ContentCurriculumTabs } from "../components/ContentCurriculumTabs"
 import { LessonsTable } from "../components/LessonsTable"
-import { useLessons, useDeleteLesson } from "../hooks/useContentCurriculum"
+import {
+  useLessons,
+  useDeleteLesson,
+  useToggleLessonStatus,
+} from "../hooks/useContentCurriculum"
+import { CurriculumLessonItem } from "../types/contentCurriculum.types"
 import LoadingSpinner from "@/components/shared/LoadingSpinner"
 import GlobalError from "@/components/shared/globalerror"
 import { getErrorMessage } from "@/components/shared/globalErrorMessage"
+import { confirmDialog } from "@/components/shared/ConfirmDialog"
 import { useDebounce } from "@/hooks/useDebounce"
 import { Search, FilterX } from "lucide-react"
 
@@ -24,6 +30,8 @@ export default function LessonsListPage() {
   })
 
   const deleteMutation = useDeleteLesson()
+  const toggleStatusMutation = useToggleLessonStatus()
+  const [togglingId, setTogglingId] = React.useState<string | null>(null)
 
   const rawItems = response?.items || []
   const totalCount = response?.totalCount ?? 0
@@ -42,8 +50,29 @@ export default function LessonsListPage() {
     )
   }, [rawItems, debouncedSearch])
 
+  const handleToggleStatus = async (
+    item: CurriculumLessonItem,
+    nextStatus: boolean
+  ) => {
+    setTogglingId(item.id)
+    try {
+      await toggleStatusMutation.mutateAsync({ item, status: nextStatus })
+      toast.success(nextStatus ? "Lesson activated" : "Lesson set to inactive")
+    } catch (err) {
+      toast.error(getErrorMessage(err) || "Failed to update lesson status")
+    } finally {
+      setTogglingId(null)
+    }
+  }
+
   const handleDelete = async (id: string) => {
-    if (!window.confirm("Are you sure you want to delete this lesson?")) {
+    const confirmed = await confirmDialog({
+      title: "Delete Lesson",
+      message: "Are you sure you want to delete this lesson? This action cannot be undone.",
+      confirmText: "Delete Lesson",
+      variant: "danger",
+    })
+    if (!confirmed) {
       return
     }
     try {
@@ -61,7 +90,7 @@ export default function LessonsListPage() {
         description="View and administer instructional lessons, videos, durations, and access permissions."
       />
 
-      <main className="flex-1 p-6 md:p-8 flex flex-col gap-6 max-w-[1400px] w-full">
+      <main className="flex-1 p-4 sm:p-6 lg:p-8 flex flex-col gap-6 max-w-[1400px] w-full">
         {/* Navigation Tabs */}
         <ContentCurriculumTabs activeTab="lessons" totalCount={totalCount} />
 
@@ -116,6 +145,8 @@ export default function LessonsListPage() {
               },
             }}
             onDelete={handleDelete}
+            onToggleStatus={handleToggleStatus}
+            togglingId={togglingId}
           />
         )}
       </main>

@@ -10,7 +10,7 @@ export default function StudentNotificationsRoute() {
         title="Notifications Center"
         description="Stay notified regarding exam schedules, session rooms, assignment marks, and school bulletins."
       />
-      <main className="p-6 md:p-8 max-w-7xl w-full mx-auto">
+      <main className="p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto">
         <StudentNotificationsView />
       </main>
     </div>

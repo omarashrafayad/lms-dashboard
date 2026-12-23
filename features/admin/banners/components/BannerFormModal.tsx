@@ -1,19 +1,18 @@
 "use client"
 
 import * as React from "react"
+import Image from "next/image"
 import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-  DialogDescription,
-  DialogFooter,
-} from "@/components/ui/dialog"
 import { Button } from "@/components/ui/button"
+import { Switch } from "@/components/ui/switch"
 import { Form } from "@/components/ui/form"
 import { UniInput } from "@/components/shared/UniInput"
+import {
+  AdminModal,
+  ADMIN_MODAL_CANCEL_BTN,
+  ADMIN_MODAL_PRIMARY_BTN,
+} from "@/components/shared/AdminModal"
 import { Banner } from "../types/banner.types"
 import { bannerSchema, BannerFormData } from "../schema/banner.schema"
 import { Image as ImageIcon, UploadCloud, X, Loader2 } from "lucide-react"
@@ -59,7 +58,8 @@ export function BannerFormModal({
         })
         if (banner.imageUrl) {
           const url =
-            banner.imageUrl.startsWith("http://") || banner.imageUrl.startsWith("https://")
+            banner.imageUrl.startsWith("http://") ||
+            banner.imageUrl.startsWith("https://")
               ? banner.imageUrl
               : `https://lmssiteapi.runasp.net${banner.imageUrl.startsWith("/") ? "" : "/"}${banner.imageUrl}`
           setPreviewUrl(url)
@@ -116,46 +116,42 @@ export function BannerFormModal({
   }
 
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-xl rounded-2xl p-6 sm:p-7 max-h-[90vh] overflow-y-auto">
-        <DialogHeader className="space-y-1.5 pb-2 border-b border-zinc-100">
-          <div className="flex items-center gap-2.5">
-            <div className="size-9 rounded-xl bg-amber-50 text-brand-orange flex items-center justify-center">
-              <ImageIcon className="size-4.5" />
-            </div>
-            <div>
-              <DialogTitle className="text-base font-bold text-zinc-900">
-                {isEditing ? "Edit Banner" : "Create New Banner"}
-              </DialogTitle>
-              <DialogDescription className="text-xs text-zinc-500">
-                {isEditing
-                  ? "Update banner details, ordering, or replace the graphic."
-                  : "Upload a new promotional banner with optional link and display order."}
-              </DialogDescription>
-            </div>
-          </div>
-        </DialogHeader>
+    <AdminModal
+      open={open}
+      onClose={() => onOpenChange(false)}
+      disableClose={isSubmitting}
+      maxWidth="max-w-xl"
+      icon={<ImageIcon className="size-5" />}
+      title={isEditing ? "Edit Banner" : "Create New Banner"}
+      subtitle={
+        isEditing
+          ? "Update banner details, ordering, or replace the graphic."
+          : "Upload a new promotional banner with optional link and display order."
+      }
+    >
+      <Form {...form}>
+        <form
+          onSubmit={form.handleSubmit(handleFormSubmit)}
+          className="flex flex-col gap-4.5"
+        >
+          <UniInput
+            control={form.control}
+            name="title"
+            label="Banner Title"
+            required
+            placeholder="e.g. Summer School Special Offer 50% Off"
+          />
 
-        <Form {...form}>
-          <form onSubmit={form.handleSubmit(handleFormSubmit)} className="space-y-4 pt-2">
-            {/* Title */}
-            <UniInput
-              control={form.control}
-              name="title"
-              label="Banner Title *"
-              placeholder="e.g. Summer School Special Offer 50% Off"
-            />
-
-            {/* Link URL */}
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <UniInput
               control={form.control}
               name="linkUrl"
               label="Destination Link (Optional)"
               placeholder="e.g. https://... or /academic/courses"
-              helperText="URL where users will be redirected when clicking the banner"
+              helperText="URL where users will be redirected"
+              className="sm:col-span-2"
             />
 
-            {/* Display Order */}
             <UniInput
               control={form.control}
               name="order"
@@ -163,118 +159,121 @@ export function BannerFormModal({
               type="number"
               placeholder="0"
               min={0}
-              helperText="Lower numbers appear first in the banner carousel"
+              helperText="Lower appears first"
             />
+          </div>
 
-            {/* Image Upload Area */}
-            <div className="flex flex-col gap-2">
-              <label className="text-xs font-semibold text-zinc-700">
-                Banner Graphic {isEditing ? "(Leave unchanged to keep current)" : "*"}
-              </label>
-
-              {previewUrl ? (
-                <div className="relative w-full h-44 rounded-xl border border-zinc-200 overflow-hidden bg-zinc-50 group">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={previewUrl}
-                    alt="Preview"
-                    className="size-full object-cover"
-                  />
-                  <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-3">
-                    <button
-                      type="button"
-                      onClick={() => fileInputRef.current?.click()}
-                      className="px-3 py-1.5 rounded-lg bg-white/90 hover:bg-white text-xs font-semibold text-zinc-900 transition-colors cursor-pointer"
-                    >
-                      Change Image
-                    </button>
-                    <button
-                      type="button"
-                      onClick={handleRemoveImage}
-                      className="p-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white transition-colors cursor-pointer"
-                      title="Remove image"
-                    >
-                      <X className="size-4" />
-                    </button>
-                  </div>
-                </div>
+          <div className="flex flex-col gap-1.5">
+            <label className="text-xs font-semibold text-[#243B53]">
+              Banner Graphic{" "}
+              {isEditing ? (
+                <span className="font-normal text-zinc-400">
+                  (Leave unchanged to keep current)
+                </span>
               ) : (
-                <div
-                  onClick={() => fileInputRef.current?.click()}
-                  className="w-full h-36 rounded-xl border-2 border-dashed border-zinc-200 hover:border-brand-orange bg-zinc-50/60 hover:bg-amber-50/20 transition-all flex flex-col items-center justify-center gap-2 cursor-pointer p-4"
-                >
-                  <div className="size-10 rounded-full bg-white shadow-2xs border border-zinc-200/80 flex items-center justify-center text-zinc-500">
-                    <UploadCloud className="size-5 text-brand-orange" />
-                  </div>
-                  <div className="text-center">
-                    <span className="text-xs font-semibold text-zinc-700 block">
-                      Click to upload banner image
-                    </span>
-                    <span className="text-[11px] text-zinc-400">
-                      PNG, JPG, or WebP (recommended 1200x400px)
-                    </span>
-                  </div>
-                </div>
+                <span className="text-rose-500">*</span>
               )}
+            </label>
 
-              <input
-                ref={fileInputRef}
-                type="file"
-                accept="image/*"
-                onChange={handleFileChange}
-                className="hidden"
-              />
-            </div>
-
-            {/* Is Active Toggle */}
-            <div className="flex items-center justify-between p-3.5 rounded-xl bg-zinc-50 border border-zinc-200/80">
-              <div className="flex flex-col">
-                <span className="text-xs font-semibold text-zinc-900">
-                  Visible to Students
-                </span>
-                <span className="text-[11px] text-zinc-500">
-                  Active banners will be rendered in the student portal homepage
-                </span>
+            {previewUrl ? (
+              <div className="relative w-full h-44 rounded-2xl border border-zinc-200 overflow-hidden bg-zinc-50 group">
+                <Image
+                  src={previewUrl}
+                  alt="Preview"
+                  fill
+                  sizes="(max-width: 768px) 100vw, 576px"
+                  className="object-cover"
+                />
+                <div className="absolute inset-0 bg-[#1E3A54]/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-3">
+                  <button
+                    type="button"
+                    onClick={() => fileInputRef.current?.click()}
+                    className="px-3.5 py-1.5 rounded-xl bg-white hover:bg-amber-50 text-xs font-semibold text-[#243B53] transition-colors cursor-pointer"
+                  >
+                    Change Image
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleRemoveImage}
+                    className="p-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white transition-colors cursor-pointer"
+                    title="Remove image"
+                  >
+                    <X className="size-4" />
+                  </button>
+                </div>
               </div>
-              <input
-                type="checkbox"
-                checked={form.watch("isActive")}
-                onChange={(e) => form.setValue("isActive", e.target.checked)}
-                className="size-4.5 rounded border-zinc-300 text-brand-orange focus:ring-brand-orange cursor-pointer accent-[#D97706]"
-              />
-            </div>
-
-            <DialogFooter className="pt-4 border-t border-zinc-100 gap-2 sm:gap-0">
-              <Button
-                type="button"
-                variant="outline"
-                onClick={() => onOpenChange(false)}
-                disabled={isSubmitting}
-                className="rounded-xl text-xs h-9"
+            ) : (
+              <div
+                onClick={() => fileInputRef.current?.click()}
+                className="w-full h-36 rounded-2xl border-2 border-dashed border-zinc-200 hover:border-[#F59E0B] bg-zinc-50/60 hover:bg-amber-50/20 transition-all flex flex-col items-center justify-center gap-2 cursor-pointer p-4"
               >
-                Cancel
-              </Button>
-              <Button
-                type="submit"
-                disabled={isSubmitting}
-                className="rounded-xl text-xs h-9 bg-brand-orange hover:bg-brand-orange/90 text-white font-semibold"
-              >
-                {isSubmitting ? (
-                  <span className="flex items-center gap-1.5">
-                    <Loader2 className="size-3.5 animate-spin" />
-                    <span>Saving...</span>
+                <div className="size-10 rounded-full bg-white shadow-2xs border border-zinc-200/80 flex items-center justify-center">
+                  <UploadCloud className="size-5 text-[#F59E0B]" />
+                </div>
+                <div className="text-center">
+                  <span className="text-xs font-semibold text-[#243B53] block">
+                    Click to upload banner image
                   </span>
-                ) : isEditing ? (
-                  "Update Banner"
-                ) : (
-                  "Create Banner"
-                )}
-              </Button>
-            </DialogFooter>
-          </form>
-        </Form>
-      </DialogContent>
-    </Dialog>
+                  <span className="text-[11px] text-zinc-400">
+                    PNG, JPG, or WebP (recommended 1200x400px)
+                  </span>
+                </div>
+              </div>
+            )}
+
+            <input
+              ref={fileInputRef}
+              type="file"
+              accept="image/*"
+              onChange={handleFileChange}
+              className="hidden"
+            />
+          </div>
+
+          <div className="flex items-center justify-between p-3.5 rounded-xl bg-zinc-50/70 border border-zinc-200/80">
+            <div className="flex flex-col">
+              <span className="text-xs font-semibold text-[#243B53]">
+                Visible to Students
+              </span>
+              <span className="text-[11px] text-zinc-500">
+                Active banners will be rendered in the student portal homepage
+              </span>
+            </div>
+            <Switch
+              checked={Boolean(form.watch("isActive"))}
+              onCheckedChange={(checked) => form.setValue("isActive", checked)}
+            />
+          </div>
+
+          <div className="flex items-center justify-end gap-2.5 pt-4 border-t border-zinc-100 mt-1">
+            <Button
+              type="button"
+              variant="outline"
+              onClick={() => onOpenChange(false)}
+              disabled={isSubmitting}
+              className={ADMIN_MODAL_CANCEL_BTN}
+            >
+              Cancel
+            </Button>
+            <Button
+              type="submit"
+              disabled={isSubmitting}
+              className={ADMIN_MODAL_PRIMARY_BTN}
+            >
+              {isSubmitting ? (
+                <>
+                  <Loader2 className="size-3.5 animate-spin" />
+                  <span>Saving...</span>
+                </>
+              ) : isEditing ? (
+                "Update Banner"
+              ) : (
+                "Create Banner"
+              )}
+            </Button>
+          </div>
+        </form>
+      </Form>
+    </AdminModal>
   )
 }
-

@@ -5,6 +5,7 @@ import {
   UpdateSessionPayload,
   TeacherSlotItem,
   SessionQueryParams,
+  SessionsPaginatedResponse,
   RescheduleRequestItem,
   CreateReschedulePayload,
   RespondReschedulePayload,
@@ -26,7 +27,7 @@ import { PaginatedResponse, normalizePaginatedResponse } from "@/types/paginatio
 
 export const getSessionList = async (
   params: SessionQueryParams = {}
-): Promise<PaginatedResponse<SessionItem>> => {
+): Promise<SessionsPaginatedResponse> => {
   const queryParams: Record<string, any> = {}
   if (params.page !== undefined) queryParams.page = params.page
   if (params.pageSize !== undefined) queryParams.pageSize = params.pageSize
@@ -40,7 +41,23 @@ export const getSessionList = async (
     params: Object.keys(queryParams).length > 0 ? queryParams : undefined,
   })
 
-  return normalizePaginatedResponse<SessionItem>(res.data, params.page, params.pageSize)
+  const raw = res.data?.data ?? res.data ?? {}
+  const normalized = normalizePaginatedResponse<SessionItem>(
+    res.data,
+    params.page,
+    params.pageSize
+  )
+
+  return {
+    ...normalized,
+    totalSessions:
+      typeof raw.totalSessions === "number"
+        ? raw.totalSessions
+        : normalized.totalCount,
+    upcoming: typeof raw.upcoming === "number" ? raw.upcoming : 0,
+    inProgress: typeof raw.inProgress === "number" ? raw.inProgress : 0,
+    completed: typeof raw.completed === "number" ? raw.completed : 0,
+  }
 }
 
 export const getSessions = getSessionList

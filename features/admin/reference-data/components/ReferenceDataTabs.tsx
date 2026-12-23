@@ -10,6 +10,7 @@ import {
   Users,
   CalendarRange,
   Award,
+  FolderKanban,
 } from "lucide-react"
 import { cn } from "@/lib/utils"
 
@@ -29,6 +30,7 @@ interface ReferenceDataTabsProps {
     genders?: number
     terms?: number
     teachingLevels?: number
+    courseCategories?: number
   }
 }
 
@@ -70,6 +72,13 @@ export function ReferenceDataTabs({ counts }: ReferenceDataTabsProps) {
       href: "/reference-data/teaching-levels",
       icon: Award,
       count: counts?.teachingLevels,
+    },
+    {
+      id: "course-categories",
+      label: "Course Categories",
+      href: "/reference-data/course-categories",
+      icon: FolderKanban,
+      count: counts?.courseCategories,
     },
     {
       id: "genders",

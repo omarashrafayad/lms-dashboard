@@ -1,7 +1,8 @@
-﻿"use client"
+"use client"
 
 import * as React from "react"
 import Link from "next/link"
+import Image from "next/image"
 import {
   Video,
   Clock,
@@ -129,12 +130,14 @@ export function TeacherOverviewContent() {
         <div className="absolute -right-14 -top-14 size-64 rounded-full bg-brand-orange/15 blur-3xl pointer-events-none" />
         <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="flex items-center gap-5">
-            <div className="size-18 rounded-2xl overflow-hidden bg-[#2F4B68] border-2 border-brand-orange shadow-md shrink-0 flex items-center justify-center">
+            <div className="relative size-18 rounded-2xl overflow-hidden bg-[#2F4B68] border-2 border-brand-orange shadow-md shrink-0 flex items-center justify-center">
               {teacher?.profilePhotoUrl ? (
-                <img
+                <Image
                   src={teacher.profilePhotoUrl}
                   alt={teacher.fullName}
-                  className="size-full object-cover"
+                  fill
+                  sizes="72px"
+                  className="object-cover"
                 />
               ) : (
                 <User className="size-8 text-brand-orange" />

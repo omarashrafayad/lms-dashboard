@@ -10,7 +10,7 @@ export default function StudentCoursesPage() {
         title="My Courses"
         description="Browse enrolled secondary school subjects, track unit progression, and view video lectures."
       />
-      <main className="p-6 md:p-8 max-w-7xl w-full mx-auto">
+      <main className="p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto">
         <StudentCoursesView />
       </main>
     </div>

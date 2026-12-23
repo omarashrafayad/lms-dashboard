@@ -1,6 +1,7 @@
-﻿"use client"
+"use client"
 
 import * as React from "react"
+import Image from "next/image"
 import {
   Users,
   Search,
@@ -177,8 +178,8 @@ export function TeacherStudentsPage() {
                     className={`transition-colors ${isRisk ? "bg-rose-50/30 hover:bg-rose-50/60" : "hover:bg-zinc-50"}`}
                   >
                     <td className="py-3.5 px-4 font-bold text-zinc-900 flex items-center gap-3">
-                      <div className="size-8 rounded-full overflow-hidden bg-zinc-200 shrink-0 border border-zinc-200">
-                        <img src={st.avatar} alt={st.fullName} className="w-full h-full object-cover" />
+                      <div className="relative size-8 rounded-full overflow-hidden bg-zinc-200 shrink-0 border border-zinc-200">
+                        <Image src={st.avatar} alt={st.fullName} fill sizes="32px" className="object-cover" />
                       </div>
                       <div className="flex flex-col">
                         <span className="font-bold text-zinc-900">{st.fullName}</span>

@@ -1,6 +1,7 @@
-﻿"use client"
+"use client"
 
 import * as React from "react"
+import Image from "next/image"
 import { useRouter } from "next/navigation"
 import {
   Users,
@@ -142,12 +143,14 @@ export function StudentTeachersView() {
               <div className="flex flex-col gap-4">
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex items-center gap-3.5 min-w-0">
-                    <div className="size-14 rounded-2xl bg-amber-50 border border-amber-200 text-brand-orange flex items-center justify-center overflow-hidden shrink-0">
+                    <div className="relative size-14 rounded-2xl bg-amber-50 border border-amber-200 text-brand-orange flex items-center justify-center overflow-hidden shrink-0">
                       {teacher.profilePhotoUrl ? (
-                        <img
+                        <Image
                           src={teacher.profilePhotoUrl}
                           alt={teacher.fullName}
-                          className="size-full object-cover"
+                          fill
+                          sizes="56px"
+                          className="object-cover"
                         />
                       ) : (
                         <User className="size-7" />
@@ -297,12 +300,14 @@ export function StudentTeachersView() {
           <div className="relative w-full max-w-2xl bg-white rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh] border border-zinc-200">
             <div className="p-6 bg-[#243B53] text-white flex items-center justify-between gap-4">
               <div className="flex items-center gap-4 min-w-0">
-                <div className="size-14 rounded-2xl bg-[#2F4B68] border border-brand-orange overflow-hidden flex items-center justify-center shrink-0">
+                <div className="relative size-14 rounded-2xl bg-[#2F4B68] border border-brand-orange overflow-hidden flex items-center justify-center shrink-0">
                   {selectedTeacher.profilePhotoUrl ? (
-                    <img
+                    <Image
                       src={selectedTeacher.profilePhotoUrl}
                       alt={selectedTeacher.fullName}
-                      className="size-full object-cover"
+                      fill
+                      sizes="56px"
+                      className="object-cover"
                     />
                   ) : (
                     <User className="size-7 text-brand-orange" />

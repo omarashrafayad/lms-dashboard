@@ -1,7 +1,8 @@
-﻿"use client"
+"use client"
 
 import * as React from "react"
 import Link from "next/link"
+import Image from "next/image"
 import { useRouter } from "next/navigation"
 import {
   Users,
@@ -141,12 +142,14 @@ export function StudentOverviewContent() {
         <div className="absolute -right-16 -top-16 size-64 rounded-full bg-brand-orange/15 blur-3xl pointer-events-none" />
         <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="flex items-center gap-5">
-            <div className="size-20 rounded-2xl overflow-hidden bg-[#2F4B68] border-2 border-brand-orange shadow-md shrink-0 flex items-center justify-center">
+            <div className="relative size-20 rounded-2xl overflow-hidden bg-[#2F4B68] border-2 border-brand-orange shadow-md shrink-0 flex items-center justify-center">
               {student?.profilePhotoUrl ? (
-                <img
+                <Image
                   src={student.profilePhotoUrl}
                   alt={student.fullName}
-                  className="size-full object-cover"
+                  fill
+                  sizes="80px"
+                  className="object-cover"
                 />
               ) : (
                 <User className="size-9 text-brand-orange" />
@@ -245,10 +248,12 @@ export function StudentOverviewContent() {
                 className="relative h-44 rounded-3xl overflow-hidden bg-[#243B53] border border-zinc-200/80 shadow-2xs group"
               >
                 {banner.imageUrl && (
-                  <img
+                  <Image
                     src={banner.imageUrl}
                     alt={banner.title}
-                    className="w-full h-full object-cover opacity-75 group-hover:scale-105 transition-transform duration-300"
+                    fill
+                    sizes="(max-width: 768px) 100vw, 50vw"
+                    className="object-cover opacity-75 group-hover:scale-105 transition-transform duration-300"
                   />
                 )}
                 <div className="absolute inset-0 bg-gradient-to-t from-[#1E3A54]/85 via-[#243B53]/30 to-transparent" />
@@ -375,10 +380,12 @@ export function StudentOverviewContent() {
               >
                 <div className="relative h-36 w-full bg-gradient-to-br from-[#243B53] via-[#2B4662] to-[#1E3A54]">
                   {course.coverImageUrl ? (
-                    <img
+                    <Image
                       src={course.coverImageUrl}
                       alt={course.name}
-                      className="w-full h-full object-cover"
+                      fill
+                      sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                      className="object-cover"
                     />
                   ) : (
                     <div className="w-full h-full flex items-center justify-center opacity-20">
@@ -540,12 +547,14 @@ export function StudentOverviewContent() {
                   className="p-4 rounded-2xl bg-zinc-50 border border-zinc-200/70 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
                 >
                   <div className="flex items-center gap-3 min-w-0">
-                    <div className="size-11 rounded-full bg-amber-100 border border-amber-200 text-brand-orange flex items-center justify-center overflow-hidden shrink-0">
+                    <div className="relative size-11 rounded-full bg-amber-100 border border-amber-200 text-brand-orange flex items-center justify-center overflow-hidden shrink-0">
                       {teacher.profilePhotoUrl ? (
-                        <img
+                        <Image
                           src={teacher.profilePhotoUrl}
                           alt={teacher.fullName}
-                          className="size-full object-cover"
+                          fill
+                          sizes="44px"
+                          className="object-cover"
                         />
                       ) : (
                         <User className="size-5" />
@@ -617,11 +626,13 @@ export function StudentOverviewContent() {
                 className="rounded-3xl bg-white border border-zinc-200/80 shadow-2xs overflow-hidden flex flex-col"
               >
                 {item.imageUrl && (
-                  <div className="h-36 w-full bg-zinc-100 overflow-hidden">
-                    <img
+                  <div className="relative h-36 w-full bg-zinc-100 overflow-hidden">
+                    <Image
                       src={item.imageUrl}
                       alt={item.title}
-                      className="w-full h-full object-cover"
+                      fill
+                      sizes="(max-width: 768px) 100vw, 33vw"
+                      className="object-cover"
                     />
                   </div>
                 )}
@@ -668,12 +679,14 @@ export function StudentOverviewContent() {
           <div className="relative w-full max-w-2xl bg-white rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh] border border-zinc-200">
             <div className="p-6 bg-[#243B53] text-white flex items-center justify-between gap-4">
               <div className="flex items-center gap-4 min-w-0">
-                <div className="size-14 rounded-2xl bg-[#2F4B68] border border-brand-orange overflow-hidden flex items-center justify-center shrink-0">
+                <div className="relative size-14 rounded-2xl bg-[#2F4B68] border border-brand-orange overflow-hidden flex items-center justify-center shrink-0">
                   {selectedTeacher.profilePhotoUrl ? (
-                    <img
+                    <Image
                       src={selectedTeacher.profilePhotoUrl}
                       alt={selectedTeacher.fullName}
-                      className="size-full object-cover"
+                      fill
+                      sizes="56px"
+                      className="object-cover"
                     />
                   ) : (
                     <User className="size-7 text-brand-orange" />

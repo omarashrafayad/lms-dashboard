@@ -4,18 +4,15 @@ import * as React from "react"
 import { useForm, useWatch } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import * as z from "zod"
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-  DialogDescription,
-  DialogFooter,
-} from "@/components/ui/dialog"
 import { Button } from "@/components/ui/button"
 import { Form } from "@/components/ui/form"
 import { UniInput } from "@/components/shared/UniInput"
 import { UniSelect } from "@/components/shared/UniSelect"
+import {
+  AdminModal,
+  ADMIN_MODAL_CANCEL_BTN,
+  ADMIN_MODAL_PRIMARY_BTN,
+} from "@/components/shared/AdminModal"
 import {
   Bell,
   Users,
@@ -245,32 +242,24 @@ export function CreateNotificationModal({
   ]
 
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent
-        onClose={() => onOpenChange(false)}
-        className="max-w-[620px] p-6 max-h-[92vh] overflow-y-auto"
-      >
-        <DialogHeader className="gap-1">
-          <div className="flex items-center gap-2.5 mb-1">
-            <div className="size-10 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center shrink-0">
-              <Bell className="size-5" />
-            </div>
-            <div>
-              <DialogTitle className="text-base font-bold text-zinc-900">
-                {isEditing ? "Edit Notification & Announcement" : "New Targeted Notification & Announcement"}
-              </DialogTitle>
-              <DialogDescription className="text-xs text-zinc-500">
-                Configure recipients, classification, and message content for broadcast.
-              </DialogDescription>
-            </div>
-          </div>
-        </DialogHeader>
-
-        <Form {...form}>
-          <form
-            onSubmit={form.handleSubmit(onSubmit as any)}
-            className="flex flex-col gap-5 mt-2"
-          >
+    <AdminModal
+      open={open}
+      onClose={() => onOpenChange(false)}
+      disableClose={isSubmitting}
+      maxWidth="max-w-2xl"
+      icon={<Bell className="size-5" />}
+      title={
+        isEditing
+          ? "Edit Notification & Announcement"
+          : "New Targeted Notification & Announcement"
+      }
+      subtitle="Configure recipients, classification, and message content for broadcast."
+    >
+      <Form {...form}>
+        <form
+          onSubmit={form.handleSubmit(onSubmit as any)}
+          className="flex flex-col gap-5"
+        >
             {/* SECTION 1: RECIPIENTS / TARGET AUDIENCE */}
             <div className="p-4 rounded-2xl bg-amber-50/50 border border-amber-200/60 flex flex-col gap-3">
               <div className="flex items-center justify-between">
@@ -389,22 +378,15 @@ export function CreateNotificationModal({
                 required
               />
 
-              <div className="flex flex-col gap-1.5">
-                <label className="text-xs font-semibold text-zinc-700">
-                  Full Message Content <span className="text-red-500">*</span>
-                </label>
-                <textarea
-                  rows={4}
-                  {...form.register("content")}
-                  placeholder="Detailed announcement text, instructions, and guidance for recipients..."
-                  className="w-full p-3 rounded-xl border border-zinc-200/80 bg-white text-xs text-zinc-900 placeholder:text-zinc-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange/20 focus-visible:border-brand-orange resize-none transition-all"
-                />
-                {form.formState.errors.content && (
-                  <span className="text-[11px] text-red-500">
-                    {String(form.formState.errors.content.message)}
-                  </span>
-                )}
-              </div>
+              <UniInput
+                control={form.control as any}
+                name="content"
+                label="Full Message Content"
+                multiline
+                rows={4}
+                placeholder="Detailed announcement text, instructions, and guidance for recipients..."
+                required
+              />
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <UniInput
@@ -465,32 +447,35 @@ export function CreateNotificationModal({
               required
             />
 
-            <DialogFooter className="mt-3 pt-3 border-t border-zinc-100 flex items-center justify-end gap-2">
+            <div className="mt-2 pt-4 border-t border-zinc-100 flex items-center justify-end gap-2.5">
               <Button
                 type="button"
                 variant="outline"
                 disabled={isSubmitting}
                 onClick={() => onOpenChange(false)}
-                className="h-10 px-4 rounded-xl border-zinc-200/80 text-zinc-700 text-xs font-medium hover:bg-zinc-50 cursor-pointer"
+                className={ADMIN_MODAL_CANCEL_BTN}
               >
                 Cancel
               </Button>
               <Button
                 type="submit"
                 disabled={isSubmitting}
-                className="h-10 px-5 rounded-xl bg-brand-orange hover:bg-brand-orange/90 text-white text-xs font-semibold shadow-2xs cursor-pointer flex items-center gap-2"
+                className={ADMIN_MODAL_PRIMARY_BTN}
               >
                 {isSubmitting && <Loader2 className="size-3.5 animate-spin" />}
                 <span>
                   {isSubmitting
-                    ? isEditing ? "Saving Changes..." : "Broadcasting..."
-                    : isEditing ? "Save Changes" : "Broadcast Notification"}
+                    ? isEditing
+                      ? "Saving Changes..."
+                      : "Broadcasting..."
+                    : isEditing
+                    ? "Save Changes"
+                    : "Broadcast Notification"}
                 </span>
               </Button>
-            </DialogFooter>
+            </div>
           </form>
         </Form>
-      </DialogContent>
-    </Dialog>
+      </AdminModal>
   )
 }

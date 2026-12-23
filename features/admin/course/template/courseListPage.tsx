@@ -58,7 +58,7 @@ export default function CourseListPage() {
         description="Manage learning programs, organize course content, and control student access."
       />
 
-      <main className="flex-1 p-6 md:p-8 flex flex-col gap-6 max-w-[1300px] w-full mx-auto pb-20">
+      <main className="flex-1 p-4 sm:p-6 lg:p-8 flex flex-col gap-6 max-w-[1300px] w-full mx-auto pb-20">
         <div className="flex items-center justify-between">
           <span className="text-xs font-medium text-zinc-500">
             Showing <strong className="font-bold text-zinc-800">{courses.length}</strong> of{" "}

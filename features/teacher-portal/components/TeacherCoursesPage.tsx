@@ -1,6 +1,7 @@
-﻿"use client"
+"use client"
 
 import * as React from "react"
+import Image from "next/image"
 import {
   BookOpen,
   Search,
@@ -128,8 +129,8 @@ export function TeacherCoursesPage() {
                 <tr key={c.id} className="hover:bg-zinc-50 transition-colors">
                   <td className="py-3.5 px-4 font-bold text-zinc-900">
                     <div className="flex items-center gap-3">
-                      <div className="size-11 rounded-xl overflow-hidden bg-zinc-100 shrink-0 border border-zinc-200">
-                        <img src={c.thumbnail} alt={c.title} className="w-full h-full object-cover" />
+                      <div className="relative size-11 rounded-xl overflow-hidden bg-zinc-100 shrink-0 border border-zinc-200">
+                        <Image src={c.thumbnail} alt={c.title} fill sizes="44px" className="object-cover" />
                       </div>
                       <div className="flex flex-col max-w-xs">
                         <span className="font-bold text-zinc-900 truncate">{c.title}</span>

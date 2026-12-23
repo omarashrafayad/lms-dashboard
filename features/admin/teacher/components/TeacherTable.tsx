@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import Link from "next/link"
+import Image from "next/image"
 import UniTable, { type UniTableColumn } from "@/components/shared/uniTable"
 import { ApiTeacher } from "../types/teacher.types"
 import { cn } from "@/lib/utils"
@@ -76,9 +77,11 @@ export function TeacherTable({ data, serverPagination, pageSize }: TeacherTableP
               className="flex items-center gap-3 group/teacher cursor-pointer"
             >
               {photoUrl ? (
-                <img
+                <Image
                   src={photoUrl}
                   alt={teacher.fullName || "Teacher"}
+                  width={36}
+                  height={36}
                   className="size-9 rounded-full object-cover shrink-0 border border-zinc-200 transition-transform group-hover/teacher:scale-105"
                 />
               ) : (

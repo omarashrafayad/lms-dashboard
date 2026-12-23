@@ -1,6 +1,7 @@
-﻿"use client"
+"use client"
 
 import * as React from "react"
+import Image from "next/image"
 import {
   X,
   BookOpen,
@@ -21,6 +22,7 @@ import {
 } from "lucide-react"
 import { TeacherCourse } from "../types/teacherPortal.types"
 import { MOCK_TEACHER_STUDENTS } from "../data/mockTeacherData"
+import { promptDialog } from "@/components/shared/ConfirmDialog"
 
 interface TeacherCourseDetailModalProps {
   course: TeacherCourse | null
@@ -88,8 +90,14 @@ export function TeacherCourseDetailModal({
     setExpandedChapters((prev) => ({ ...prev, [id]: !prev[id] }))
   }
 
-  const handleAddUnit = () => {
-    const title = prompt("Enter new unit title:")
+  const handleAddUnit = async () => {
+    const title = await promptDialog({
+      title: "Add New Unit",
+      subtitle: "Create a new unit in this course structure.",
+      label: "Unit Title",
+      placeholder: "e.g. Unit 4: Quantum Mechanics",
+      confirmText: "Add Unit",
+    })
     if (title) {
       const newU = {
         id: `u-${Date.now()}`,
@@ -101,8 +109,14 @@ export function TeacherCourseDetailModal({
     }
   }
 
-  const handleAddChapter = (unitId: string) => {
-    const title = prompt("Enter new chapter title:")
+  const handleAddChapter = async (unitId: string) => {
+    const title = await promptDialog({
+      title: "Add New Chapter",
+      subtitle: "Add a chapter inside the selected unit.",
+      label: "Chapter Title",
+      placeholder: "e.g. Chapter 2: Wave-Particle Duality",
+      confirmText: "Add Chapter",
+    })
     if (title) {
       setUnits(
         units.map((u) => {
@@ -126,10 +140,12 @@ export function TeacherCourseDetailModal({
       <div className="relative w-full max-w-4xl bg-white rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[92vh]">
         {/* Course Header Banner */}
         <div className="relative h-44 w-full bg-[#243B53] overflow-hidden shrink-0">
-          <img
+          <Image
             src={course.thumbnail}
             alt={course.title}
-            className="w-full h-full object-cover opacity-50"
+            fill
+            sizes="(max-width: 768px) 100vw, 896px"
+            className="object-cover opacity-50"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-[#1E3A54]/85 via-[#243B53]/40 to-transparent" />
 
@@ -340,8 +356,8 @@ export function TeacherCourseDetailModal({
                     {MOCK_TEACHER_STUDENTS.map((st) => (
                       <tr key={st.id} className="hover:bg-zinc-50">
                         <td className="py-3 px-3 font-semibold text-zinc-900 flex items-center gap-2">
-                          <div className="size-6 rounded-full overflow-hidden bg-zinc-200 shrink-0">
-                            <img src={st.avatar} alt={st.fullName} className="w-full h-full object-cover" />
+                          <div className="relative size-6 rounded-full overflow-hidden bg-zinc-200 shrink-0">
+                            <Image src={st.avatar} alt={st.fullName} fill sizes="24px" className="object-cover" />
                           </div>
                           <span>{st.fullName}</span>
                         </td>

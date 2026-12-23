@@ -59,7 +59,7 @@ export default function TeacherListPage() {
         description="Manage teachers, availability, sessions, students, and account status."
       />
 
-      <main className="flex-1 p-6 md:p-8 flex flex-col gap-6 max-w-[1400px] w-full mx-auto">
+      <main className="flex-1 p-4 sm:p-6 lg:p-8 flex flex-col gap-6 max-w-[1400px] w-full mx-auto">
         {/* Top Stats Section (Real Backend Counts) */}
         <TeacherStats
           totalCount={totalCount}

@@ -28,6 +28,7 @@ import { Coupon, CreateCouponPayload, UpdateCouponPayload } from "../types/coupo
 import LoadingSpinner from "@/components/shared/LoadingSpinner"
 import GlobalError from "@/components/shared/globalerror"
 import { getErrorMessage } from "@/components/shared/globalErrorMessage"
+import { confirmDialog } from "@/components/shared/ConfirmDialog"
 import {
   Select,
   SelectContent,
@@ -124,7 +125,13 @@ export default function CouponsMainPage() {
   }
 
   const handleDelete = async (id: string) => {
-    if (!window.confirm("Are you sure you want to delete this coupon? This action cannot be undone.")) {
+    const confirmed = await confirmDialog({
+      title: "Delete Coupon",
+      message: "Are you sure you want to delete this coupon? This action cannot be undone.",
+      confirmText: "Delete Coupon",
+      variant: "danger",
+    })
+    if (!confirmed) {
       return
     }
     try {
@@ -137,7 +144,7 @@ export default function CouponsMainPage() {
 
   return (
     <div className="flex flex-col min-h-full">
-      <main className="flex-1 p-6 md:p-8 flex flex-col gap-6 max-w-[1300px] w-full mx-auto pb-20 animate-in fade-in duration-200">
+      <main className="flex-1 p-4 sm:p-6 lg:p-8 flex flex-col gap-6 max-w-[1300px] w-full mx-auto pb-20 animate-in fade-in duration-200">
         {/* Top Header Card */}
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="flex flex-col gap-1">

@@ -59,7 +59,7 @@ export default function LoginForm() {
     return (
         <div className="flex min-h-screen flex-col items-center justify-center bg-gray-50/50 p-4">
             <div
-                className="w-full max-w-[1000px] bg-white rounded-3xl shadow-xl overflow-hidden grid md:grid-cols-2 min-h-[600px]"
+                className="w-full max-w-[1000px] bg-white rounded-2xl sm:rounded-3xl shadow-xl overflow-hidden grid md:grid-cols-2 md:min-h-[600px]"
             >
                 <div className="hidden md:flex flex-col items-center justify-center bg-[#FFB543] text-white p-12 relative overflow-hidden">
                     <div className="absolute top-10 left-10 w-20 h-20 bg-white/10 rounded-full blur-2xl"></div>
@@ -84,7 +84,7 @@ export default function LoginForm() {
                     </div>
                 </div>
 
-                <div className="p-8 md:p-12 flex flex-col justify-center bg-white">
+                <div className="p-6 sm:p-8 md:p-12 flex flex-col justify-center bg-white">
                     <div className="w-full max-w-md mx-auto space-y-8">
                         <div className="text-center md:text-left space-y-2">
                             <div className="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center mx-auto md:mx-0 mb-4">

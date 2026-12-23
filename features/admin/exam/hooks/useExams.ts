@@ -9,8 +9,15 @@ import {
   deleteExam,
   duplicateExamApi,
   getExamQuestions,
+  getExamResults,
+  getExamAnalytics,
 } from "../api/examApi"
-import { CreateExamPayload, UpdateExamPayload, ExamQueryParams } from "../types/exam.types"
+import {
+  CreateExamPayload,
+  UpdateExamPayload,
+  ExamQueryParams,
+  ExamResultsQueryParams,
+} from "../types/exam.types"
 
 export const useExams = (
   params: ExamQueryParams = {},
@@ -90,5 +97,28 @@ export const useExamQuestions = (examId: string) => {
     queryKey: ["exam-questions", examId],
     queryFn: () => getExamQuestions(examId),
     enabled: !!examId,
+  })
+}
+
+export const useExamResults = (
+  examId: string,
+  params: ExamResultsQueryParams = {},
+  options?: { enabled?: boolean }
+) => {
+  return useQuery({
+    queryKey: ["exam-results", examId, params],
+    queryFn: () => getExamResults(examId, params),
+    enabled: options?.enabled !== undefined ? options.enabled && !!examId : !!examId,
+  })
+}
+
+export const useExamAnalytics = (
+  examId: string,
+  options?: { enabled?: boolean }
+) => {
+  return useQuery({
+    queryKey: ["exam-analytics", examId],
+    queryFn: () => getExamAnalytics(examId),
+    enabled: options?.enabled !== undefined ? options.enabled && !!examId : !!examId,
   })
 }

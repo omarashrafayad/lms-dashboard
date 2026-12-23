@@ -1,6 +1,7 @@
-﻿"use client"
+"use client"
 
 import * as React from "react"
+import Image from "next/image"
 import { useRouter } from "next/navigation"
 import {
   ChevronLeft,
@@ -43,7 +44,7 @@ export function StudentNewsDetailView({ newsId }: StudentNewsDetailViewProps) {
         description="Official announcement & editorial update"
       />
 
-      <main className="p-6 md:p-8 max-w-4xl w-full mx-auto flex flex-col gap-6 pb-16">
+      <main className="p-4 sm:p-6 lg:p-8 max-w-4xl w-full mx-auto flex flex-col gap-6 pb-16">
         <div>
           <button
             type="button"
@@ -78,11 +79,14 @@ export function StudentNewsDetailView({ newsId }: StudentNewsDetailViewProps) {
           <article className="rounded-3xl bg-white border border-zinc-200/80 shadow-2xs overflow-hidden flex flex-col">
             {/* Hero Image */}
             {article.imageUrl ? (
-              <div className="h-64 md:h-80 w-full bg-[#243B53] overflow-hidden">
-                <img
+              <div className="relative h-64 md:h-80 w-full bg-[#243B53] overflow-hidden">
+                <Image
                   src={article.imageUrl}
                   alt={article.title}
-                  className="w-full h-full object-cover"
+                  fill
+                  priority
+                  sizes="(max-width: 768px) 100vw, 896px"
+                  className="object-cover"
                 />
               </div>
             ) : (

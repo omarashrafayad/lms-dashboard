@@ -173,7 +173,7 @@ export default function NotificationsMainPage() {
         description="Broadcast and manage targeted alerts, announcements, reminders, and mobile push notifications."
       />
 
-      <main className="flex-1 p-6 md:p-8 flex flex-col gap-6 max-w-[1400px] w-full mx-auto pb-16">
+      <main className="flex-1 p-4 sm:p-6 lg:p-8 flex flex-col gap-6 max-w-[1400px] w-full mx-auto pb-16">
         {/* KPI Stats */}
         <NotificationsStats
           totalCount={statsData?.totalBroadcasts ?? totalCount}

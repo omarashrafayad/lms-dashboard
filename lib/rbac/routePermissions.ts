@@ -169,6 +169,11 @@ export const ROUTE_PERMISSION_RULES: RoutePermissionRule[] = [
     title: "Banners",
   },
   {
+    pathPrefix: "/news",
+    requirement: { permission: "content.news.view" },
+    title: "News",
+  },
+  {
     pathPrefix: "/coupons",
     requirement: { permission: "billing.coupon.view" },
     title: "Coupons",

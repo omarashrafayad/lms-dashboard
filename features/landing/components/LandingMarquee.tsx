@@ -201,21 +201,21 @@ export function LandingMarquee({
       ref={sectionRef}
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
-      className="py-10 bg-white border-y border-[#243B53]/10 overflow-hidden select-none"
+      className="py-8 sm:py-10 bg-white border-y border-[#243B53]/10 overflow-hidden select-none"
     >
       {/* Structured Editorial Header */}
-      <div className="max-w-7xl mx-auto px-6 mb-6 flex items-center justify-center gap-4">
-        <span className="h-px w-12 sm:w-24 bg-gradient-to-r from-transparent to-[#FFB543]/60" />
-        <span className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-[#243B53]/70 text-center">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 mb-5 sm:mb-6 flex items-center justify-center gap-3 sm:gap-4">
+        <span className="h-px w-8 sm:w-24 bg-gradient-to-r from-transparent to-[#FFB543]/60 shrink-0" />
+        <span className="text-[10px] sm:text-[11px] font-extrabold uppercase tracking-[0.16em] sm:tracking-[0.2em] text-[#243B53]/70 text-center">
           {tickerHeading}
         </span>
-        <span className="h-px w-12 sm:w-24 bg-gradient-to-l from-transparent to-[#FFB543]/60" />
+        <span className="h-px w-8 sm:w-24 bg-gradient-to-l from-transparent to-[#FFB543]/60 shrink-0" />
       </div>
 
       {/* Single Clean Seamless Row with Edge Fades */}
       <div className="relative w-full">
-        <div className="pointer-events-none absolute inset-y-0 left-0 w-20 sm:w-36 bg-gradient-to-r from-white via-white/90 to-transparent z-10" />
-        <div className="pointer-events-none absolute inset-y-0 right-0 w-20 sm:w-36 bg-gradient-to-l from-white via-white/90 to-transparent z-10" />
+        <div className="pointer-events-none absolute inset-y-0 left-0 w-10 sm:w-28 md:w-36 bg-gradient-to-r from-white via-white/90 to-transparent z-10" />
+        <div className="pointer-events-none absolute inset-y-0 right-0 w-10 sm:w-28 md:w-36 bg-gradient-to-l from-white via-white/90 to-transparent z-10" />
 
         <div
           ref={trackRef}

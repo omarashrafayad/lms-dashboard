@@ -23,7 +23,7 @@ export interface ContentPdfItem {
   bookImageUrl?: string | null
   fileSize: number
   isOfflineAvailable: boolean
-  status?: string | null
+  status?: boolean | string | null
   createdAt: string
   lessonName?: string | null
 }
@@ -37,6 +37,7 @@ export interface ContentQuizItem {
   passingScore: number
   timeLimit: number
   isPublished: boolean
+  status?: boolean | string | null
   createdAt: string
   groups?: any[] | null
   lessonName?: string | null
@@ -55,7 +56,7 @@ export interface ContentVideoItem {
   isFree: boolean
   isPremium: boolean
   isOfflineAvailable: boolean
-  status?: string | null
+  status?: boolean | string | null
   createdAt: string
   lessonName?: string | null
 }
@@ -68,6 +69,7 @@ export interface CurriculumChapterItem {
   name?: string | null
   description?: string | null
   order: number
+  status?: boolean | string | null
   createdAt: string
 }
 
@@ -79,6 +81,7 @@ export interface CurriculumUnitItem {
   name?: string | null
   description?: string | null
   order: number
+  status?: boolean | string | null
   createdAt: string
 }
 
@@ -92,7 +95,7 @@ export interface CurriculumLessonItem {
   lessonOrder: number
   duration?: number | null
   accessType?: string | null
-  status?: string | null
+  status?: boolean | string | null
   videoUrl?: string | null
   videoFileName?: string | null
   videoFileSize?: number | null
@@ -100,5 +103,16 @@ export interface CurriculumLessonItem {
   isOfflineAvailable: boolean
   createdAt: string
   unitName?: string | null
+}
+
+export function isContentStatusActive(status?: boolean | string | null): boolean {
+  if (typeof status === "boolean") return status
+  if (typeof status === "string") {
+    const norm = status.trim().toLowerCase()
+    if (norm === "inactive" || norm === "false" || norm === "disabled") {
+      return false
+    }
+  }
+  return true
 }
 

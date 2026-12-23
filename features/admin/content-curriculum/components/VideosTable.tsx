@@ -2,7 +2,11 @@
 
 import * as React from "react"
 import UniTable, { UniTableColumn } from "@/components/shared/uniTable"
-import { ContentVideoItem } from "../types/contentCurriculum.types"
+import {
+  ContentVideoItem,
+  isContentStatusActive,
+} from "../types/contentCurriculum.types"
+import { Switch } from "@/components/ui/switch"
 import { VideoPreviewModal } from "./VideoPreviewModal"
 import {
   Video,
@@ -26,6 +30,8 @@ export interface VideosTableProps {
     onPageSizeChange?: (pageSize: number) => void
   }
   onDelete: (id: string) => void
+  onToggleStatus?: (item: ContentVideoItem, nextStatus: boolean) => void
+  togglingId?: string | null
 }
 
 function formatBytes(bytes?: number): string {
@@ -54,6 +60,8 @@ export function VideosTable({
   pageSize = 10,
   serverPagination,
   onDelete,
+  onToggleStatus,
+  togglingId,
 }: VideosTableProps) {
   const [previewVideo, setPreviewVideo] = React.useState<ContentVideoItem | null>(null)
 
@@ -157,14 +165,35 @@ export function VideosTable({
     {
       id: "status",
       header: "Status",
-      cell: (_, row) => (
-        <div className="py-1">
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-zinc-100 text-zinc-700 border border-zinc-200">
-            <span className="size-1.5 rounded-full bg-emerald-500" />
-            <span>{row.status || "Active"}</span>
-          </span>
-        </div>
-      ),
+      cell: (_, row) => {
+        const active = isContentStatusActive(row.status)
+        const busy = togglingId === row.id
+        return (
+          <div className="py-1 flex items-center gap-2.5">
+            {onToggleStatus && (
+              <Switch
+                checked={active}
+                disabled={busy}
+                onCheckedChange={(checked) => onToggleStatus(row, checked)}
+              />
+            )}
+            <span
+              className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${
+                active
+                  ? "bg-emerald-50 text-emerald-700 border-emerald-200/70"
+                  : "bg-zinc-100 text-zinc-500 border-zinc-200"
+              }`}
+            >
+              <span
+                className={`size-1.5 rounded-full ${
+                  active ? "bg-emerald-500" : "bg-zinc-400"
+                }`}
+              />
+              <span>{active ? "Active" : "Inactive"}</span>
+            </span>
+          </div>
+        )
+      },
     },
     {
       id: "createdAt",

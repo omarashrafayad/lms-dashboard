@@ -249,11 +249,11 @@ export function LandingPricing({ config, plans }: LandingPricingProps = {}) {
     <section
       ref={sectionRef}
       id="pricing"
-      className="py-24 bg-white scroll-mt-20 overflow-hidden"
+      className="py-16 sm:py-24 bg-white scroll-mt-20 overflow-hidden"
     >
-      <div className="max-w-7xl mx-auto px-6 flex flex-col gap-12">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col gap-8 sm:gap-12">
         {/* Header + Toggle */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 sm:gap-6">
           <div className="flex flex-col gap-3 max-w-xl">
             <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#FFF4DE] text-[#B45309] border border-[#FFB543]/50 text-xs font-bold self-start">
               <Sparkles className="size-3.5 text-[#F59E0B]" />
@@ -261,7 +261,7 @@ export function LandingPricing({ config, plans }: LandingPricingProps = {}) {
             </span>
             <h2
               ref={headingRef}
-              className="text-3xl sm:text-4xl font-extrabold text-[#243B53] tracking-tight"
+              className="text-2xl sm:text-4xl font-extrabold text-[#243B53] tracking-tight"
             >
               {titleText}
             </h2>
@@ -316,7 +316,7 @@ export function LandingPricing({ config, plans }: LandingPricingProps = {}) {
             return (
               <div
                 key={plan.id}
-                className={`pricing-card-item h-full p-7 rounded-[2rem] border flex flex-col justify-between gap-7 transition-shadow duration-300 hover:shadow-xl hover:shadow-[#243B53]/[0.08] ${
+                className={`pricing-card-item h-full p-5 sm:p-7 rounded-3xl sm:rounded-[2rem] border flex flex-col justify-between gap-6 sm:gap-7 transition-shadow duration-300 hover:shadow-xl hover:shadow-[#243B53]/[0.08] ${
                   plan.featured
                     ? "bg-gradient-to-b from-[#FFF6E0] via-[#FFF0CC]/85 to-white text-[#243B53] border-2 border-[#FFB543] shadow-xl shadow-[#FFB543]/20"
                     : "bg-[#F7F9FC] text-[#243B53] border-[#243B53]/12 hover:border-[#FFB543] hover:bg-white shadow-2xs"
@@ -350,7 +350,7 @@ export function LandingPricing({ config, plans }: LandingPricingProps = {}) {
                       ref={(el) => {
                         priceRefs.current[idx] = el
                       }}
-                      className="text-4xl font-extrabold tracking-tight tabular-nums text-[#243B53]"
+                      className="text-3xl sm:text-4xl font-extrabold tracking-tight tabular-nums text-[#243B53]"
                     >
                       {(billing === "yearly"
                         ? plan.yearlyPrice

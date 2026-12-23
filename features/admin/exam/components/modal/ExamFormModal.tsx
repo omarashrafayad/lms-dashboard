@@ -1,8 +1,15 @@
 "use client"
 
 import * as React from "react"
-import { X, Check } from "lucide-react"
+import { Check, ClipboardList } from "lucide-react"
 import { ExamItem, ExamLevel, ExamStatus, ExamType } from "../../types/exam.types"
+import { UniInput } from "@/components/shared/UniInput"
+import { UniSelect } from "@/components/shared/UniSelect"
+import {
+  AdminModal,
+  ADMIN_MODAL_CANCEL_BTN,
+  ADMIN_MODAL_PRIMARY_BTN,
+} from "@/components/shared/AdminModal"
 
 interface ExamFormModalProps {
   isOpen: boolean
@@ -10,6 +17,35 @@ interface ExamFormModalProps {
   onSave: (examData: Partial<ExamItem>) => void
   initialData?: ExamItem | null
 }
+
+const EXAM_TYPE_OPTIONS = [
+  { label: "Monthly Exam", value: "Monthly" },
+  { label: "Subject Exam", value: "Subject" },
+  { label: "Course Exam", value: "Course" },
+]
+
+const EXAM_LEVEL_OPTIONS = [
+  { label: "Beginner", value: "Beginner" },
+  { label: "Intermediate", value: "Intermediate" },
+  { label: "Advanced", value: "Advanced" },
+]
+
+const EDUCATION_STAGE_OPTIONS = [
+  { label: "Primary", value: "Primary" },
+  { label: "Preparatory", value: "Preparatory" },
+  { label: "Secondary", value: "Secondary" },
+]
+
+const TERM_OPTIONS = [
+  { label: "Term 1", value: "Term 1" },
+  { label: "Term 2", value: "Term 2" },
+]
+
+const STATUS_OPTIONS = [
+  { label: "Published", value: "Published" },
+  { label: "Draft", value: "Draft" },
+  { label: "Archived", value: "Archived" },
+]
 
 export function ExamFormModal({
   isOpen,
@@ -80,8 +116,6 @@ export function ExamFormModal({
     }
   }, [initialData, isOpen])
 
-  if (!isOpen) return null
-
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
     onSave({
@@ -96,300 +130,173 @@ export function ExamFormModal({
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#162738]/55 backdrop-blur-xs animate-in fade-in-50">
-      <div className="bg-white rounded-2xl border border-zinc-200 shadow-xl w-full max-w-xl max-h-[90vh] overflow-y-auto flex flex-col">
-        {/* Modal Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-zinc-200/80">
-          <h2 className="text-base font-bold text-zinc-900">
-            {initialData ? "Edit Exam" : "Add New Exam"}
-          </h2>
+    <AdminModal
+      open={isOpen}
+      onClose={onClose}
+      maxWidth="max-w-xl"
+      icon={<ClipboardList className="size-5" />}
+      title={initialData ? "Edit Exam" : "Add New Exam"}
+      subtitle="Configure exam schedule, grading rules, and academic metadata."
+    >
+      <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+        <UniInput
+          label="Exam Title"
+          required
+          value={formData.title}
+          onValueChange={(v) => setFormData({ ...formData, title: v })}
+          placeholder="e.g. Math — October Monthly Exam"
+          autoFocus
+        />
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <UniSelect
+            label="Exam Type"
+            value={formData.type}
+            onValueChange={(v) =>
+              setFormData({ ...formData, type: v as ExamType })
+            }
+            options={EXAM_TYPE_OPTIONS}
+          />
+
+          <UniSelect
+            label="Level"
+            value={formData.level}
+            onValueChange={(v) =>
+              setFormData({ ...formData, level: v as ExamLevel })
+            }
+            options={EXAM_LEVEL_OPTIONS}
+          />
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <UniInput
+            label="Subject"
+            value={formData.subject}
+            onValueChange={(v) => setFormData({ ...formData, subject: v })}
+            placeholder="e.g. Mathematics"
+          />
+
+          <UniSelect
+            label="Education Stage"
+            value={formData.educationStage}
+            onValueChange={(v) =>
+              setFormData({ ...formData, educationStage: v })
+            }
+            options={EDUCATION_STAGE_OPTIONS}
+          />
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+          <UniInput
+            label="Academic Year"
+            value={formData.academicYear}
+            onValueChange={(v) =>
+              setFormData({ ...formData, academicYear: v })
+            }
+          />
+
+          <UniSelect
+            label="Term"
+            value={formData.term}
+            onValueChange={(v) => setFormData({ ...formData, term: v })}
+            options={TERM_OPTIONS}
+          />
+
+          <UniInput
+            label="Month"
+            value={formData.month}
+            onValueChange={(v) => setFormData({ ...formData, month: v })}
+            placeholder="e.g. October"
+          />
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+          <UniInput
+            label="Questions"
+            type="number"
+            min={1}
+            value={formData.questionsCount}
+            onValueChange={(v) =>
+              setFormData({ ...formData, questionsCount: parseInt(v, 10) || 0 })
+            }
+          />
+
+          <UniInput
+            label="Total Points"
+            type="number"
+            min={1}
+            value={formData.totalPoints}
+            onValueChange={(v) =>
+              setFormData({ ...formData, totalPoints: parseInt(v, 10) || 0 })
+            }
+          />
+
+          <UniInput
+            label="Duration (min)"
+            type="number"
+            min={1}
+            value={formData.durationMinutes}
+            onValueChange={(v) =>
+              setFormData({
+                ...formData,
+                durationMinutes: parseInt(v, 10) || 0,
+              })
+            }
+          />
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+          <UniInput
+            label="Passing Score (%)"
+            type="number"
+            min={1}
+            max={100}
+            value={formData.passingScorePercent}
+            onValueChange={(v) =>
+              setFormData({
+                ...formData,
+                passingScorePercent: parseInt(v, 10) || 0,
+              })
+            }
+          />
+
+          <UniInput
+            label="Attempts Allowed"
+            type="number"
+            min={1}
+            value={formData.attemptsAllowed}
+            onValueChange={(v) =>
+              setFormData({
+                ...formData,
+                attemptsAllowed: parseInt(v, 10) || 1,
+              })
+            }
+          />
+
+          <UniSelect
+            label="Status"
+            value={formData.status}
+            onValueChange={(v) =>
+              setFormData({ ...formData, status: v as ExamStatus })
+            }
+            options={STATUS_OPTIONS}
+          />
+        </div>
+
+        <div className="flex items-center justify-end gap-2.5 pt-4 border-t border-zinc-100 mt-1">
           <button
             type="button"
             onClick={onClose}
-            className="p-1 rounded-lg text-zinc-400 hover:text-zinc-600 hover:bg-zinc-100 transition-colors cursor-pointer"
+            className={ADMIN_MODAL_CANCEL_BTN}
           >
-            <X className="size-4" />
+            Cancel
+          </button>
+          <button type="submit" className={ADMIN_MODAL_PRIMARY_BTN}>
+            <Check className="size-4" />
+            <span>{initialData ? "Save Changes" : "Create Exam"}</span>
           </button>
         </div>
-
-        {/* Modal Body / Form */}
-        <form onSubmit={handleSubmit} className="p-6 flex flex-col gap-4">
-          {/* Exam Title */}
-          <div className="flex flex-col gap-1.5">
-            <label className="text-xs font-semibold text-zinc-700">
-              Exam Title <span className="text-rose-500">*</span>
-            </label>
-            <input
-              type="text"
-              required
-              value={formData.title}
-              onChange={(e) =>
-                setFormData({ ...formData, title: e.target.value })
-              }
-              placeholder="e.g. Math — October Monthly Exam"
-              className="h-10 px-3 text-xs bg-white border border-zinc-200 rounded-xl text-zinc-900 placeholder:text-zinc-400 focus:outline-none focus:border-amber-500 focus:ring-1 focus:ring-amber-500"
-            />
-          </div>
-
-          {/* Row 1: Type & Level */}
-          <div className="grid grid-cols-2 gap-4">
-            <div className="flex flex-col gap-1.5">
-              <label className="text-xs font-semibold text-zinc-700">
-                Exam Type
-              </label>
-              <select
-                value={formData.type}
-                onChange={(e) =>
-                  setFormData({ ...formData, type: e.target.value as ExamType })
-                }
-                className="h-10 px-3 text-xs bg-white border border-zinc-200 rounded-xl text-zinc-900 focus:outline-none focus:border-amber-500 cursor-pointer"
-              >
-                <option value="Monthly">Monthly Exam</option>
-                <option value="Subject">Subject Exam</option>
-                <option value="Course">Course Exam</option>
-              </select>
-            </div>
-
-            <div className="flex flex-col gap-1.5">
-              <label className="text-xs font-semibold text-zinc-700">
-                Level
-              </label>
-              <select
-                value={formData.level}
-                onChange={(e) =>
-                  setFormData({
-                    ...formData,
-                    level: e.target.value as ExamLevel,
-                  })
-                }
-                className="h-10 px-3 text-xs bg-white border border-zinc-200 rounded-xl text-zinc-900 focus:outline-none focus:border-amber-500 cursor-pointer"
-              >
-                <option value="Beginner">Beginner</option>
-                <option value="Intermediate">Intermediate</option>
-                <option value="Advanced">Advanced</option>
-              </select>
-            </div>
-          </div>
-
-          {/* Row 2: Subject & Stage */}
-          <div className="grid grid-cols-2 gap-4">
-            <div className="flex flex-col gap-1.5">
-              <label className="text-xs font-semibold text-zinc-700">
-                Subject
-              </label>
-              <input
-                type="text"
-                value={formData.subject}
-                onChange={(e) =>
-                  setFormData({ ...formData, subject: e.target.value })
-                }
-                placeholder="e.g. Mathematics"
-                className="h-10 px-3 text-xs bg-white border border-zinc-200 rounded-xl text-zinc-900 focus:outline-none focus:border-amber-500"
-              />
-            </div>
-
-            <div className="flex flex-col gap-1.5">
-              <label className="text-xs font-semibold text-zinc-700">
-                Education Stage
-              </label>
-              <select
-                value={formData.educationStage}
-                onChange={(e) =>
-                  setFormData({ ...formData, educationStage: e.target.value })
-                }
-                className="h-10 px-3 text-xs bg-white border border-zinc-200 rounded-xl text-zinc-900 focus:outline-none focus:border-amber-500 cursor-pointer"
-              >
-                <option value="Primary">Primary</option>
-                <option value="Preparatory">Preparatory</option>
-                <option value="Secondary">Secondary</option>
-              </select>
-            </div>
-          </div>
-
-          {/* Row 3: Academic Year & Term & Month */}
-          <div className="grid grid-cols-3 gap-3">
-            <div className="flex flex-col gap-1.5">
-              <label className="text-xs font-semibold text-zinc-700">
-                Academic Year
-              </label>
-              <input
-                type="text"
-                value={formData.academicYear}
-                onChange={(e) =>
-                  setFormData({ ...formData, academicYear: e.target.value })
-                }
-                className="h-10 px-3 text-xs bg-white border border-zinc-200 rounded-xl text-zinc-900 focus:outline-none focus:border-amber-500"
-              />
-            </div>
-
-            <div className="flex flex-col gap-1.5">
-              <label className="text-xs font-semibold text-zinc-700">
-                Term
-              </label>
-              <select
-                value={formData.term}
-                onChange={(e) =>
-                  setFormData({ ...formData, term: e.target.value })
-                }
-                className="h-10 px-3 text-xs bg-white border border-zinc-200 rounded-xl text-zinc-900 focus:outline-none focus:border-amber-500 cursor-pointer"
-              >
-                <option value="Term 1">Term 1</option>
-                <option value="Term 2">Term 2</option>
-              </select>
-            </div>
-
-            <div className="flex flex-col gap-1.5">
-              <label className="text-xs font-semibold text-zinc-700">
-                Month
-              </label>
-              <input
-                type="text"
-                value={formData.month}
-                onChange={(e) =>
-                  setFormData({ ...formData, month: e.target.value })
-                }
-                placeholder="e.g. October"
-                className="h-10 px-3 text-xs bg-white border border-zinc-200 rounded-xl text-zinc-900 focus:outline-none focus:border-amber-500"
-              />
-            </div>
-          </div>
-
-          {/* Row 4: Questions, Points, Duration */}
-          <div className="grid grid-cols-3 gap-3">
-            <div className="flex flex-col gap-1.5">
-              <label className="text-xs font-semibold text-zinc-700">
-                Questions
-              </label>
-              <input
-                type="number"
-                min={1}
-                value={formData.questionsCount}
-                onChange={(e) =>
-                  setFormData({
-                    ...formData,
-                    questionsCount: parseInt(e.target.value) || 0,
-                  })
-                }
-                className="h-10 px-3 text-xs bg-white border border-zinc-200 rounded-xl text-zinc-900 focus:outline-none focus:border-amber-500"
-              />
-            </div>
-
-            <div className="flex flex-col gap-1.5">
-              <label className="text-xs font-semibold text-zinc-700">
-                Total Points
-              </label>
-              <input
-                type="number"
-                min={1}
-                value={formData.totalPoints}
-                onChange={(e) =>
-                  setFormData({
-                    ...formData,
-                    totalPoints: parseInt(e.target.value) || 0,
-                  })
-                }
-                className="h-10 px-3 text-xs bg-white border border-zinc-200 rounded-xl text-zinc-900 focus:outline-none focus:border-amber-500"
-              />
-            </div>
-
-            <div className="flex flex-col gap-1.5">
-              <label className="text-xs font-semibold text-zinc-700">
-                Duration (min)
-              </label>
-              <input
-                type="number"
-                min={1}
-                value={formData.durationMinutes}
-                onChange={(e) =>
-                  setFormData({
-                    ...formData,
-                    durationMinutes: parseInt(e.target.value) || 0,
-                  })
-                }
-                className="h-10 px-3 text-xs bg-white border border-zinc-200 rounded-xl text-zinc-900 focus:outline-none focus:border-amber-500"
-              />
-            </div>
-          </div>
-
-          {/* Row 5: Passing Score, Attempts, Status */}
-          <div className="grid grid-cols-3 gap-3">
-            <div className="flex flex-col gap-1.5">
-              <label className="text-xs font-semibold text-zinc-700">
-                Passing Score (%)
-              </label>
-              <input
-                type="number"
-                min={1}
-                max={100}
-                value={formData.passingScorePercent}
-                onChange={(e) =>
-                  setFormData({
-                    ...formData,
-                    passingScorePercent: parseInt(e.target.value) || 0,
-                  })
-                }
-                className="h-10 px-3 text-xs bg-white border border-zinc-200 rounded-xl text-zinc-900 focus:outline-none focus:border-amber-500"
-              />
-            </div>
-
-            <div className="flex flex-col gap-1.5">
-              <label className="text-xs font-semibold text-zinc-700">
-                Attempts Allowed
-              </label>
-              <input
-                type="number"
-                min={1}
-                value={formData.attemptsAllowed}
-                onChange={(e) =>
-                  setFormData({
-                    ...formData,
-                    attemptsAllowed: parseInt(e.target.value) || 1,
-                  })
-                }
-                className="h-10 px-3 text-xs bg-white border border-zinc-200 rounded-xl text-zinc-900 focus:outline-none focus:border-amber-500"
-              />
-            </div>
-
-            <div className="flex flex-col gap-1.5">
-              <label className="text-xs font-semibold text-zinc-700">
-                Status
-              </label>
-              <select
-                value={formData.status}
-                onChange={(e) =>
-                  setFormData({
-                    ...formData,
-                    status: e.target.value as ExamStatus,
-                  })
-                }
-                className="h-10 px-3 text-xs bg-white border border-zinc-200 rounded-xl text-zinc-900 focus:outline-none focus:border-amber-500 cursor-pointer"
-              >
-                <option value="Published">Published</option>
-                <option value="Draft">Draft</option>
-                <option value="Archived">Archived</option>
-              </select>
-            </div>
-          </div>
-
-          {/* Actions */}
-          <div className="flex items-center justify-end gap-3 mt-4 pt-4 border-t border-zinc-200">
-            <button
-              type="button"
-              onClick={onClose}
-              className="h-10 px-4 rounded-xl border border-zinc-200 bg-white text-xs font-semibold text-zinc-700 hover:bg-zinc-50 transition-colors cursor-pointer"
-            >
-              Cancel
-            </button>
-            <button
-              type="submit"
-              className="h-10 px-5 rounded-xl bg-[#F59E0B] hover:bg-amber-600 text-xs font-semibold text-white shadow-2xs transition-all flex items-center gap-1.5 cursor-pointer active:scale-[0.98]"
-            >
-              <Check className="size-4" />
-              <span>{initialData ? "Save Changes" : "Create Exam"}</span>
-            </button>
-          </div>
-        </form>
-      </div>
-    </div>
+      </form>
+    </AdminModal>
   )
 }

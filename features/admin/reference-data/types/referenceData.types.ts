@@ -48,6 +48,30 @@ export interface TeachingLevel {
   updatedAt?: string | null
 }
 
+export interface CourseCategoryItem {
+  id: string
+  name: string
+  description?: string | null
+  isActive?: boolean
+  order?: number
+  createdAt?: string
+  updatedAt?: string | null
+}
+
+export interface CreateCourseCategoryPayload {
+  name: string
+  description?: string
+  isActive: boolean
+  order: number
+}
+
+export interface UpdateCourseCategoryPayload {
+  name: string
+  description?: string
+  isActive: boolean
+  order: number
+}
+
 export interface CreateReferenceDataPayload {
   name: string
   isActive: boolean
@@ -77,3 +101,4 @@ export type ReferenceDataTab =
   | "genders"
   | "terms"
   | "teaching-levels"
+  | "course-categories"

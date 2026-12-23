@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import Link from "next/link"
+import Image from "next/image"
 import {
   BookOpen,
   Clock,
@@ -105,11 +106,11 @@ export function LandingCoursesSection({
     <section
       ref={sectionRef}
       id="courses"
-      className="py-24 bg-white border-b border-[#243B53]/10 scroll-mt-20 overflow-hidden"
+      className="py-16 sm:py-24 bg-white border-b border-[#243B53]/10 scroll-mt-20 overflow-hidden"
     >
-      <div className="max-w-7xl mx-auto px-6 flex flex-col gap-12">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col gap-8 sm:gap-12">
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 sm:gap-6">
           <div className="flex flex-col gap-3 max-w-2xl">
             <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#243B53] text-white text-xs font-bold self-start">
               <Sparkles className="size-3.5 text-[#FFB543]" />
@@ -117,7 +118,7 @@ export function LandingCoursesSection({
             </span>
             <h2
               ref={headingRef}
-              className="text-3xl sm:text-4xl font-extrabold text-[#243B53] tracking-tight"
+              className="text-2xl sm:text-4xl font-extrabold text-[#243B53] tracking-tight"
             >
               {titleText}
             </h2>
@@ -126,41 +127,45 @@ export function LandingCoursesSection({
             </p>
           </div>
 
-          <MagneticWrap strength={0.2}>
-            <Link
-              href="/explore/courses"
-              className="group inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-[#243B53] hover:bg-[#1D3145] text-white font-bold text-xs shadow-md shadow-[#243B53]/15 transition-all self-start md:self-auto"
-            >
-              <BookOpen className="size-4 text-[#FFB543]" />
-              <span>
-                {ctaText} ({coursesList.length})
-              </span>
-              <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
-            </Link>
-          </MagneticWrap>
+          <div className="w-full sm:w-auto">
+            <MagneticWrap strength={0.2}>
+              <Link
+                href="/explore/courses"
+                className="group inline-flex w-full sm:w-auto items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-[#243B53] hover:bg-[#1D3145] text-white font-bold text-xs shadow-md shadow-[#243B53]/15 transition-all"
+              >
+                <BookOpen className="size-4 text-[#FFB543]" />
+                <span>
+                  {ctaText} ({coursesList.length})
+                </span>
+                <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
+              </Link>
+            </MagneticWrap>
+          </div>
         </div>
 
         {/* Featured Courses Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
           {featuredCourses.map((course) => (
             <Link
               key={course.id}
               href={`/explore/courses/${course.id}`}
-              className="landing-course-card group rounded-[2rem] bg-[#FAFBFD] hover:bg-white border border-[#243B53]/12 hover:border-[#FFB543] shadow-2xs hover:shadow-xl hover:shadow-[#243B53]/[0.08] transition-all duration-300 overflow-hidden flex flex-col justify-between"
+              className="landing-course-card group rounded-3xl sm:rounded-[2rem] bg-[#FAFBFD] hover:bg-white border border-[#243B53]/12 hover:border-[#FFB543] shadow-2xs hover:shadow-xl hover:shadow-[#243B53]/[0.08] transition-all duration-300 overflow-hidden flex flex-col justify-between"
             >
               <div>
                 {/* Course Thumbnail */}
                 <div className="relative aspect-[16/10] overflow-hidden bg-[#FFF4DE]">
-                  <img
+                  <Image
                     src={course.thumbnail}
                     alt={course.title}
+                    fill
+                    sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
                     onError={(e) => {
                       const target = e.currentTarget
                       if (target.dataset.fallbackApplied) return
                       target.dataset.fallbackApplied = "true"
                       target.src = "/landing-hero-4.jpg"
                     }}
-                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    className="object-cover transition-transform duration-500 group-hover:scale-105"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#243B53]/55 via-transparent to-transparent" />
 
@@ -195,7 +200,7 @@ export function LandingCoursesSection({
                 </div>
 
                 {/* Course Body */}
-                <div className="p-6 flex flex-col gap-3">
+                <div className="p-5 sm:p-6 flex flex-col gap-3">
                   <div className="flex items-center justify-between gap-2 text-[11px] font-semibold text-[#627D98]">
                     <span className="truncate">{course.grade}</span>
                     {course.isFromApi ? (
@@ -233,7 +238,7 @@ export function LandingCoursesSection({
               </div>
 
               {/* Card Footer */}
-              <div className="px-6 py-4 bg-white/80 border-t border-[#243B53]/10 flex items-center justify-between gap-3">
+              <div className="px-5 sm:px-6 py-3.5 sm:py-4 bg-white/80 border-t border-[#243B53]/10 flex flex-wrap items-center justify-between gap-3">
                 {course.isFromApi ? (
                   <span className="text-xs font-bold text-[#334E68] truncate">
                     By {course.instructorName}

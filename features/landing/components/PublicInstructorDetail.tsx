@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import Link from "next/link"
+import Image from "next/image"
 import {
   ArrowLeft,
   ArrowRight,
@@ -150,8 +151,8 @@ export function PublicInstructorDetail({
     >
       <LandingNavbar config={config} />
 
-      <main className="flex-1 pt-28 pb-20">
-        <div className="max-w-7xl mx-auto px-6 flex flex-col gap-8">
+      <main className="flex-1 pt-24 pb-14 sm:pt-28 sm:pb-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col gap-6 sm:gap-8">
           {/* Navigation */}
           <div className="flex flex-wrap items-center justify-between gap-3">
             <Link
@@ -197,14 +198,17 @@ export function PublicInstructorDetail({
           ) : (
             <>
               {/* Profile Hero Card */}
-              <section className="inst-detail-reveal rounded-[2.25rem] bg-gradient-to-br from-[#FFF6E5] via-white to-[#EBF1F6] border border-[#FFB543]/45 p-6 sm:p-10 shadow-lg shadow-[#243B53]/[0.05] grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+              <section className="inst-detail-reveal rounded-3xl sm:rounded-[2.25rem] bg-gradient-to-br from-[#FFF6E5] via-white to-[#EBF1F6] border border-[#FFB543]/45 p-5 sm:p-8 lg:p-10 shadow-lg shadow-[#243B53]/[0.05] grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-center">
                 <div className="lg:col-span-4">
                   <div className="relative rounded-3xl overflow-hidden aspect-[4/3] border-2 border-white shadow-xl bg-gradient-to-br from-[#FFF4DE] to-[#FFE4B2] flex items-center justify-center">
                     {teacher.profilePhotoUrl ? (
-                      <img
+                      <Image
                         src={teacher.profilePhotoUrl}
                         alt={teacher.fullName}
-                        className="w-full h-full object-cover"
+                        fill
+                        priority
+                        sizes="(max-width: 1024px) 100vw, 35vw"
+                        className="object-cover"
                       />
                     ) : (
                       <div className="size-24 rounded-3xl bg-white/95 border border-[#FFB543]/40 shadow-md flex items-center justify-center text-3xl font-black text-[#243B53]">
@@ -257,7 +261,7 @@ export function PublicInstructorDetail({
                   </div>
 
                   <div>
-                    <h1 className="text-3xl sm:text-4xl font-extrabold text-[#243B53] tracking-tight">
+                    <h1 className="text-2xl sm:text-4xl font-extrabold text-[#243B53] tracking-tight break-words">
                       {teacher.fullName}
                     </h1>
                     {teacher.qualifications && (
@@ -291,17 +295,17 @@ export function PublicInstructorDetail({
                   )}
 
                   {/* Real Key Stats Row */}
-                  <div className="grid grid-cols-3 gap-3 pt-1">
-                    <div className="p-4 rounded-2xl bg-white border border-[#243B53]/10">
-                      <span className="text-xl font-extrabold text-[#0D9488] block">
+                  <div className="grid grid-cols-1 min-[440px]:grid-cols-3 gap-3 pt-1">
+                    <div className="p-3.5 sm:p-4 rounded-2xl bg-white border border-[#243B53]/10">
+                      <span className="text-lg sm:text-xl font-extrabold text-[#0D9488] block">
                         {teacher.isActive ? "Active" : "Inactive"}
                       </span>
                       <span className="text-[11px] font-semibold text-[#627D98] flex items-center gap-1">
-                        <CheckCircle2 className="size-3.5" /> Account Status
+                        <CheckCircle2 className="size-3.5 shrink-0" /> Account Status
                       </span>
                     </div>
-                    <div className="p-4 rounded-2xl bg-white border border-[#243B53]/10">
-                      <span className="text-xl font-extrabold text-[#243B53] block">
+                    <div className="p-3.5 sm:p-4 rounded-2xl bg-white border border-[#243B53]/10">
+                      <span className="text-lg sm:text-xl font-extrabold text-[#243B53] block">
                         {totalSlots}
                       </span>
                       <span className="text-[11px] font-semibold text-[#627D98] flex items-center gap-1">

@@ -5,10 +5,16 @@ import { toast } from "sonner"
 import { PageHeader } from "@/components/layout/PageHeader"
 import { ContentCurriculumTabs } from "../components/ContentCurriculumTabs"
 import { UnitsTable } from "../components/UnitsTable"
-import { useUnits, useDeleteUnit } from "../hooks/useContentCurriculum"
+import {
+  useUnits,
+  useDeleteUnit,
+  useToggleUnitStatus,
+} from "../hooks/useContentCurriculum"
+import { CurriculumUnitItem } from "../types/contentCurriculum.types"
 import LoadingSpinner from "@/components/shared/LoadingSpinner"
 import GlobalError from "@/components/shared/globalerror"
 import { getErrorMessage } from "@/components/shared/globalErrorMessage"
+import { confirmDialog } from "@/components/shared/ConfirmDialog"
 import { useDebounce } from "@/hooks/useDebounce"
 import { Search, FilterX } from "lucide-react"
 
@@ -24,6 +30,8 @@ export default function UnitsListPage() {
   })
 
   const deleteMutation = useDeleteUnit()
+  const toggleStatusMutation = useToggleUnitStatus()
+  const [togglingId, setTogglingId] = React.useState<string | null>(null)
 
   const rawItems = response?.items || []
   const totalCount = response?.totalCount ?? 0
@@ -41,8 +49,29 @@ export default function UnitsListPage() {
     )
   }, [rawItems, debouncedSearch])
 
+  const handleToggleStatus = async (
+    item: CurriculumUnitItem,
+    nextStatus: boolean
+  ) => {
+    setTogglingId(item.id)
+    try {
+      await toggleStatusMutation.mutateAsync({ item, status: nextStatus })
+      toast.success(nextStatus ? "Unit activated" : "Unit set to inactive")
+    } catch (err) {
+      toast.error(getErrorMessage(err) || "Failed to update unit status")
+    } finally {
+      setTogglingId(null)
+    }
+  }
+
   const handleDelete = async (id: string) => {
-    if (!window.confirm("Are you sure you want to delete this unit?")) {
+    const confirmed = await confirmDialog({
+      title: "Delete Unit",
+      message: "Are you sure you want to delete this unit? This action cannot be undone.",
+      confirmText: "Delete Unit",
+      variant: "danger",
+    })
+    if (!confirmed) {
       return
     }
     try {
@@ -60,7 +89,7 @@ export default function UnitsListPage() {
         description="Manage modular units within chapters, track lesson hierarchies, and organize learning paths."
       />
 
-      <main className="flex-1 p-6 md:p-8 flex flex-col gap-6 max-w-[1400px] w-full">
+      <main className="flex-1 p-4 sm:p-6 lg:p-8 flex flex-col gap-6 max-w-[1400px] w-full">
         {/* Navigation Tabs */}
         <ContentCurriculumTabs activeTab="units" totalCount={totalCount} />
 
@@ -115,6 +144,8 @@ export default function UnitsListPage() {
               },
             }}
             onDelete={handleDelete}
+            onToggleStatus={handleToggleStatus}
+            togglingId={togglingId}
           />
         )}
       </main>

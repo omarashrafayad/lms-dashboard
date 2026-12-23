@@ -14,7 +14,7 @@ export default function Page() {
         title="Teacher Availability"
         description="Monitor teacher time slots, weekly schedules, and open booking hours."
       />
-      <main className="flex-1 p-6 md:p-8 flex flex-col gap-6 max-w-[1300px] w-full mx-auto pb-20">
+      <main className="flex-1 p-4 sm:p-6 lg:p-8 flex flex-col gap-6 max-w-[1300px] w-full mx-auto pb-20">
         <div className="bg-white rounded-2xl border border-zinc-200/80 shadow-2xs p-12 flex flex-col items-center justify-center text-center gap-3">
           <div className="size-12 rounded-2xl bg-sky-50 text-[#0284C7] flex items-center justify-center">
             <CalendarCheck className="size-6 stroke-[2]" />

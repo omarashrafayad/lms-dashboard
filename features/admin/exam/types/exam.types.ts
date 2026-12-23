@@ -179,3 +179,53 @@ export interface ExamQueryParams {
   month?: string
   academicYear?: string
 }
+
+export interface ExamResultsQueryParams {
+  search?: string
+  status?: string
+  page?: number
+  pageSize?: number
+}
+
+export interface ApiExamStudentResult {
+  id: string
+  examId: string
+  studentId: string
+  studentName?: string | null
+  level?: string | null
+  score?: number | null
+  earnedPoints?: number | null
+  correctAnswers: number
+  wrongAnswers: number
+  status?: string | null
+  attempts: number
+  completionMinutes?: number | null
+  completedAt?: string | null
+}
+
+export interface ApiExamAnalyticsActivity {
+  id?: string
+  action?: string | null
+  title?: string | null
+  description?: string | null
+  timestamp?: string | null
+  createdAt?: string | null
+}
+
+export interface ApiExamAnalytics {
+  examId: string
+  questionCount: number
+  totalPoints: number
+  totalStudents: number
+  attemptedStudents: number
+  passedStudents: number
+  failedStudents: number
+  notAttemptedStudents: number
+  passRate: number
+  averageScore?: number | null
+  highestScore?: number | null
+  lowestScore?: number | null
+  averageCompletionMinutes?: number | null
+  lastActivityAt?: string | null
+  lastActivity?: ApiExamAnalyticsActivity[] | null
+}

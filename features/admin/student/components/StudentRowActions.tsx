@@ -8,6 +8,7 @@ import { Student } from "../types/student.types"
 import { useDeleteStudent } from "../hooks/useStudents"
 import { toast } from "sonner"
 import { PermissionGate } from "@/components/shared/PermissionGate"
+import { confirmDialog } from "@/components/shared/ConfirmDialog"
 
 export function StudentRowActions({ student }: { student: Student }) {
   const [isOpen, setIsOpen] = React.useState(false)
@@ -61,7 +62,13 @@ export function StudentRowActions({ student }: { student: Student }) {
   const handleDelete = async () => {
     setIsOpen(false)
     const displayName = student.fullName || "Student"
-    if (!confirm(`Are you sure you want to delete student ${displayName}?`)) {
+    const confirmed = await confirmDialog({
+      title: "Delete Student",
+      message: `Are you sure you want to delete student "${displayName}"? This action cannot be undone.`,
+      confirmText: "Delete Student",
+      variant: "danger",
+    })
+    if (!confirmed) {
       return
     }
 

@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import Link from "next/link"
+import Image from "next/image"
 import { ChevronLeft, Pencil, Loader2 } from "lucide-react"
 import { ParentProfile } from "../../types/parentProfile.types"
 
@@ -39,11 +40,12 @@ export function ParentProfileHeader({
         <div className="flex items-center gap-4">
           <div className="relative size-14 rounded-full overflow-hidden shrink-0 border border-zinc-200 shadow-2xs bg-zinc-100 flex items-center justify-center">
             {profile.avatarUrl ? (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img
+              <Image
                 src={profile.avatarUrl}
                 alt={profile.name}
-                className="size-full object-cover"
+                fill
+                sizes="56px"
+                className="object-cover"
               />
             ) : (
               <span className={`font-bold text-base ${profile.avatarColorClass}`}>

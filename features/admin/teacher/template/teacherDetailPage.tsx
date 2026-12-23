@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import Link from "next/link"
+import Image from "next/image"
 import {
   ArrowLeft,
   Pencil,
@@ -248,9 +249,11 @@ export default function TeacherDetailPage({
             {/* Avatar / Photo */}
             <div className="relative shrink-0">
               {photoUrl ? (
-                <img
+                <Image
                   src={photoUrl}
                   alt={fullName}
+                  width={96}
+                  height={96}
                   onError={() => setPhotoFailed(true)}
                   className="size-20 md:size-24 rounded-2xl object-cover ring-4 ring-[#F59E0B]/40 shadow-lg bg-white"
                 />

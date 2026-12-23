@@ -1,6 +1,7 @@
 "use client"
 
 import * as React from "react"
+import Image from "next/image"
 import { FileText, Download, ExternalLink, BookOpen } from "lucide-react"
 import { StudentLessonMaterial } from "../types/studentApi.types"
 
@@ -50,9 +51,11 @@ export function StudentLessonMaterialsSection({
               >
                 <div className="flex items-center gap-3 min-w-0">
                   {mat.bookImageUrl ? (
-                    <img
+                    <Image
                       src={mat.bookImageUrl}
                       alt={mat.title}
+                      width={48}
+                      height={48}
                       className="size-12 rounded-xl object-cover border border-zinc-200 shrink-0"
                     />
                   ) : (

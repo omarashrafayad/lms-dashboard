@@ -14,6 +14,7 @@ import {
   Zap,
 } from "lucide-react"
 import { MOCK_SUBSCRIPTION_PLANS, MOCK_PAYMENT_TRANSACTIONS } from "../data/mockStudentData"
+import { alertDialog, confirmDialog } from "@/components/shared/ConfirmDialog"
 
 export function StudentSubscriptionsView() {
   const [couponCode, setCouponCode] = React.useState("")
@@ -118,7 +119,13 @@ export function StudentSubscriptionsView() {
 
             <button
               type="button"
-              onClick={() => alert("Redirecting to secure subscription billing management...")}
+              onClick={() =>
+                void alertDialog({
+                  title: "Billing Management",
+                  message: "Redirecting to secure subscription billing management...",
+                  variant: "info",
+                })
+              }
               className="px-5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-amber-950 font-bold text-xs shadow-md transition-colors cursor-pointer"
             >
               Manage Billing Details
@@ -198,7 +205,21 @@ export function StudentSubscriptionsView() {
                 <button
                   type="button"
                   disabled={isCurrent}
-                  onClick={() => alert(`Upgraded to ${plan.name}!`)}
+                  onClick={async () => {
+                    const confirmed = await confirmDialog({
+                      title: "Upgrade Subscription Plan",
+                      message: `Are you sure you want to upgrade to ${plan.name}?`,
+                      confirmText: "Upgrade Plan",
+                      variant: "warning",
+                    })
+                    if (confirmed) {
+                      void alertDialog({
+                        title: "Plan Upgraded",
+                        message: `Upgraded to ${plan.name}!`,
+                        variant: "success",
+                      })
+                    }
+                  }}
                   className={`w-full py-2.5 rounded-xl text-xs font-bold transition-colors cursor-pointer ${
                     isCurrent
                       ? "bg-zinc-100 text-zinc-400 cursor-not-allowed"
@@ -314,7 +335,13 @@ export function StudentSubscriptionsView() {
                   <td className="py-3 px-4 text-right">
                     <button
                       type="button"
-                      onClick={() => alert(`Downloading PDF invoice for ${tx.transactionId}...`)}
+                      onClick={() =>
+                        void alertDialog({
+                          title: "Downloading Invoice",
+                          message: `Downloading PDF invoice for ${tx.transactionId}...`,
+                          variant: "info",
+                        })
+                      }
                       className="p-1.5 rounded-lg border border-zinc-200 hover:bg-zinc-100 text-zinc-700 transition-colors cursor-pointer"
                       title="Download Tax Invoice"
                     >
