@@ -23,7 +23,9 @@ export function proxy(request: NextRequest) {
     pathname === "/instructors" ||
     pathname.startsWith("/instructors/") ||
     pathname === "/explore" ||
-    pathname.startsWith("/explore/");
+    pathname.startsWith("/explore/") ||
+    pathname === "/privacy-policy" ||
+    pathname.startsWith("/privacy-policy/");
 
   // Public Landing Page at "/"
   if (isLandingPage) {

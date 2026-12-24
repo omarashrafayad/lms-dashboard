@@ -26,6 +26,7 @@ import {
   Users,
   Newspaper,
   Globe,
+  Scale,
 } from "lucide-react"
 import { AppPermission, CheckPermissionOptions } from "@/lib/rbac/permissions"
 
@@ -416,6 +417,18 @@ export const SIDEBAR_ITEMS: SidebarItem[] = [
       icon: Newspaper,
       permission: "content.news.view",
       isActive: (p) => p.startsWith("/news"),
+    },
+  },
+
+  // Privacy Policies
+  {
+    type: "single",
+    item: {
+      id: "privacy-policies",
+      label: "Privacy Policies",
+      href: "/privacy-policies",
+      icon: Scale,
+      isActive: (p) => p.startsWith("/privacy-policies"),
     },
   },
 

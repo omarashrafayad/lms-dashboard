@@ -10,49 +10,44 @@ import {
   Radio,
   ShieldCheck,
   TrendingUp,
+  Loader2,
 } from "lucide-react"
 import { cn } from "@/lib/utils"
-import {
-  OverviewTimeframe,
-  TIMEFRAME_OPTIONS,
-} from "../data/overviewMockData"
+import { OverviewHeroData, OverviewPeriod } from "../types/overview.types"
 
-interface OverviewHeroBannerProps {
-  timeframe: OverviewTimeframe
-  onTimeframeChange: (tf: OverviewTimeframe) => void
-}
+const PERIOD_OPTIONS: { id: OverviewPeriod; label: string }[] = [
+  { id: "today", label: "Today" },
+  { id: "week", label: "This Week" },
+  { id: "month", label: "This Month" },
+  { id: "term", label: "This Term" },
+]
 
-const LIVE_HIGHLIGHTS: Record<
-  OverviewTimeframe,
-  { liveRooms: string; revenue: string; uptime: string }
-> = {
-  today: {
-    liveRooms: "12 LiveKit Rooms Active",
-    revenue: "28,450 EGP Collected Today",
-    uptime: "99.9% Platform Health",
-  },
-  week: {
-    liveRooms: "412 Weekly Live Classes",
-    revenue: "146,800 EGP Weekly Revenue",
-    uptime: "95.4% Attendance Rate",
-  },
-  month: {
-    liveRooms: "1,648 Monthly Sessions",
-    revenue: "486,200 EGP Monthly Revenue",
-    uptime: "94.2% Invoice Collection",
-  },
-  term: {
-    liveRooms: "6,420 Term Live Sessions",
-    revenue: "1.94M EGP Term Revenue",
-    uptime: "89.1% Exam Pass Rate",
-  },
+export interface OverviewHeroBannerProps {
+  period: OverviewPeriod
+  onPeriodChange: (period: OverviewPeriod) => void
+  periodLabel?: string | null
+  hero?: OverviewHeroData | null
+  currency?: string | null
+  isFetching?: boolean
 }
 
 export function OverviewHeroBanner({
-  timeframe,
-  onTimeframeChange,
+  period,
+  onPeriodChange,
+  periodLabel,
+  hero,
+  currency,
+  isFetching = false,
 }: OverviewHeroBannerProps) {
-  const highlights = LIVE_HIGHLIGHTS[timeframe]
+  const resolvedCurrency = hero?.currency || currency || "EGP"
+  const activeRooms = hero?.activeLiveKitRooms ?? 0
+  const collectedRev = hero?.collectedRevenueInPeriod ?? 0
+  const healthPct = hero?.platformHealthPercent ?? 0
+  const activeTerm = hero?.activeTerm?.trim()
+  const resolvedPeriodLabel =
+    periodLabel?.trim() ||
+    PERIOD_OPTIONS.find((p) => p.id === period)?.label ||
+    period
 
   return (
     <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#243B53] via-[#2B4662] to-[#1B3147] text-white p-5 sm:p-7 lg:p-8 shadow-lg shadow-[#243B53]/15 border border-[#243B53]/25">
@@ -62,34 +57,44 @@ export function OverviewHeroBanner({
       <div className="pointer-events-none absolute -bottom-24 left-1/3 size-64 rounded-full bg-[#0D9488]/20 blur-3xl" />
 
       <div className="relative z-10 flex flex-col gap-6">
-        {/* Top Row: Badge + Timeframe Switcher */}
+        {/* Top Row: Badges + Period Switcher */}
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="flex flex-wrap items-center gap-2.5">
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold bg-[#F59E0B]/20 text-[#FFD27D] border border-[#FFB543]/35">
               <Sparkles className="size-3.5 text-[#FFB543]" />
               Admin Command Center
             </span>
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold bg-emerald-500/15 text-emerald-200 border border-emerald-400/25">
-              <span className="size-1.5 rounded-full bg-emerald-400 animate-pulse" />
-              Academic Term 2026 / 2027
-            </span>
+
+            {activeTerm && (
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold bg-emerald-500/15 text-emerald-200 border border-emerald-400/25 capitalize">
+                <span className="size-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                {activeTerm}
+              </span>
+            )}
+
+            {isFetching && (
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-white/10 text-slate-200 border border-white/15">
+                <Loader2 className="size-3 animate-spin text-[#FFB543]" />
+                Updating...
+              </span>
+            )}
           </div>
 
-          {/* Interactive Timeframe Pills */}
+          {/* Interactive Period Switcher */}
           <div
             role="tablist"
-            aria-label="Overview Timeframe"
+            aria-label="Overview Period"
             className="inline-flex flex-wrap items-center p-1 rounded-2xl bg-white/10 border border-white/15 backdrop-blur-md self-start md:self-auto"
           >
-            {TIMEFRAME_OPTIONS.map((opt) => {
-              const active = timeframe === opt.id
+            {PERIOD_OPTIONS.map((opt) => {
+              const active = period === opt.id
               return (
                 <button
                   key={opt.id}
                   type="button"
                   role="tab"
                   aria-selected={active}
-                  onClick={() => onTimeframeChange(opt.id)}
+                  onClick={() => onPeriodChange(opt.id)}
                   className={cn(
                     "px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer",
                     active
@@ -116,24 +121,27 @@ export function OverviewHeroBanner({
               Teacher Payouts.
             </p>
 
-            {/* Telemetry Chips */}
-            <div className="flex flex-wrap items-center gap-2 pt-1.5">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-white/10 text-white border border-white/15">
-                <Radio className="size-3.5 text-[#FFB543]" />
-                {highlights.liveRooms}
-              </span>
-              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-white/10 text-white border border-white/15">
-                <TrendingUp className="size-3.5 text-emerald-300" />
-                {highlights.revenue}
-              </span>
-              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-white/10 text-white border border-white/15">
-                <ShieldCheck className="size-3.5 text-[#FFB543]" />
-                {highlights.uptime}
-              </span>
-            </div>
+            {/* Real Telemetry Chips from hero */}
+            {hero && (
+              <div className="flex flex-wrap items-center gap-2 pt-1.5">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-white/10 text-white border border-white/15 tabular-nums">
+                  <Radio className="size-3.5 text-[#FFB543]" />
+                  {activeRooms.toLocaleString()} Active LiveKit{" "}
+                  {activeRooms === 1 ? "Room" : "Rooms"}
+                </span>
+                <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-white/10 text-white border border-white/15 tabular-nums">
+                  <TrendingUp className="size-3.5 text-emerald-300" />
+                  {collectedRev.toLocaleString()} {resolvedCurrency} ({resolvedPeriodLabel})
+                </span>
+                <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-white/10 text-white border border-white/15 tabular-nums">
+                  <ShieldCheck className="size-3.5 text-[#FFB543]" />
+                  {healthPct}% Platform Health
+                </span>
+              </div>
+            )}
           </div>
 
-          {/* Primary Actions (White text on Orange CTA + Glass secondary) */}
+          {/* Primary Actions */}
           <div className="flex flex-wrap items-center gap-2.5 shrink-0">
             <Link
               href="/student/add"

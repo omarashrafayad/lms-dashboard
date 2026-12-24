@@ -12,30 +12,31 @@ import {
   ArrowUpRight,
 } from "lucide-react"
 import { cn } from "@/lib/utils"
-import {
-  KPI_BY_TIMEFRAME,
-  OverviewKpiItem,
-  OverviewTimeframe,
-} from "../data/overviewMockData"
+import { OverviewKpisData } from "../types/overview.types"
 
 export interface OverviewStatsProps {
-  timeframe: OverviewTimeframe
+  kpis?: OverviewKpisData | null
+  currency?: string | null
+  periodLabel?: string | null
 }
 
-const KPI_ICONS: Record<
-  string,
-  React.ComponentType<{ className?: string }>
-> = {
-  students: GraduationCap,
-  teachers: UserCheck,
-  parents: Users,
-  revenue: Wallet,
-  sessions: Radio,
-  exams: FileCheck2,
+type AccentTone = "navy" | "orange" | "teal"
+
+interface KpiCardModel {
+  id: string
+  title: string
+  value: string
+  badge: string
+  isNegative?: boolean
+  sublabel: string
+  href: string
+  accent: AccentTone
+  icon: React.ComponentType<{ className?: string }>
+  sparkline: number[]
 }
 
 const ACCENT_STYLES: Record<
-  OverviewKpiItem["accent"],
+  AccentTone,
   {
     iconWrap: string
     badge: string
@@ -67,6 +68,15 @@ const ACCENT_STYLES: Record<
   },
 }
 
+function formatNumber(n: number, maxDecimals = 1): string {
+  return Number.isInteger(n) ? n.toLocaleString() : n.toFixed(maxDecimals)
+}
+
+function formatGrowth(pct: number): string {
+  const formatted = Number.isInteger(pct) ? String(pct) : pct.toFixed(1)
+  return `${pct > 0 ? "+" : ""}${formatted}%`
+}
+
 function MiniSparkline({
   points,
   stroke,
@@ -79,13 +89,16 @@ function MiniSparkline({
   const width = 92
   const height = 30
   const pad = 3
-  const min = Math.min(...points)
-  const max = Math.max(...points)
-  const range = max - min || 1
+  const safePoints = points.length >= 2 ? points : [0, 0]
+  const min = Math.min(...safePoints)
+  const max = Math.max(...safePoints)
+  const isFlat = max === min
 
-  const coords = points.map((v, i) => {
-    const x = pad + (i / Math.max(1, points.length - 1)) * (width - pad * 2)
-    const y = height - pad - ((v - min) / range) * (height - pad * 2)
+  const coords = safePoints.map((v, i) => {
+    const x = pad + (i / Math.max(1, safePoints.length - 1)) * (width - pad * 2)
+    const y = isFlat
+      ? height - pad - 2
+      : height - pad - ((v - min) / (max - min)) * (height - pad * 2)
     return { x, y }
   })
 
@@ -105,7 +118,7 @@ function MiniSparkline({
       className="w-[88px] h-[30px] overflow-visible shrink-0"
       aria-hidden="true"
     >
-      <path d={areaPath} fill={fill} />
+      {!isFlat && <path d={areaPath} fill={fill} />}
       <path
         d={linePath}
         fill="none"
@@ -113,6 +126,7 @@ function MiniSparkline({
         strokeWidth="2"
         strokeLinecap="round"
         strokeLinejoin="round"
+        opacity={isFlat ? 0.35 : 1}
       />
       <circle
         cx={last.x}
@@ -126,13 +140,123 @@ function MiniSparkline({
   )
 }
 
-export function OverviewStats({ timeframe }: OverviewStatsProps) {
-  const items = KPI_BY_TIMEFRAME[timeframe]
+export function OverviewStats({ kpis, currency, periodLabel }: OverviewStatsProps) {
+  if (!kpis) return null
+
+  const {
+    enrolledStudents,
+    verifiedFaculty,
+    linkedParents,
+    collectedRevenue,
+    liveKitSessions,
+    coursesAndExams,
+  } = kpis
+
+  const resolvedCurrency = collectedRevenue?.currency || currency || "EGP"
+  const periodSuffix = periodLabel ? periodLabel.toLowerCase() : "in period"
+
+  const cards: KpiCardModel[] = [
+    {
+      id: "students",
+      title: "Enrolled Students",
+      value: (enrolledStudents?.total ?? 0).toLocaleString(),
+      badge: `+${(enrolledStudents?.newInPeriod ?? 0).toLocaleString()} ${periodSuffix}`,
+      isNegative: (enrolledStudents?.growthPercent ?? 0) < 0,
+      sublabel: `${formatNumber(enrolledStudents?.activeAccountsPercent ?? 0)}% active (${(
+        enrolledStudents?.activeCount ?? 0
+      ).toLocaleString()})`,
+      href: "/student/student_list",
+      accent: "navy",
+      icon: GraduationCap,
+      sparkline: enrolledStudents?.sparkline ?? [],
+    },
+    {
+      id: "teachers",
+      title: "Verified Faculty",
+      value: (verifiedFaculty?.total ?? 0).toLocaleString(),
+      badge: `${(verifiedFaculty?.onlineCount ?? 0).toLocaleString()} online`,
+      isNegative: (verifiedFaculty?.growthPercent ?? 0) < 0,
+      sublabel:
+        verifiedFaculty?.avgSessionRating != null
+          ? `${formatNumber(verifiedFaculty.avgSessionRating)}★ avg rating • ${(
+              verifiedFaculty?.activeCount ?? 0
+            ).toLocaleString()} active`
+          : `${(verifiedFaculty?.activeCount ?? 0).toLocaleString()} active faculty`,
+      href: "/teacher/teacher_list",
+      accent: "orange",
+      icon: UserCheck,
+      sparkline: verifiedFaculty?.sparkline ?? [],
+    },
+    {
+      id: "parents",
+      title: "Linked Parents",
+      value: (linkedParents?.total ?? 0).toLocaleString(),
+      badge: `+${(linkedParents?.newInPeriod ?? 0).toLocaleString()} ${periodSuffix}`,
+      isNegative: (linkedParents?.growthPercent ?? 0) < 0,
+      sublabel: `${formatNumber(
+        linkedParents?.avgChildrenPerFamily ?? 0,
+        2
+      )} avg children / family`,
+      href: "/parent/parent_list",
+      accent: "teal",
+      icon: Users,
+      sparkline: linkedParents?.sparkline ?? [],
+    },
+    {
+      id: "revenue",
+      title: "Collected Revenue",
+      value: `${(collectedRevenue?.amount ?? 0).toLocaleString()} ${resolvedCurrency}`,
+      badge: formatGrowth(collectedRevenue?.growthPercent ?? 0),
+      isNegative: (collectedRevenue?.growthPercent ?? 0) < 0,
+      sublabel: `${(collectedRevenue?.settledInvoicesCount ?? 0).toLocaleString()} settled ${
+        (collectedRevenue?.settledInvoicesCount ?? 0) === 1
+          ? "invoice"
+          : "invoices"
+      }`,
+      href: "/subscriptions",
+      accent: "orange",
+      icon: Wallet,
+      sparkline: collectedRevenue?.sparkline ?? [],
+    },
+    {
+      id: "sessions",
+      title: "LiveKit Sessions",
+      value: (liveKitSessions?.total ?? 0).toLocaleString(),
+      badge:
+        (liveKitSessions?.liveNowCount ?? 0) > 0
+          ? `${liveKitSessions.liveNowCount} Live Now`
+          : `${(liveKitSessions?.completedCount ?? 0).toLocaleString()} completed`,
+      isNegative: (liveKitSessions?.growthPercent ?? 0) < 0,
+      sublabel: `${formatNumber(liveKitSessions?.attendanceRate ?? 0)}% attendance rate`,
+      href: "/sessions",
+      accent: "navy",
+      icon: Radio,
+      sparkline: liveKitSessions?.sparkline ?? [],
+    },
+    {
+      id: "exams",
+      title: "Courses & Exams",
+      value: `${(coursesAndExams?.coursesCount ?? 0).toLocaleString()} / ${(
+        coursesAndExams?.examsCount ?? 0
+      ).toLocaleString()}`,
+      badge: `${formatNumber(coursesAndExams?.overallPassRate ?? 0)}% Pass`,
+      isNegative: (coursesAndExams?.growthPercent ?? 0) < 0,
+      sublabel: `${(
+        coursesAndExams?.examAttemptsInPeriod ?? 0
+      ).toLocaleString()} attempts • ${(
+        coursesAndExams?.publishedExamsCount ?? 0
+      ).toLocaleString()} published`,
+      href: "/academic/exams",
+      accent: "teal",
+      icon: FileCheck2,
+      sparkline: coursesAndExams?.sparkline ?? [],
+    },
+  ]
 
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-5">
-      {items.map((stat) => {
-        const Icon = KPI_ICONS[stat.id] || GraduationCap
+      {cards.map((stat) => {
+        const Icon = stat.icon
         const style = ACCENT_STYLES[stat.accent]
 
         return (
@@ -159,7 +283,7 @@ export function OverviewStats({ timeframe }: OverviewStatsProps) {
                   <span className="text-xs font-semibold text-zinc-500 block truncate">
                     {stat.title}
                   </span>
-                  <span className="text-2xl font-extrabold text-[#243B53] tracking-tight block leading-tight mt-0.5 tabular-nums">
+                  <span className="text-2xl font-extrabold text-[#243B53] tracking-tight block leading-tight mt-0.5 tabular-nums truncate">
                     {stat.value}
                   </span>
                 </div>
@@ -178,10 +302,12 @@ export function OverviewStats({ timeframe }: OverviewStatsProps) {
                 <span
                   className={cn(
                     "text-[11px] font-bold rounded-full px-2.5 py-0.5 border shrink-0",
-                    style.badge
+                    stat.isNegative
+                      ? "bg-rose-50 text-rose-600 border-rose-200/80"
+                      : style.badge
                   )}
                 >
-                  {stat.change}
+                  {stat.badge}
                 </span>
                 <span className="text-[11px] text-zinc-400 truncate">
                   {stat.sublabel}

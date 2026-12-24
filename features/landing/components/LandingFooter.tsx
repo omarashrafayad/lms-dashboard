@@ -379,12 +379,12 @@ export function LandingFooter({ config }: LandingFooterProps = {}) {
         <div className="footer-reveal-item mt-10 sm:mt-12 pt-6 border-t border-[#243B53]/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#627D98] text-center sm:text-left">
           <p>{copyrightText}</p>
           <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-5 font-semibold">
-            <a
-              href="#privacy"
+            <Link
+              href="/privacy-policy"
               className="hover:text-[#243B53] transition-colors"
             >
               Privacy Policy
-            </a>
+            </Link>
             <a
               href="#terms"
               className="hover:text-[#243B53] transition-colors"
