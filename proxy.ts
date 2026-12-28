@@ -18,7 +18,11 @@ export function proxy(request: NextRequest) {
   };
 
   const isLandingPage = pathname === "/";
-  const isLoginPage = pathname === "/login" || pathname.startsWith("/login");
+  const isAuthPage =
+    pathname === "/login" ||
+    pathname.startsWith("/login") ||
+    pathname === "/register" ||
+    pathname.startsWith("/register");
   const isPublicCatalogPage =
     pathname === "/instructors" ||
     pathname.startsWith("/instructors/") ||
@@ -41,8 +45,8 @@ export function proxy(request: NextRequest) {
     return withCookieCleanup(NextResponse.next());
   }
 
-  // If user is accessing the login page
-  if (isLoginPage) {
+  // If user is accessing login or register page
+  if (isAuthPage) {
     if (hasToken) {
       return NextResponse.redirect(new URL("/overview", request.url));
     }

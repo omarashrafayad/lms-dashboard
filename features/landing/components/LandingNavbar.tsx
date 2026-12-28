@@ -178,7 +178,7 @@ export function LandingNavbar({ config }: LandingNavbarProps = {}) {
           </MagneticWrap>
           <MagneticWrap strength={0.24}>
             <Link
-              href="/login"
+              href="/register"
               className="nav-cta group inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#FFB543] to-[#F59E0B] hover:brightness-105 text-white font-extrabold text-xs shadow-md shadow-[#FFB543]/35 transition-all whitespace-nowrap"
             >
               <span>Sign Up</span>
@@ -190,7 +190,7 @@ export function LandingNavbar({ config }: LandingNavbarProps = {}) {
         {/* Mobile / Tablet Toggle */}
         <div className="flex lg:hidden items-center gap-2 shrink-0">
           <Link
-            href="/login"
+            href="/register"
             className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-gradient-to-r from-[#FFB543] to-[#F59E0B] text-white font-extrabold text-xs shadow-sm whitespace-nowrap"
           >
             <span>Sign Up</span>
@@ -233,7 +233,7 @@ export function LandingNavbar({ config }: LandingNavbarProps = {}) {
               {signInLabel}
             </Link>
             <Link
-              href="/login"
+              href="/register"
               onClick={() => setMobileOpen(false)}
               className="flex items-center justify-center gap-1.5 px-4 py-3 rounded-xl bg-gradient-to-r from-[#FFB543] to-[#F59E0B] text-white font-extrabold text-xs shadow-sm"
             >

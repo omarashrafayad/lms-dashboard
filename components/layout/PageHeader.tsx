@@ -222,7 +222,7 @@ export function PageHeader({
                       ? "/teacher/profile"
                       : isParentRole(currentRole)
                       ? "/parent/profile"
-                      : "/profile"
+                      : "/settings"
                   }
                   onClick={() => setIsDropdownOpen(false)}
                   className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium text-zinc-600 hover:text-[#243B53] hover:bg-zinc-100/70 transition-colors"
