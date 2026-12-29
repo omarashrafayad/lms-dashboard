@@ -108,3 +108,40 @@ export interface NotificationsResponse {
   pageSize: number
   totalPages: number
 }
+
+// ==========================================
+// Portal Inbox & Firebase FCM Device Token
+// ==========================================
+
+export interface NotificationInboxItem {
+  id: string
+  title?: string | null
+  summary?: string | null
+  content?: string | null
+  category?: string | null
+  categoryLabel?: string | null
+  priority?: string | null
+  actionUrl?: string | null
+  imageUrl?: string | null
+  publishedAt?: string | null
+  isRead: boolean
+}
+
+export interface NotificationInboxQueryParams {
+  page?: number
+  pageSize?: number
+}
+
+export interface NotificationInboxResponse {
+  items: NotificationInboxItem[]
+  totalCount: number
+  unreadCount: number
+  page: number
+  pageSize: number
+  totalPages: number
+}
+
+export interface RegisterDeviceTokenPayload {
+  token: string
+  platform: string
+}

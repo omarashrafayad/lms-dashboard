@@ -668,6 +668,13 @@ export const TEACHER_SIDEBAR_ITEMS: NavSingleItem[] = [
     isActive: (p) => p.startsWith("/teacher/earnings"),
   },
   {
+    id: "teacher-notifications",
+    label: "Notifications",
+    href: "/teacher/notifications",
+    icon: Bell,
+    isActive: (p) => p.startsWith("/teacher/notifications"),
+  },
+  {
     id: "teacher-profile",
     label: "Profile & Settings",
     href: "/teacher/profile",

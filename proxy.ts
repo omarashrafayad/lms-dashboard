@@ -69,8 +69,9 @@ export const config = {
      * Match all request paths except for:
      * - _next/static (static files)
      * - _next/image (image optimization files)
+     * - firebase-messaging-sw.js & /firebase/* (FCM service worker & compat scripts)
      * - favicon.ico, images, etc.
      */
-    "/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)",
+    "/((?!_next/static|_next/image|favicon.ico|firebase-messaging-sw\\.js|firebase/|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)",
   ],
 };

@@ -6,6 +6,10 @@ import {
   NotificationQueryParams,
   NotificationsResponse,
   NotificationStats,
+  NotificationInboxItem,
+  NotificationInboxQueryParams,
+  NotificationInboxResponse,
+  RegisterDeviceTokenPayload,
 } from "../types/notifications.types"
 
 const mapNotification = (raw: any): ApiNotification => {
@@ -113,4 +117,70 @@ export const publishNotification = async (id: string): Promise<ApiNotification> 
   const res = await clientAxios.post(`/content/notifications/${id}/publish`)
   const raw = res.data?.data ?? res.data
   return mapNotification(raw)
+}
+
+// ==========================================
+// Student & Teacher Inbox + FCM Device Token
+// ==========================================
+
+export const registerNotificationDeviceToken = async (
+  payload: RegisterDeviceTokenPayload
+): Promise<void> => {
+  await clientAxios.put("/content/notifications/device-token", {
+    token: payload.token,
+    platform: payload.platform || "web",
+  })
+}
+
+export const getNotificationInbox = async (
+  params: NotificationInboxQueryParams = {}
+): Promise<NotificationInboxResponse> => {
+  const page = params.page ?? 1
+  const pageSize = params.pageSize ?? 20
+
+  const res = await clientAxios.get("/content/notifications/inbox", {
+    params: { page, pageSize },
+  })
+
+  const raw = res.data?.data ?? res.data ?? {}
+  const items: NotificationInboxItem[] = Array.isArray(raw.items)
+    ? raw.items
+    : Array.isArray(raw)
+      ? raw
+      : []
+
+  const totalCount =
+    typeof raw.totalCount === "number" ? raw.totalCount : items.length
+  const unreadCount =
+    typeof raw.unreadCount === "number"
+      ? raw.unreadCount
+      : items.filter((item) => !item.isRead).length
+  const resolvedPage = typeof raw.page === "number" ? raw.page : page
+  const resolvedPageSize =
+    typeof raw.pageSize === "number" ? raw.pageSize : pageSize
+  const totalPages = Math.max(
+    1,
+    typeof raw.totalPages === "number"
+      ? raw.totalPages
+      : Math.ceil(totalCount / Math.max(1, resolvedPageSize))
+  )
+
+  return {
+    items,
+    totalCount,
+    unreadCount,
+    page: resolvedPage,
+    pageSize: resolvedPageSize,
+    totalPages,
+  }
+}
+
+export const markNotificationAsRead = async (
+  notificationId: string
+): Promise<void> => {
+  await clientAxios.post(`/content/notifications/${notificationId}/read`)
+}
+
+export const markAllInboxNotificationsAsRead = async (): Promise<void> => {
+  await clientAxios.post("/content/notifications/inbox/read-all")
 }

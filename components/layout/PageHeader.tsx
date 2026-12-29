@@ -23,6 +23,7 @@ import {
   isStudentRole,
   isParentRole,
 } from "@/features/auth/types/auth.types"
+import { useFirebaseNotifications } from "@/features/shared/notifications/components/FirebaseNotificationsProvider"
 
 export interface PageHeaderProps {
   title: string
@@ -47,6 +48,16 @@ export function PageHeader({
   const [isDropdownOpen, setIsDropdownOpen] = React.useState(false)
   const [isLoggingOut, setIsLoggingOut] = React.useState(false)
   const dropdownRef = React.useRef<HTMLDivElement>(null)
+
+  const isPortalInboxUser =
+    isStudentRole(currentRole) || isInstructorRole(currentRole)
+  const { unreadCount, hasNewAlertPulse } = useFirebaseNotifications()
+
+  const notificationsHref = isStudentRole(currentRole)
+    ? "/student/notifications"
+    : isInstructorRole(currentRole)
+      ? "/teacher/notifications"
+      : "/notifications"
 
   React.useEffect(() => {
     registerPageHeader()
@@ -137,16 +148,30 @@ export function PageHeader({
 
           {/* Notification Bell */}
           <Link
-            href={
-              isStudentRole(currentRole)
-                ? "/student/notifications"
-                : "/notifications"
-            }
+            href={notificationsHref}
             aria-label="Notifications"
-            className="relative size-9 sm:size-10 rounded-xl border border-zinc-200/80 bg-white flex items-center justify-center text-zinc-600 hover:bg-zinc-50 hover:text-[#243B53] transition-colors shadow-2xs cursor-pointer shrink-0"
+            className={cn(
+              "relative size-9 sm:size-10 rounded-xl border bg-white flex items-center justify-center transition-all shadow-2xs cursor-pointer shrink-0",
+              hasNewAlertPulse
+                ? "border-[#FFB543] bg-[#FFF9EE] text-[#D97706] ring-4 ring-[#FFB543]/25"
+                : "border-zinc-200/80 text-zinc-600 hover:bg-zinc-50 hover:text-[#243B53]"
+            )}
           >
-            <Bell className="size-4" />
-            <span className="absolute top-2 right-2 sm:top-2.5 sm:right-2.5 size-2 rounded-full bg-brand-orange ring-2 ring-white" />
+            <Bell className={cn("size-4", hasNewAlertPulse && "animate-bounce")} />
+            {isPortalInboxUser ? (
+              unreadCount > 0 && (
+                <span className="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-gradient-to-r from-[#FFB543] to-[#F59E0B] text-white text-[10px] font-extrabold flex items-center justify-center ring-2 ring-white tabular-nums">
+                  {hasNewAlertPulse && (
+                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#FFB543] opacity-75" />
+                  )}
+                  <span className="relative">
+                    {unreadCount > 99 ? "99+" : unreadCount}
+                  </span>
+                </span>
+              )
+            ) : (
+              <span className="absolute top-2 right-2 sm:top-2.5 sm:right-2.5 size-2 rounded-full bg-brand-orange ring-2 ring-white" />
+            )}
           </Link>
 
           {/* User Profile Pill with Interactive Dropdown */}
