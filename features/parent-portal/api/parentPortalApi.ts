@@ -4,13 +4,17 @@ import {
   ParentChangePasswordPayload,
   ParentChildDetailsResponse,
   ParentChildExamsResponse,
+  ParentCreateChildPayload,
   ParentExamResultDetailResponse,
   ParentFinanceQueryParams,
   ParentFinanceResponse,
   ParentHomeQueryParams,
   ParentHomeResponse,
+  ParentLinkChildPayload,
   ParentMeResponse,
   ParentUpdateProfilePayload,
+  ParentVerifiedChildResponse,
+  ParentVerifyChildPayload,
 } from "../types/parentApi.types"
 
 const unwrap = <T>(res: { data: any }): T => {
@@ -120,4 +124,34 @@ export const changeParentPassword = async (
   payload: ParentChangePasswordPayload
 ): Promise<void> => {
   await clientAxios.post("/mobile/parent/me/change-password", payload)
+}
+
+const unwrapChildrenList = (res: { data: any }): ParentApiChildDto[] => {
+  const data = unwrap<ParentApiChildDto[] | { items?: ParentApiChildDto[] }>(res)
+  if (Array.isArray(data)) return data
+  return data?.items ?? []
+}
+
+// 10. POST /api/v1/mobile/parent/auth/verify-child
+export const verifyParentChild = async (
+  payload: ParentVerifyChildPayload
+): Promise<ParentVerifiedChildResponse> => {
+  const res = await clientAxios.post("/mobile/parent/auth/verify-child", payload)
+  return unwrap<ParentVerifiedChildResponse>(res)
+}
+
+// 11. POST /api/v1/mobile/parent/children/link
+export const linkParentChild = async (
+  payload: ParentLinkChildPayload
+): Promise<ParentApiChildDto[]> => {
+  const res = await clientAxios.post("/mobile/parent/children/link", payload)
+  return unwrapChildrenList(res)
+}
+
+// 12. POST /api/v1/mobile/parent/children/create
+export const createParentChild = async (
+  payload: ParentCreateChildPayload
+): Promise<ParentApiChildDto[]> => {
+  const res = await clientAxios.post("/mobile/parent/children/create", payload)
+  return unwrapChildrenList(res)
 }

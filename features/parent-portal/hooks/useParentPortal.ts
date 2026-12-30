@@ -3,6 +3,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 import {
   changeParentPassword,
+  createParentChild,
   getParentChildDetails,
   getParentChildExamDetail,
   getParentChildExams,
@@ -10,13 +11,18 @@ import {
   getParentFinance,
   getParentHome,
   getParentMe,
+  linkParentChild,
   updateParentProfile,
+  verifyParentChild,
 } from "../api/parentPortalApi"
 import {
   ParentChangePasswordPayload,
+  ParentCreateChildPayload,
   ParentFinanceQueryParams,
   ParentHomeQueryParams,
+  ParentLinkChildPayload,
   ParentUpdateProfilePayload,
+  ParentVerifyChildPayload,
 } from "../types/parentApi.types"
 
 export const useParentHome = (params: ParentHomeQueryParams = {}) => {
@@ -91,5 +97,45 @@ export const useChangeParentPassword = () => {
   return useMutation({
     mutationFn: (payload: ParentChangePasswordPayload) =>
       changeParentPassword(payload),
+  })
+}
+
+export const useVerifyParentChild = () => {
+  return useMutation({
+    mutationFn: (payload: ParentVerifyChildPayload) =>
+      verifyParentChild(payload),
+  })
+}
+
+export const useLinkParentChild = () => {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: (payload: ParentLinkChildPayload) => linkParentChild(payload),
+    onSuccess: (updatedChildren) => {
+      if (Array.isArray(updatedChildren) && updatedChildren.length > 0) {
+        queryClient.setQueryData(["parent-children"], updatedChildren)
+      }
+      queryClient.invalidateQueries({ queryKey: ["parent-children"] })
+      queryClient.invalidateQueries({ queryKey: ["parent-home"] })
+      queryClient.invalidateQueries({ queryKey: ["parent-me"] })
+      queryClient.invalidateQueries({ queryKey: ["parent-finance"] })
+    },
+  })
+}
+
+export const useCreateParentChild = () => {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: (payload: ParentCreateChildPayload) =>
+      createParentChild(payload),
+    onSuccess: (updatedChildren) => {
+      if (Array.isArray(updatedChildren) && updatedChildren.length > 0) {
+        queryClient.setQueryData(["parent-children"], updatedChildren)
+      }
+      queryClient.invalidateQueries({ queryKey: ["parent-children"] })
+      queryClient.invalidateQueries({ queryKey: ["parent-home"] })
+      queryClient.invalidateQueries({ queryKey: ["parent-me"] })
+      queryClient.invalidateQueries({ queryKey: ["parent-finance"] })
+    },
   })
 }

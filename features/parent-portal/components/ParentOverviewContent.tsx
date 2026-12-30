@@ -18,10 +18,12 @@ import {
   CheckCircle2,
   AlertCircle,
   Loader2,
+  UserPlus,
 } from "lucide-react"
 import { useParentFinance, useParentHome } from "../hooks/useParentPortal"
 import { useParentPortalStore } from "../stores/useParentPortalStore"
 import { ParentChildSelector } from "./ParentChildSelector"
+import { AddParentChildModal } from "./AddParentChildModal"
 
 function formatDateTime(iso?: string | null) {
   if (!iso) return { date: "TBD", time: "â€”" }
@@ -44,6 +46,7 @@ function formatDateTime(iso?: string | null) {
 }
 
 export function ParentOverviewContent() {
+  const [addChildOpen, setAddChildOpen] = React.useState(false)
   const selectedChildId = useParentPortalStore((s) => s.selectedChildId)
   const setSelectedChildId = useParentPortalStore((s) => s.setSelectedChildId)
 
@@ -284,12 +287,20 @@ export function ParentOverviewContent() {
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
+            <button
+              type="button"
+              onClick={() => setAddChildOpen(true)}
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#FFB543] to-[#F59E0B] hover:brightness-105 text-white font-bold text-xs shadow-md transition-all cursor-pointer"
+            >
+              <UserPlus className="size-4" />
+              <span>Add / Link Child</span>
+            </button>
             {selectedChild && (
               <Link
                 href={`/parent/children/${selectedChild.studentId}`}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand-orange hover:brightness-105 text-white font-bold text-xs shadow-md transition-all"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white/12 hover:bg-white/20 text-white font-bold text-xs border border-white/15 transition-all"
               >
-                <Users className="size-4" />
+                <Users className="size-4 text-[#FFB543]" />
                 <span>
                   View {(selectedChild.fullName || "Child").split(" ")[0]}&apos;s
                   Profile
@@ -557,6 +568,20 @@ export function ParentOverviewContent() {
           })}
         </div>
       </section>
+
+      <AddParentChildModal
+        open={addChildOpen}
+        onOpenChange={setAddChildOpen}
+        onChildAdded={(updatedChildren) => {
+          const existingIds = new Set(childrenList.map((c) => c.studentId))
+          const newlyAdded = updatedChildren.find(
+            (c) => !existingIds.has(c.studentId)
+          )
+          if (newlyAdded) {
+            setSelectedChildId(newlyAdded.studentId)
+          }
+        }}
+      />
     </div>
   )
 }

@@ -193,3 +193,36 @@ export interface ParentChangePasswordPayload {
   newPassword: string
   confirmNewPassword: string
 }
+
+// 10. POST /api/v1/mobile/parent/auth/verify-child
+export interface ParentVerifyChildPayload {
+  studentCode: string
+}
+
+export interface ParentVerifiedChildResponse {
+  studentId: string
+  studentCode?: string | null
+  fullName?: string | null
+  email?: string | null
+  dateOfBirth?: string | null
+  academicStage?: string | null
+  grade?: string | null
+  educationSystem?: string | null
+}
+
+// 11. POST /api/v1/mobile/parent/children/link
+export interface ParentLinkChildPayload {
+  studentIdentifier: string
+}
+
+// 12. POST /api/v1/mobile/parent/children/create
+export interface ParentCreateChildPayload {
+  fullName: string
+  dateOfBirth: string
+  academicStageId: string
+  gradeId: string
+  educationSystemId: string
+  loginIdentifier: string
+  password: string
+  genderId?: string | null
+}
