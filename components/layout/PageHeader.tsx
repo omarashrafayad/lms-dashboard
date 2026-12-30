@@ -50,14 +50,18 @@ export function PageHeader({
   const dropdownRef = React.useRef<HTMLDivElement>(null)
 
   const isPortalInboxUser =
-    isStudentRole(currentRole) || isInstructorRole(currentRole)
+    isStudentRole(currentRole) ||
+    isInstructorRole(currentRole) ||
+    isParentRole(currentRole)
   const { unreadCount, hasNewAlertPulse } = useFirebaseNotifications()
 
   const notificationsHref = isStudentRole(currentRole)
     ? "/student/notifications"
     : isInstructorRole(currentRole)
       ? "/teacher/notifications"
-      : "/notifications"
+      : isParentRole(currentRole)
+        ? "/parent/notifications"
+        : "/notifications"
 
   React.useEffect(() => {
     registerPageHeader()

@@ -5,19 +5,21 @@ importScripts("/firebase/firebase-messaging-compat.js")
 const swParams = new URL(self.location.href).searchParams
 
 const firebaseConfig = {
-  apiKey:
-    swParams.get("apiKey") || "AIzaSyBFw45mifpVrU-Js_56YAq-dmSukh_tnIY",
-  authDomain:
-    swParams.get("authDomain") || "edugate-628bd.firebaseapp.com",
-  projectId: swParams.get("projectId") || "edugate-628bd",
-  storageBucket:
-    swParams.get("storageBucket") || "edugate-628bd.firebasestorage.app",
-  messagingSenderId: swParams.get("messagingSenderId") || "649393239750",
-  appId:
-    swParams.get("appId") ||
-    "1:649393239750:web:7d3d5c0cd9e85740d109c7",
-  measurementId: swParams.get("measurementId") || "G-YYCJV5BPXB",
+  apiKey: swParams.get("apiKey") || "",
+  authDomain: swParams.get("authDomain") || "",
+  projectId: swParams.get("projectId") || "",
+  storageBucket: swParams.get("storageBucket") || "",
+  messagingSenderId: swParams.get("messagingSenderId") || "",
+  appId: swParams.get("appId") || "",
+  measurementId: swParams.get("measurementId") || "",
 }
+
+const hasFirebaseConfig = Boolean(
+  firebaseConfig.apiKey &&
+    firebaseConfig.projectId &&
+    firebaseConfig.messagingSenderId &&
+    firebaseConfig.appId
+)
 
 // Immediately activate updated Service Worker so open tabs receive push bridges right away
 self.addEventListener("install", () => {
@@ -29,16 +31,6 @@ self.addEventListener("activate", (event) => {
 })
 
 function notifyOpenClients(payload) {
-  try {
-    if (typeof BroadcastChannel !== "undefined") {
-      const bc = new BroadcastChannel("lms_notifications_sync")
-      bc.postMessage({ type: "FCM_PUSH_RECEIVED", payload })
-      bc.close()
-    }
-  } catch {
-    // Ignore BroadcastChannel unavailability
-  }
-
   return clients
     .matchAll({ type: "window", includeUncontrolled: true })
     .then((windowClients) => {
@@ -65,48 +57,50 @@ self.addEventListener("push", (event) => {
   event.waitUntil(notifyOpenClients(payload))
 })
 
-if (!firebase.apps.length) {
+if (hasFirebaseConfig && !firebase.apps.length) {
   firebase.initializeApp(firebaseConfig)
 }
 
-const messaging = firebase.messaging()
+const messaging = firebase.apps.length ? firebase.messaging() : null
 
 // Data-only background FCM messages
-messaging.onBackgroundMessage((payload) => {
-  console.info("[FCM SW] Background message:", payload)
+if (messaging) {
+  messaging.onBackgroundMessage((payload) => {
+    console.info("[FCM SW] Background message:", payload)
 
-  // Avoid duplicate OS notification if payload already includes `notification`
-  if (payload?.notification) {
-    return
-  }
+    // Avoid duplicate OS notification if payload already includes `notification`
+    if (payload?.notification) {
+      return
+    }
 
-  const data = payload?.data || {}
-  const title = data.title || data.Title || "Innovation LMS Notification"
-  const body =
-    data.body ||
-    data.Body ||
-    data.summary ||
-    data.Summary ||
-    "You have a new update."
-  const actionUrl =
-    payload?.fcmOptions?.link ||
-    data.actionUrl ||
-    data.ActionUrl ||
-    data.url ||
-    "/"
+    const data = payload?.data || {}
+    const title = data.title || data.Title || "Innovation LMS Notification"
+    const body =
+      data.body ||
+      data.Body ||
+      data.summary ||
+      data.Summary ||
+      "You have a new update."
+    const actionUrl =
+      payload?.fcmOptions?.link ||
+      data.actionUrl ||
+      data.ActionUrl ||
+      data.url ||
+      "/"
 
-  const notificationOptions = {
-    body,
-    icon: "/INNOVATION%20LOGO.png",
-    badge: "/INNOVATION%20LOGO.png",
-    data: {
-      url: actionUrl,
-      notificationId: data.notificationId || data.NotificationId || null,
-    },
-  }
+    const notificationOptions = {
+      body,
+      icon: "/INNOVATION%20LOGO.png",
+      badge: "/INNOVATION%20LOGO.png",
+      data: {
+        url: actionUrl,
+        notificationId: data.notificationId || data.NotificationId || null,
+      },
+    }
 
-  self.registration.showNotification(title, notificationOptions)
-})
+    self.registration.showNotification(title, notificationOptions)
+  })
+}
 
 self.addEventListener("notificationclick", (event) => {
   event.notification.close()

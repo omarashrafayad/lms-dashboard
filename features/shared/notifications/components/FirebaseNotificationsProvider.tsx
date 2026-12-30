@@ -7,6 +7,7 @@ import { toast } from "sonner"
 import { useAuthStore } from "@/stores/useAuthStore"
 import {
   isInstructorRole,
+  isParentRole,
   isStudentRole,
 } from "@/features/auth/types/auth.types"
 import {
@@ -171,14 +172,17 @@ export function FirebaseNotificationsProvider({
     ) as string[]
     const isStudent = effectiveRoles.some((r) => isStudentRole(r))
     const isTeacher = effectiveRoles.some((r) => isInstructorRole(r))
+    const isParent = effectiveRoles.some((r) => isParentRole(r))
 
     return {
-      isEligiblePortal: isStudent || isTeacher,
+      isEligiblePortal: isStudent || isTeacher || isParent,
       portalInboxHref: isStudent
         ? "/student/notifications"
         : isTeacher
           ? "/teacher/notifications"
-          : "/notifications",
+          : isParent
+            ? "/parent/notifications"
+            : "/notifications",
     }
   }, [token, role, user?.role, user?.roles])
 
@@ -440,9 +444,23 @@ export function FirebaseNotificationsProvider({
 
     let unsubscribeFcm: (() => void) | null = null
     let mounted = true
+    let refreshTimer: number | null = null
+    let lastRefreshAt = 0
 
+    // Coalesce overlapping push signals (onMessage + SW postMessage + BroadcastChannel)
+    // into a SINGLE inbox refetch per notification.
     const refreshInboxOnPush = () => {
-      queryClient.invalidateQueries({ queryKey: NOTIFICATION_INBOX_KEY })
+      const now = Date.now()
+      if (refreshTimer !== null || now - lastRefreshAt < 1200) {
+        return
+      }
+      refreshTimer = window.setTimeout(() => {
+        refreshTimer = null
+        lastRefreshAt = Date.now()
+        if (mounted) {
+          queryClient.invalidateQueries({ queryKey: NOTIFICATION_INBOX_KEY })
+        }
+      }, 300)
     }
 
     // 1. Firebase Cloud Messaging Foreground Listener (tab focused)
@@ -508,6 +526,7 @@ export function FirebaseNotificationsProvider({
 
     return () => {
       mounted = false
+      if (refreshTimer !== null) window.clearTimeout(refreshTimer)
       if (unsubscribeFcm) unsubscribeFcm()
       if (typeof navigator !== "undefined" && "serviceWorker" in navigator) {
         navigator.serviceWorker.removeEventListener("message", handleSwMessage)

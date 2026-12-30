@@ -713,6 +713,13 @@ export const PARENT_SIDEBAR_ITEMS: NavSingleItem[] = [
     isActive: (p) => p.startsWith("/parent/finance"),
   },
   {
+    id: "parent-notifications",
+    label: "Notifications",
+    href: "/parent/notifications",
+    icon: Bell,
+    isActive: (p) => p.startsWith("/parent/notifications"),
+  },
+  {
     id: "parent-profile",
     label: "Profile & Settings",
     href: "/parent/profile",

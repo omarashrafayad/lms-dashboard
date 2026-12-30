@@ -17,35 +17,36 @@ import {
 } from "firebase/messaging"
 
 export const firebaseConfig = {
-  apiKey:
-    process.env.NEXT_PUBLIC_FIREBASE_API_KEY ||
-    "AIzaSyBFw45mifpVrU-Js_56YAq-dmSukh_tnIY",
-  authDomain:
-    process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN ||
-    "edugate-628bd.firebaseapp.com",
-  projectId: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID || "edugate-628bd",
-  storageBucket:
-    process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET ||
-    "edugate-628bd.firebasestorage.app",
+  apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY?.trim() || "",
+  authDomain: process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN?.trim() || "",
+  projectId: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID?.trim() || "",
+  storageBucket: process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET?.trim() || "",
   messagingSenderId:
-    process.env.NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID || "649393239750",
-  appId:
-    process.env.NEXT_PUBLIC_FIREBASE_APP_ID ||
-    "1:649393239750:web:7d3d5c0cd9e85740d109c7",
-  measurementId:
-    process.env.NEXT_PUBLIC_FIREBASE_MEASUREMENT_ID || "G-YYCJV5BPXB",
+    process.env.NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID?.trim() || "",
+  appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID?.trim() || "",
+  measurementId: process.env.NEXT_PUBLIC_FIREBASE_MEASUREMENT_ID?.trim() || "",
 }
 
 export const FIREBASE_VAPID_KEY =
   process.env.NEXT_PUBLIC_FIREBASE_VAPID_KEY?.trim() || ""
 
+export function isFirebaseConfigured(): boolean {
+  return Boolean(
+    firebaseConfig.apiKey &&
+      firebaseConfig.projectId &&
+      firebaseConfig.messagingSenderId &&
+      firebaseConfig.appId
+  )
+}
+
 let analyticsInstance: Analytics | null = null
 let messagingInstance: Messaging | null = null
 
 /**
- * Returns the singleton Firebase App instance.
+ * Returns the singleton Firebase App instance, or null if env vars are missing.
  */
-export function getFirebaseApp(): FirebaseApp {
+export function getFirebaseApp(): FirebaseApp | null {
+  if (!isFirebaseConfigured()) return null
   return getApps().length > 0 ? getApp() : initializeApp(firebaseConfig)
 }
 
@@ -56,10 +57,13 @@ export async function initFirebaseAnalytics(): Promise<Analytics | null> {
   if (typeof window === "undefined") return null
   if (analyticsInstance) return analyticsInstance
 
+  const app = getFirebaseApp()
+  if (!app) return null
+
   try {
     const supported = await isAnalyticsSupported()
     if (!supported) return null
-    analyticsInstance = getAnalytics(getFirebaseApp())
+    analyticsInstance = getAnalytics(app)
     return analyticsInstance
   } catch {
     return null
@@ -73,10 +77,13 @@ export async function getFirebaseMessaging(): Promise<Messaging | null> {
   if (typeof window === "undefined") return null
   if (messagingInstance) return messagingInstance
 
+  const app = getFirebaseApp()
+  if (!app) return null
+
   try {
     const supported = await isMessagingSupported()
     if (!supported) return null
-    messagingInstance = getMessaging(getFirebaseApp())
+    messagingInstance = getMessaging(app)
     return messagingInstance
   } catch {
     return null
@@ -159,6 +166,15 @@ export async function requestFcmWebToken(
         permission === "denied"
           ? "Notifications are blocked in your browser settings."
           : "Notification permission was not granted.",
+    }
+  }
+
+  if (!isFirebaseConfigured()) {
+    return {
+      token: null,
+      permission: "granted",
+      reason:
+        "Firebase configuration is missing. Add NEXT_PUBLIC_FIREBASE_* values in .env.local.",
     }
   }
 
